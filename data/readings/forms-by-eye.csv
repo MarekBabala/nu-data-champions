@@ -1,0 +1,781 @@
+school,item,value,source,place,url,reader,note
+Illinois,b1.full-time.men,18746,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b1.full-time.women,18126,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b1.full-time.unknown,9,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b1.part-time.men,451,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b1.part-time.women,229,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b1.part-time.unknown,1,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,b2.total,37562,Common Data Set 2025-2026,sheet CDS-B; row 81,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Middle column; degree-seeking undergraduates. Equals the sum of the six B1 degree-seeking cells.
+Illinois,b4.final-cohort,7655,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Fall 2019 block; Total column.
+Illinois,b4.graduated-in-six-years,6606,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Fall 2019 block; Total column.
+Illinois,b4.six-year-rate,0.8629653821032005,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Cell format is General; so it is a fraction; not shown as a percent. Equals 86.30%.
+Illinois,c1.applied.men,46897,Common Data Set 2025-2026,sheet CDS-C; row 11,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,c1.applied.women,36114,Common Data Set 2025-2026,sheet CDS-C; row 12,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,c1.applied.unknown,34,Common Data Set 2025-2026,sheet CDS-C; row 13,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,c1.admitted.men,14656,Common Data Set 2025-2026,sheet CDS-C; row 16,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,c1.admitted.women,15713,Common Data Set 2025-2026,sheet CDS-C; row 17,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,c1.admitted.unknown,15,Common Data Set 2025-2026,sheet CDS-C; row 18,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,f1.housing.first-years,99%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Cell holds 0.99; formatted 0%.
+Illinois,f1.housing.undergraduates,37%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Cell holds 0.37; formatted 0%.
+Illinois,h4.graduates,7523,Common Data Set 2025-2026,sheet CDS-H; row 103,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,h5.borrowers,2844,Common Data Set 2025-2026,sheet CDS-H; row 110,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,h5.percent,38%,Common Data Set 2025-2026,sheet CDS-H; row 110,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Cell holds 0.38; formatted 0.00%.
+Illinois,i3.2-9,552,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.10-19,961,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.20-29,960,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.30-39,509,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.40-49,273,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.50-99,412,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.100+,373,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,
+Illinois,i3.total,4040,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,The seven sizes add up to 4040.
+Illinois,f1.out-of-state.first-years,17%,Common Data Set 2024-2025,sheet CDS-F; row 10,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Flat answer sheet; rows F101-F108 are the first-year column. Cell 0.1731189...; formatted 0%.
+Illinois,f1.out-of-state.undergraduates,15%,Common Data Set 2024-2025,sheet CDS-F; row 22,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Rows F109-F116 are the undergraduate column. Cell 0.14632834...; formatted 0%.
+Illinois,g1.year,2025-2026,Common Data Set 2024-2025,sheet CDS-G; rows 13 and 15,https://dair.illinois.edu/access-data/common-data-set/,reader-1,not sure: Flat sheet with no G1 heading. Only G002/G003 name 2025-2026 (costs not yet available box ticked; date 3/15/2025).
+Illinois,g1.tuition,33344,Common Data Set 2024-2025,sheet CDS-G; row 38,https://dair.illinois.edu/access-data/common-data-set/,reader-1,not sure: Out-of-state in the first block (G103-G106). Column heads are not printed; first block read as first-year. Second block (undergraduate) is 31832.
+Illinois,g1.fees,5056,Common Data Set 2024-2025,sheet CDS-G; row 48,https://dair.illinois.edu/access-data/common-data-set/,reader-1,not sure: First block (G111). Second block G115 is also 5056.
+Illinois,g1.food-and-housing,15184,Common Data Set 2024-2025,sheet CDS-G; row 49,https://dair.illinois.edu/access-data/common-data-set/,reader-1,not sure: First block (G112). Second block G116 is 14020.
+Illinois,g1.year,2024-2025,Common Data Set 2023-2024,sheet CDS-G; rows 7 and 16,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Intro and G1 text both say 2024-2025 costs; data 'Firm and Final'.
+Illinois,g1.tuition,31832,Common Data Set 2023-2024,sheet CDS-G; row 28,https://dair.illinois.edu/access-data/common-data-set/,reader-1,Out-of-state; First-Year column. Undergraduate column is 31208.
+Illinois,g1.fees,4928,Common Data Set 2023-2024,sheet CDS-G; row 31,https://dair.illinois.edu/access-data/common-data-set/,reader-1,First-Year column. Undergraduate column is 4860.
+Illinois,g1.food-and-housing,14460,Common Data Set 2023-2024,sheet CDS-G; row 32,https://dair.illinois.edu/access-data/common-data-set/,reader-1,First-Year column. Undergraduate column is 13772.
+Indiana,b1.full-time.men,18727,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b1.full-time.women,18725,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b1.full-time.unknown,3,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b1.part-time.men,387,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b1.part-time.women,335,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b1.part-time.unknown,0,Common Data Set 2025-2026,section B1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b2.total,38177,Common Data Set 2025-2026,section B2,https://iuapps.iu.edu/cds/,reader-2,Equals the sum of B1 total degree-seeking; full and part time.
+Indiana,b4.final-cohort,1530,Common Data Set 2025-2026,section B4-B21 (Fall 2019 cohort),https://iuapps.iu.edu/cds/,reader-2,not sure: The first column cell C reads 1530 but the Total column reads 8260. This item is the Total column; line C; which is 8260.
+Indiana,b4.graduated-in-six-years,6612,Common Data Set 2025-2026,section B4-B21 (Fall 2019 cohort),https://iuapps.iu.edu/cds/,reader-2,
+Indiana,b4.six-year-rate,80.04%,Common Data Set 2025-2026,section B4-B21 (Fall 2019 cohort),https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.applied.men,36410,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.applied.women,37658,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.applied.unknown,9,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.admitted.men,26562,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.admitted.women,29652,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,c1.admitted.unknown,4,Common Data Set 2025-2026,section C1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,f1.housing.first-years,96.66%,Common Data Set 2025-2026,section F1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,f1.housing.undergraduates,33.18%,Common Data Set 2025-2026,section F1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,h4.graduates,7577,Common Data Set 2025-2026,section H4,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,h5.borrowers,3010,Common Data Set 2025-2026,section H5,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,h5.percent,40%,Common Data Set 2025-2026,section H5,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.2-9,554,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.10-19,1010,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.20-29,1125,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.30-39,465,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.40-49,433,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.50-99,589,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.100+,303,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,i3.total,4479,Common Data Set 2025-2026,section I3,https://iuapps.iu.edu/cds/,reader-2,The seven sizes add up to 4479.
+Indiana,f1.out-of-state.first-years,43.19%,Common Data Set 2024-2025,section F1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,f1.out-of-state.undergraduates,41.90%,Common Data Set 2024-2025,section F1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,g1.year,2025-2026,Common Data Set 2024-2025,section G1,https://iuapps.iu.edu/cds/,reader-2,G1 names the FULL 2025-2026 year; although the form is for Fall 2024.
+Indiana,g1.tuition,$40369,Common Data Set 2024-2025,section G1,https://iuapps.iu.edu/cds/,reader-2,Out-of-state first-year. In-state and in-district are $10622.
+Indiana,g1.fees,$1522,Common Data Set 2024-2025,section G1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,g1.food-and-housing,$13984,Common Data Set 2024-2025,section G1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,g1.year,2024-2025,Common Data Set 2023-2024,section G1,https://iuapps.iu.edu/cds/,reader-2,G1 names the FULL 2024-2025 year; although the form is for Fall 2023.
+Indiana,g1.tuition,$39004.02,Common Data Set 2023-2024,section G1,https://iuapps.iu.edu/cds/,reader-2,Out-of-state first-year. In-state is $10312.46.
+Indiana,g1.fees,$1477.70,Common Data Set 2023-2024,section G1,https://iuapps.iu.edu/cds/,reader-2,
+Indiana,g1.food-and-housing,$13380,Common Data Set 2023-2024,section G1,https://iuapps.iu.edu/cds/,reader-2,
+Iowa,b1.full-time.men,9145,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b1.full-time.women,12463,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b1.full-time.unknown,308,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b1.part-time.men,470,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b1.part-time.women,548,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b1.part-time.unknown,31,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,b2.total,22965,Common Data Set 2025-2026,page 8,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Equals the sum of the six B1 degree-seeking cells.
+Iowa,b4.final-cohort,4925,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Fall 2019 cohort; total column; line C.
+Iowa,b4.graduated-in-six-years,3734,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Line G; total column.
+Iowa,b4.six-year-rate,75.82%,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Line H; total column.
+Iowa,c1.applied.men,12932,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,c1.applied.women,18432,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,c1.applied.unknown,90,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,c1.admitted.men,9991,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,c1.admitted.women,15089,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,c1.admitted.unknown,51,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,f1.housing.first-years,92%,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,f1.housing.undergraduates,28%,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,h4.graduates,3773,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,h5.borrowers,1925,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Row A; any loan program.
+Iowa,h5.percent,51%,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.2-9,569,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.10-19,841,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.20-29,656,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.30-39,261,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.40-49,132,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.50-99,279,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.100+,167,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,i3.total,,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,No Total column is printed in this table. The seven sizes add up to 2905.
+Iowa,f1.out-of-state.first-years,45.41,Common Data Set 2024-2025,page 26,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Printed without a percent sign.
+Iowa,f1.out-of-state.undergraduates,40.98,Common Data Set 2024-2025,page 26,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Printed without a percent sign.
+Iowa,g1.year,2025-2026,Common Data Set 2024-2025,page 27,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,G1 text says FULL 2025-2026; but the line above says provide 2024-2025 costs; and a ticked box says 2025-2026 costs not yet available (June 1; 2025).
+Iowa,g1.tuition,$31653.00,Common Data Set 2024-2025,page 27,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Out-of-state; first-year column. In-state $9565.00; non-resident $35333.00.
+Iowa,g1.fees,$2057.00,Common Data Set 2024-2025,page 27,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,g1.food-and-housing,$13680.00,Common Data Set 2024-2025,page 27,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Housing only $9180.00 and food only $4700.00 not used.
+Iowa,g1.year,2024-2025,Common Data Set 2023-2024,page 17,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,G1 says FULL 2024-2025; box ticked that 2024-2025 costs are not yet available (Jun-24). Printed page number on this PDF page is 18.
+Iowa,g1.tuition,$31374,Common Data Set 2023-2024,page 17,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Out-of-state and non-resident are both $31374; in-state $9286.
+Iowa,g1.fees,$1997,Common Data Set 2023-2024,page 17,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,
+Iowa,g1.food-and-housing,$12920,Common Data Set 2023-2024,page 17,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-3,Housing only and food only left blank.
+Maryland,b1.full-time.men,14965,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b1.full-time.women,14788,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b1.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b1.part-time.men,964,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b1.part-time.women,765,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b2.total,31482,Common Data Set 2025-2026,sheet CDS-B; row 81; column E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Column E; degree-seeking undergraduates; equals the four B1 degree-seeking cells summed.
+Maryland,b4.final-cohort,5299,Common Data Set 2025-2026,sheet CDS-B; row 107; column F,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Fall 2019 cohort; Total column.
+Maryland,b4.graduated-in-six-years,4677,Common Data Set 2025-2026,sheet CDS-B; row 111; column F,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,b4.six-year-rate,88%,Common Data Set 2025-2026,sheet CDS-B; row 112; column F,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Cell holds 0.8826193621438808 shown as 88% (percent format with no decimals).
+Maryland,c1.applied.men,33095,Common Data Set 2025-2026,sheet CDS-C; row 11,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,c1.applied.women,34006,Common Data Set 2025-2026,sheet CDS-C; row 12,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,c1.applied.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 13,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,c1.admitted.men,14151,Common Data Set 2025-2026,sheet CDS-C; row 16,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,c1.admitted.women,16067,Common Data Set 2025-2026,sheet CDS-C; row 17,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,c1.admitted.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 18,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,f1.housing.first-years,88.3%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,f1.housing.undergraduates,39.2%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,h4.graduates,5749,Common Data Set 2025-2026,sheet CDS-H; row 103,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,h5.borrowers,1802,Common Data Set 2025-2026,sheet CDS-H; row 110,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,h5.percent,31.34%,Common Data Set 2025-2026,sheet CDS-H; row 110,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Cell holds 0.3134.
+Maryland,i3.2-9,544,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.10-19,1306,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.20-29,743,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.30-39,455,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.40-49,274,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.50-99,444,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.100+,341,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,i3.total,4107,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Seven sizes add up to 4107.
+Maryland,f1.out-of-state.first-years,30.0%,Common Data Set 2024-2025,sheet CDS-F; row 5,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,f1.out-of-state.undergraduates,21.5%,Common Data Set 2024-2025,sheet CDS-F; row 5,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,g1.year,2025-2026,Common Data Set 2024-2025,sheet CDS-G; row 14,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,G1 text says FULL 2025-2026 academic year; one year ahead of the form's own year.
+Maryland,g1.tuition,$39464,Common Data Set 2024-2025,sheet CDS-G; row 26,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Out-of-state tuition; first-year column; in-state is $10087.
+Maryland,g1.fees,$1722,Common Data Set 2024-2025,sheet CDS-G; row 30,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,g1.food-and-housing,$15719,Common Data Set 2024-2025,sheet CDS-G; row 31,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,First-year column; the undergraduates column shows $15659.
+Maryland,g1.year,2024-2025,Common Data Set 2023-2024,sheet CDS-G; row 16,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,G1 text says full 2024-2025 academic year; one year ahead of the form's own year (2023-2024).
+Maryland,g1.tuition,$38690.00,Common Data Set 2023-2024,sheet CDS-G; row 28,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,Out-of-state; first-year; in-state is $9889.00.
+Maryland,g1.fees,$1616.00,Common Data Set 2023-2024,sheet CDS-G; row 31,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,
+Maryland,g1.food-and-housing,$15117.00,Common Data Set 2023-2024,sheet CDS-G; row 32,https://irpa.umd.edu/InstitutionalData/cds.html,reader-4,First-year column; the undergraduates column shows $15057.00.
+Michigan,b1.full-time.men,15349,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,b1.full-time.women,18585,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,b1.full-time.unknown,,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Unknown column exists but the cell is shaded grey and empty.
+Michigan,b1.part-time.men,630,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,b1.part-time.women,514,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,b1.part-time.unknown,,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Unknown column exists but the cell is shaded grey and empty.
+Michigan,b2.total,35078,Common Data Set 2025-2026,page 6,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Equals the sum of the four B1 degree-seeking cells.
+Michigan,b4.final-cohort,6808,Common Data Set 2025-2026,page 7-8,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Line C; Fall 2019; Total column (page 8).
+Michigan,b4.graduated-in-six-years,6345,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Line G Total column; D+E+F = 5601+628+116.
+Michigan,b4.six-year-rate,93%,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,c1.applied.men,53044,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,c1.applied.women,56068,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Row is labelled 'unknowns gender'; cell is shaded grey and empty.
+Michigan,c1.admitted.men,7593,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,c1.admitted.women,10322,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Cell is shaded grey and empty.
+Michigan,f1.housing.first-years,96%,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,f1.housing.undergraduates,26%,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,h4.graduates,7112,Common Data Set 2025-2026,page 42,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Printed after an arrow; no box.
+Michigan,h5.borrowers,2198,Common Data Set 2025-2026,page 43,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,h5.percent,31%,Common Data Set 2025-2026,page 43,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.2-9,734,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.10-19,1598,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.20-29,893,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.30-39,303,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.40-49,177,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.50-99,505,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.100+,349,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,i3.total,4559,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,The seven sizes add up to 4559.
+Michigan,f1.out-of-state.first-years,45%,Common Data Set 2024-2025,page 16,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,f1.out-of-state.undergraduates,43%,Common Data Set 2024-2025,page 16,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,
+Michigan,g1.year,2025-2026,Common Data Set 2024-2025,page 17,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Box '2025-2026 academic costs' ticked; date 7/18/2025; text says use 2024-25 figures if unavailable; so the figures may be estimates.
+Michigan,g1.tuition,$63480,Common Data Set 2024-2025,page 17,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Out-of-state; First-Year column. Undergraduate column is $65721. In-state is $17864.
+Michigan,g1.fees,$482,Common Data Set 2024-2025,page 17,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,'Required Fees (all students)'. International students line shows $1000.
+Michigan,g1.food-and-housing,$16246,Common Data Set 2024-2025,page 17,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,First-Year column; undergraduate column is also $16246.
+Michigan,g1.year,2024-2025,Common Data Set 2023-2024,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Text says provide 2024-25 costs; approximate date July 31; 2024 is given for final costs.
+Michigan,g1.tuition,$60614,Common Data Set 2023-2024,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,Out-of-state; First-Year column. Undergraduate column is $62749 (average of lower and upper division).
+Michigan,g1.fees,$332,Common Data Set 2023-2024,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,'Required fees (all students)'. International students line shows $1000.
+Michigan,g1.food-and-housing,$15328,Common Data Set 2023-2024,page 13,https://obp.umich.edu/campus-statistics/common-data-set/,reader-1,First-Year column.
+Michigan State,b1.full-time.men,18591,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,Row Total degree-seeking undergraduate students.
+Michigan State,b1.full-time.women,20055,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,
+Michigan State,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,Printed 0 in the total row; the rows above it are blank.
+Michigan State,b1.part-time.men,1367,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,
+Michigan State,b1.part-time.women,1184,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,
+Michigan State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds,reader-2,Printed 0 in the total row; the rows above it are blank.
+Michigan State,b2.total,41197,Common Data Set 2025-2026,page 6,https://ir.msu.edu/cds,reader-2,Equals the sum of B1 total degree-seeking; full and part time.
+Michigan State,b4.final-cohort,8470,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds,reader-2,Fall 2019 cohort; Total column; line C.
+Michigan State,b4.graduated-in-six-years,6860,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds,reader-2,D 5250 + E 1408 + F 202 = 6860.
+Michigan State,b4.six-year-rate,80.99,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds,reader-2,Printed without a percent sign.
+Michigan State,c1.applied.men,29174,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,c1.applied.women,33760,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,c1.applied.unknown,31,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,c1.admitted.men,24194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,c1.admitted.women,28194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,c1.admitted.unknown,23,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-2,
+Michigan State,f1.housing.first-years,95.00,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds,reader-2,Printed with two decimals and no percent sign; looks like a rounded estimate.
+Michigan State,f1.housing.undergraduates,40.00,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds,reader-2,Printed with two decimals and no percent sign; looks like a rounded estimate.
+Michigan State,h4.graduates,7667,Common Data Set 2025-2026,page 34,https://ir.msu.edu/cds,reader-2,
+Michigan State,h5.borrowers,3489,Common Data Set 2025-2026,page 35,https://ir.msu.edu/cds,reader-2,
+Michigan State,h5.percent,45.00,Common Data Set 2025-2026,page 35,https://ir.msu.edu/cds,reader-2,3489 of 7667 is 45.5 percent; so 45.00 as printed does not match the two counts.
+Michigan State,i3.2-9,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank. The page header reads Common Data Set 2024-2025.
+Michigan State,i3.10-19,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.20-29,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.30-39,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.40-49,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.50-99,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.100+,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Blank.
+Michigan State,i3.total,0,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds,reader-2,Printed 0 in the Total cell; but all seven size cells are blank; looks like an unfilled formula; not a count.
+Michigan State,f1.out-of-state.first-years,19.80,Common Data Set 2024-2025,page 28,https://ir.msu.edu/cds,reader-2,Printed without a percent sign.
+Michigan State,f1.out-of-state.undergraduates,16.50,Common Data Set 2024-2025,page 28,https://ir.msu.edu/cds,reader-2,Printed without a percent sign.
+Michigan State,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://ir.msu.edu/cds,reader-2,not sure: G1 text says FULL 2025-2026; but the line above says provide 2024-2025 costs; and the box for 2025-2026 not yet available is ticked (June 2025).
+Michigan State,g1.tuition,$43502.00,Common Data Set 2024-2025,page 29,https://ir.msu.edu/cds,reader-2,Out-of-state first-year; the non-resident line is also $43502.00. In-state is $16118.00. Same as the 2023-2024 form.
+Michigan State,g1.fees,$1840.00,Common Data Set 2024-2025,page 29,https://ir.msu.edu/cds,reader-2,
+Michigan State,g1.food-and-housing,$12564.00,Common Data Set 2024-2025,page 29,https://ir.msu.edu/cds,reader-2,Housing only $5188.00 and food only $7376.00 are also given.
+Michigan State,g1.year,2024-2025,Common Data Set 2023-2024,page 29,https://ir.msu.edu/cds,reader-2,Heading and G1 both name 2024-2025; the box for costs not available is not ticked.
+Michigan State,g1.tuition,$43502.00,Common Data Set 2023-2024,page 29,https://ir.msu.edu/cds,reader-2,Out-of-state first-year; the non-resident line is also $43502.00. In-state is $16118.00.
+Michigan State,g1.fees,$340.00,Common Data Set 2023-2024,page 29,https://ir.msu.edu/cds,reader-2,
+Michigan State,g1.food-and-housing,$11754.00,Common Data Set 2023-2024,page 29,https://ir.msu.edu/cds,reader-2,Housing only $4854.00 and food only $6900.00 are also given.
+Minnesota,b1.full-time.men,14147,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b1.full-time.women,16297,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b1.full-time.unknown,195,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b1.part-time.men,902,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b1.part-time.women,1045,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b1.part-time.unknown,46,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,b2.total,32632,Common Data Set 2025-2026,page 5,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Equals the sum of the six B1 degree-seeking cells. The Total Undergraduates column shows 0.
+Minnesota,b4.final-cohort,6256,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Fall 2019 cohort; total column; line C.
+Minnesota,b4.graduated-in-six-years,5330,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Line G is on the continuation page.
+Minnesota,b4.six-year-rate,85.20,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed without a percent sign.
+Minnesota,c1.applied.men,21161,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,c1.applied.women,22601,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,c1.applied.unknown,167,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,c1.admitted.men,16590,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,c1.admitted.women,17929,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,c1.admitted.unknown,129,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,f1.housing.first-years,75.28,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed without a percent sign.
+Minnesota,f1.housing.undergraduates,19.99,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed without a percent sign.
+Minnesota,h4.graduates,5585,Common Data Set 2025-2026,page 31,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,h5.borrowers,2656,Common Data Set 2025-2026,page 32,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Row A; any loan program.
+Minnesota,h5.percent,47.56,Common Data Set 2025-2026,page 32,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed with two decimals and no percent sign; although the column says nearest 1%.
+Minnesota,i3.2-9,468,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Page header says Common Data Set 2024-2025; but the text says Fall 2025.
+Minnesota,i3.10-19,1087,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.20-29,1053,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.30-39,474,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.40-49,337,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.50-99,516,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.100+,367,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,i3.total,4302,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,The seven sizes add up to 4302.
+Minnesota,f1.out-of-state.first-years,29.89,Common Data Set 2024-2025,page 26,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed without a percent sign.
+Minnesota,f1.out-of-state.undergraduates,25.53,Common Data Set 2024-2025,page 26,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Printed without a percent sign.
+Minnesota,g1.year,2025-2026,Common Data Set 2024-2025,page 27,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,G1 text says FULL 2025-2026; but the line above says provide 2024-2025 costs; and a ticked box says 2025-2026 costs not yet available (July 1).
+Minnesota,g1.tuition,$39018.00,Common Data Set 2024-2025,page 27,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Out-of-state; first-year column. In-state and in-district $16132.00; non-resident $39018.00.
+Minnesota,g1.fees,$2350.00,Common Data Set 2024-2025,page 27,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,
+Minnesota,g1.food-and-housing,$14822.00,Common Data Set 2024-2025,page 27,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Housing only $8402.00 and food only $6420.00 not used.
+Minnesota,g1.year,2024-2025,Common Data Set 2023-2024,page 33,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,G1 says FULL 2024-2025; box ticked that costs are not yet available (07/01).
+Minnesota,g1.tuition,,Common Data Set 2023-2024,page 33,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,G1 table is empty (continues on page 34).
+Minnesota,g1.fees,,Common Data Set 2023-2024,page 34,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Empty.
+Minnesota,g1.food-and-housing,,Common Data Set 2023-2024,page 34,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-3,Empty. Rest of section G also unfilled (placeholder text).
+Nebraska,b1.full-time.men,9289,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b1.full-time.women,9196,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b1.full-time.unknown,16,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b1.part-time.men,429,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b1.part-time.women,299,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b1.part-time.unknown,1,Common Data Set 2025-2026,section B1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,b2.total,19230,Common Data Set 2025-2026,section B2,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Equals the sum of the six B1 degree-seeking cells.
+Nebraska,b4.final-cohort,4222,Common Data Set 2025-2026,section B4-B21; Fall 2019 cohort; line C,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Total column.
+Nebraska,b4.graduated-in-six-years,2915,Common Data Set 2025-2026,section B4-B21; Fall 2019 cohort; line G,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Total column; D 2293 + E 532 + F 90 adds up.
+Nebraska,b4.six-year-rate,69%,Common Data Set 2025-2026,section B4-B21; Fall 2019 cohort; line H,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Printed as a whole percent.
+Nebraska,c1.applied.men,8295,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,c1.applied.women,10324,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,c1.applied.unknown,29,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,c1.admitted.men,7196,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,c1.admitted.women,9153,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,c1.admitted.unknown,23,Common Data Set 2025-2026,section C1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,f1.housing.first-years,91,Common Data Set 2025-2026,section F1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Printed without a percent sign.
+Nebraska,f1.housing.undergraduates,52,Common Data Set 2025-2026,section F1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Printed without a percent sign.
+Nebraska,h4.graduates,3206,Common Data Set 2025-2026,section H4,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Does not fit H5: 1885 borrowers at 46% implies a class of about 4100; not 3206 (1885/3206 is 59%).
+Nebraska,h5.borrowers,1885,Common Data Set 2025-2026,section H5; line A,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Any loan program.
+Nebraska,h5.percent,46%,Common Data Set 2025-2026,section H5; line A,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Does not match 1885 divided by the printed H4 of 3206.
+Nebraska,i3.2-9,171,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.10-19,360,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.20-29,483,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.30-39,226,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.40-49,162,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.50-99,198,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.100+,152,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,
+Nebraska,i3.total,1752,Common Data Set 2025-2026,section I3; CLASS SECTIONS,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Sum of the seven sizes matches.
+Nebraska,f1.out-of-state.first-years,24,Common Data Set 2024-2025,section F1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Printed without a percent sign.
+Nebraska,f1.out-of-state.undergraduates,24,Common Data Set 2024-2025,section F1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Printed without a percent sign.
+Nebraska,g1.year,2025-2026,Common Data Set 2024-2025,section G1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,The G1 text in this form 2024-2025 says FULL 2025-2026 academic year.
+Nebraska,g1.tuition,$27960,Common Data Set 2024-2025,section G1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Out-of-state tuition; first-year column; non-resident is the same. In-state is $8730.
+Nebraska,g1.fees,$2370,Common Data Set 2024-2025,section G1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Required fees. G4 says tuition and fees vary by program for 41% of students.
+Nebraska,g1.food-and-housing,$14210,Common Data Set 2024-2025,section G1,https://iea.unl.edu/common-data-set-2025-2026/,reader-5,Housing only $7960 plus food only $6250 equals this.
+Nebraska,g1.year,2024-2025,Common Data Set 2023-2024,page 40 and 41; section G1,https://web.archive.org/web/20240725212815/https://iea.unl.edu/executive-vice-chancellor/institutional-research-and-planning/sites/unl.edu.executive-vice-chancellor.institutional-research-and-planning/files/media/file/Common-Data-Set-2023-2024.pdf,reader-5,Heading says full 2024-2025 year; box ticked that 2024-2025 costs were not yet available; expected 7/15/2024.
+Nebraska,g1.tuition,,Common Data Set 2023-2024,page 41; section G1,https://web.archive.org/web/20240725212815/https://iea.unl.edu/executive-vice-chancellor/institutional-research-and-planning/sites/unl.edu.executive-vice-chancellor.institutional-research-and-planning/files/media/file/Common-Data-Set-2023-2024.pdf,reader-5,The G1 table is completely blank in the picture.
+Nebraska,g1.fees,,Common Data Set 2023-2024,page 41; section G1,https://web.archive.org/web/20240725212815/https://iea.unl.edu/executive-vice-chancellor/institutional-research-and-planning/sites/unl.edu.executive-vice-chancellor.institutional-research-and-planning/files/media/file/Common-Data-Set-2023-2024.pdf,reader-5,The G1 table is completely blank in the picture.
+Nebraska,g1.food-and-housing,,Common Data Set 2023-2024,page 41; section G1,https://web.archive.org/web/20240725212815/https://iea.unl.edu/executive-vice-chancellor/institutional-research-and-planning/sites/unl.edu.executive-vice-chancellor.institutional-research-and-planning/files/media/file/Common-Data-Set-2023-2024.pdf,reader-5,The G1 table is completely blank in the picture.
+Northwestern,b1.full-time.men,4147,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b1.full-time.women,4737,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b1.full-time.unknown,26,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b1.part-time.men,53,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b1.part-time.women,54,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b1.part-time.unknown,1,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,b2.total,9018,Common Data Set 2025-2026,page 7,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Middle column; equals the sum of the six B1 degree-seeking cells.
+Northwestern,b4.final-cohort,2006,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Fall 2019 cohort; Total column; line C.
+Northwestern,b4.graduated-in-six-years,1928,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Line G; Total column.
+Northwestern,b4.six-year-rate,96%,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Line H; Total column; printed as whole percent.
+Northwestern,c1.applied.men,25258,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,c1.applied.women,27390,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,c1.applied.unknown,28,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Label reads unknowns gender who applied.
+Northwestern,c1.admitted.men,1828,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,c1.admitted.women,2105,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,c1.admitted.unknown,0,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,f1.housing.first-years,99%,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,f1.housing.undergraduates,55%,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,h4.graduates,1696,Common Data Set 2025-2026,page 42,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,h5.borrowers,403,Common Data Set 2025-2026,page 43,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Row A; any loan program.
+Northwestern,h5.percent,24%,Common Data Set 2025-2026,page 43,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.2-9,1061,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.10-19,753,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.20-29,208,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.30-39,133,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.40-49,45,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.50-99,121,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.100+,42,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,i3.total,2363,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Sum of the seven sizes equals this.
+Northwestern,f1.out-of-state.first-years,79.0%,Common Data Set 2024-2025,page 27,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Printed with one decimal; the undergraduate cell has none.
+Northwestern,f1.out-of-state.undergraduates,76%,Common Data Set 2024-2025,page 27,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Question G1 and the line above it both name 2025-2026 (this is the 2024-2025 form). Box for costs not available is unchecked.
+Northwestern,g1.tuition,$69375.00,Common Data Set 2024-2025,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Private institution row; first-year column.
+Northwestern,g1.fees,$1214.00,Common Data Set 2024-2025,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,g1.food-and-housing,$21975.00,Common Data Set 2024-2025,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,g1.year,2024-2025,Common Data Set 2023-2024,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,Heading and G1 name 2024-2025; the not-available box is unchecked.
+Northwestern,g1.tuition,$67158.00,Common Data Set 2023-2024,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,A stray text 67; is printed under the table.
+Northwestern,g1.fees,$1164.00,Common Data Set 2023-2024,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Northwestern,g1.food-and-housing,$21126.00,Common Data Set 2023-2024,page 29,https://enrollment.northwestern.edu/data/common-data-set.html,reader-6,
+Ohio State,b1.full-time.men,21183,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b1.full-time.women,21705,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b1.part-time.men,1359,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b1.part-time.women,1186,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b2.total,45433,Common Data Set 2025-2026,page 6,https://irp.osu.edu/institutional-data-and-reports,reader-4,Middle column; equals the four B1 degree-seeking cells summed.
+Ohio State,b4.final-cohort,7701,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports,reader-4,Fall 2019 cohort; Total column.
+Ohio State,b4.graduated-in-six-years,6669,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,b4.six-year-rate,87.00,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed as 87.00 without a percent sign; 6669/7701 is 86.6 percent; so the form rounded.
+Ohio State,c1.applied.men,39510,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,c1.applied.women,41882,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,Blank on the form.
+Ohio State,c1.admitted.men,19444,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,c1.admitted.women,20603,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-4,Blank on the form.
+Ohio State,f1.housing.first-years,92.00,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed with two decimals and no percent sign.
+Ohio State,f1.housing.undergraduates,33.00,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed with two decimals and no percent sign.
+Ohio State,h4.graduates,8930,Common Data Set 2025-2026,page 34,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,h5.borrowers,3757,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,h5.percent,42.07,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed 42.07 with no percent sign although column says nearest 1%.
+Ohio State,i3.2-9,567,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,Page header of this page says 2024-2025 but text says Fall 2025.
+Ohio State,i3.10-19,1102,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.20-29,835,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.30-39,503,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.40-49,400,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.50-99,514,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.100+,314,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,
+Ohio State,i3.total,4235,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-4,Seven sizes add up to 4235.
+Ohio State,b1.full-time.men,21183,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,b1.full-time.women,21705,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed as 0 in the Unknown column
+Ohio State,b1.part-time.men,1359,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,b1.part-time.women,1186,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed as 0 in the Unknown column
+Ohio State,b2.total,45433,Common Data Set 2025-2026,page 6,https://irp.osu.edu/institutional-data-and-reports,reader-7,Equals the four B1 degree-seeking cells (21183+21705+1359+1186)
+Ohio State,b4.final-cohort,7701,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports,reader-7,Fall 2019 cohort; line C; Total column
+Ohio State,b4.graduated-in-six-years,6669,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports,reader-7,Line G; Total column
+Ohio State,b4.six-year-rate,87.00,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals and no percent sign; 6669/7701 is about 86.6
+Ohio State,c1.applied.men,39510,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,c1.applied.women,41882,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,Blank cell
+Ohio State,c1.admitted.men,19444,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,c1.admitted.women,20603,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-7,Blank cell
+Ohio State,f1.housing.first-years,92.00,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals; no percent sign
+Ohio State,f1.housing.undergraduates,33.00,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals; no percent sign
+Ohio State,h4.graduates,8930,Common Data Set 2025-2026,page 34,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,h5.borrowers,3757,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports,reader-7,Row A; any loan program
+Ohio State,h5.percent,42.07,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals; no percent sign; though the column asks for the nearest 1%
+Ohio State,i3.2-9,567,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.10-19,1102,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.20-29,835,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.30-39,503,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.40-49,400,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.50-99,514,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.100+,314,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,
+Ohio State,i3.total,4235,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports,reader-7,Equals the sum of the seven sizes. The page header of this page reads Common Data Set 2024-2025 although the file is the 2025-2026 form
+Ohio State,f1.out-of-state.first-years,30.00,Common Data Set 2024-2025,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed with two decimals and no percent sign.
+Ohio State,f1.out-of-state.undergraduates,22.00,Common Data Set 2024-2025,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-4,Printed with two decimals and no percent sign.
+Ohio State,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-4,not sure: Intro says provide 2024-2025 costs and a ticked box says 2025-2026 costs not yet available; but G1 text says FULL 2025-2026.
+Ohio State,g1.tuition,$41327.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-4,Out-of-state; first-year; non-resident (international) line is $44430.00; in-state $12545.00.
+Ohio State,g1.fees,$1096.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-4,First-year column.
+Ohio State,g1.food-and-housing,$15252.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-4,First-year column.
+Ohio State,f1.out-of-state.first-years,30.00,Common Data Set 2024-2025,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals; no percent sign
+Ohio State,f1.out-of-state.undergraduates,22.00,Common Data Set 2024-2025,page 28,https://irp.osu.edu/institutional-data-and-reports,reader-7,Printed with two decimals; no percent sign
+Ohio State,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-7,G1 text says FULL 2025-2026 year; but the line above G1 says provide 2024-2025 costs. The box says 2025-2026 costs not yet available is ticked.
+Ohio State,g1.tuition,$41327.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-7,First-year; Out-of-state. In-state is $12545.00; non-resident $44430.00
+Ohio State,g1.fees,$1096.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-7,First-year column; Required Fees
+Ohio State,g1.food-and-housing,$15252.00,Common Data Set 2024-2025,page 29,https://irp.osu.edu/institutional-data-and-reports,reader-7,First-year column; Food and Housing (on-campus). Housing only $10392.00; food only $4860.00
+Ohio State,g1.year,2024-2025,Common Data Set 2023-2024,page 59,https://irp.osu.edu/institutional-data-and-reports,reader-4,G1 and the lines above it say full 2024-2025; one year ahead of the form's own year.
+Ohio State,g1.tuition,$40022.00,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-4,Out-of-state; first-year; international line is $42950.00; in-state $13244.00. Undergraduate column differs.
+Ohio State,g1.fees,,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-4,Required Fees line is blank in both columns.
+Ohio State,g1.food-and-housing,$15258,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-4,First-year column; undergraduates cell is blank. Housing-only row shows text Housing Rate I in the undergraduates column.
+Ohio State,g1.year,2024-2025,Common Data Set 2023-2024,page 59,https://irp.osu.edu/institutional-data-and-reports,reader-7,G1 and the lines above it name 2024-2025; the cost-not-available checkbox is empty and the Tuition and Fee Data Provided are box is blank
+Ohio State,g1.tuition,$40022.00,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-7,First-Year; Out-of-state. In-state $13244.00 and international (non-resident) $42950.00. The In-district cell is blank
+Ohio State,g1.fees,,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-7,Required Fees cell is blank in both columns
+Ohio State,g1.food-and-housing,$15258,Common Data Set 2023-2024,page 60,https://irp.osu.edu/institutional-data-and-reports,reader-7,First-Year column; Food and Housing (on-campus); printed without cents. Housing only $9798; food only $5460
+Oregon,b1.full-time.men,8527,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b1.full-time.women,10931,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b1.full-time.unknown,96,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b1.part-time.men,505,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b1.part-time.women,533,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b1.part-time.unknown,13,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,b2.total,20605,Common Data Set 2025-2026,page 6,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Equals the sum of the six B1 degree-seeking cells.
+Oregon,b4.final-cohort,4462,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Line C; Fall 2019; Total column.
+Oregon,b4.graduated-in-six-years,3158,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Line G Total; D+E+F = 2548+519+91.
+Oregon,b4.six-year-rate,70.78,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Printed without a percent sign (percent points; not a fraction).
+Oregon,c1.applied.men,17548,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,c1.applied.women,23726,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,c1.applied.unknown,94,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,c1.admitted.men,15055,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,c1.admitted.women,21019,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,c1.admitted.unknown,74,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,f1.housing.first-years,94.00,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Printed with two decimals and no percent sign.
+Oregon,f1.housing.undergraduates,27.00,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Printed with two decimals and no percent sign.
+Oregon,h4.graduates,3457,Common Data Set 2025-2026,page 34,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,h5.borrowers,1399,Common Data Set 2025-2026,page 35,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,h5.percent,40.47,Common Data Set 2025-2026,page 35,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Printed without a percent sign. 1399/3457 = 40.47%.
+Oregon,i3.2-9,110,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.10-19,368,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.20-29,462,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.30-39,164,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.40-49,109,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.50-99,191,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.100+,173,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,i3.total,1577,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,The seven sizes add up to 1577. The page header in this file says 'Common Data Set 2024-2025'.
+Oregon,f1.out-of-state.first-years,48.9%,Common Data Set 2024-2025,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,f1.out-of-state.undergraduates,51.4%,Common Data Set 2024-2025,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,
+Oregon,g1.year,2025-2026,Common Data Set 2024-2025,page 17,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,G1 text says full 2025-2026 academic year; 'not available' box is not ticked.
+Oregon,g1.tuition,$43227,Common Data Set 2024-2025,page 17,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Out-of-state; First-Year column. Undergraduates $41224. Note says this is an average of four entering cohorts (Oregon Guarantee).
+Oregon,g1.fees,$2850,Common Data Set 2024-2025,page 17,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,First-Year column. Undergraduates $2695.
+Oregon,g1.food-and-housing,$17400,Common Data Set 2024-2025,page 17,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,First-Year column; undergraduates also $17400.
+Oregon,g1.year,2024-2025,Common Data Set 2023-2024,page 20,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Text says provide 2024-2025 costs; data 'Firm and Final'; not-available box not ticked.
+Oregon,g1.tuition,$41865,Common Data Set 2023-2024,page 20,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,Out-of-state; First-Year column. Undergraduate $39922. Note says tuition is an average of four entering cohorts (Oregon Guarantee).
+Oregon,g1.fees,$2733,Common Data Set 2023-2024,page 20,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,First-Year column. Undergraduate $2594.
+Oregon,g1.food-and-housing,$16611,Common Data Set 2023-2024,page 20,https://data.uoregon.edu/uo-overview/common-data-set,reader-1,First-Year column; undergraduate also $16611.
+Penn State,b1.full-time.men,21632,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Row Total degree-seeking.
+Penn State,b1.full-time.women,20020,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,b1.full-time.unknown,27,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,b1.part-time.men,504,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,b1.part-time.women,296,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,b2.total,42479.0,Common Data Set 2025-2026,page 6,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Printed with one decimal. Equals the sum of B1 total degree-seeking.
+Penn State,b4.final-cohort,8300.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Fall 2019 cohort; Total column; line C; printed with one decimal.
+Penn State,b4.graduated-in-six-years,7089.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,D 5874 + E 1033 + F 182 = 7089; printed with one decimal.
+Penn State,b4.six-year-rate,85%,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Rounded to a whole percent by the school; 7089 of 8300 is 85.4 percent.
+Penn State,c1.applied.men,47811,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,c1.applied.women,58615,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,c1.applied.unknown,121,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,c1.admitted.men,25375,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,c1.admitted.women,33514,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,c1.admitted.unknown,63,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,f1.housing.first-years,96,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Whole number; no percent sign.
+Penn State,f1.housing.undergraduates,35,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Whole number; no percent sign.
+Penn State,h4.graduates,7751,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,h5.borrowers,4083,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,h5.percent,53%,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.2-9,530,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.10-19,1122,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.20-29,1497,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.30-39,540,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.40-49,552,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.50-99,512,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.100+,412,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,i3.total,5165,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,The seven sizes add up to 5165.
+Penn State,f1.out-of-state.first-years,42,Common Data Set 2024-2025,page 23,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Whole number; no percent sign.
+Penn State,f1.out-of-state.undergraduates,38,Common Data Set 2024-2025,page 23,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Whole number; no percent sign.
+Penn State,g1.year,2025-2026,Common Data Set 2024-2025,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,not sure: G1 text names FULL 2025-2026; but a red line above the table says 2025-2026 costs are not yet available so the data reflect 2024-2025 costs.
+Penn State,g1.tuition,$41212.00,Common Data Set 2024-2025,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Out-of-state first-year; non-resident line is the same. In-state is $20066.00; G3 says tuition varies by year of study.
+Penn State,g1.fees,$578.00,Common Data Set 2024-2025,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,g1.food-and-housing,$15044.00,Common Data Set 2024-2025,page 25,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Housing only $9006.00 and food only $6038.00 are also given.
+Penn State,g1.year,2024-2025,Common Data Set 2023-2024,page 37,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,not sure: G1 names the full 2024-2025 year; but the box for 2024-2025 costs not available is ticked (7/1/2024) and the data field says Not Available.
+Penn State,g1.tuition,$39626.00,Common Data Set 2023-2024,page 38,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Out-of-state first-year; international line is the same. In-state is $19672.00; G3 says tuition varies by year of study.
+Penn State,g1.fees,$562.00,Common Data Set 2023-2024,page 38,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,
+Penn State,g1.food-and-housing,$13030.00,Common Data Set 2023-2024,page 38,https://opair.psu.edu/institutional-research/projects/cds/,reader-2,Housing only $7614.00 and food only $5416.00 are also given.
+Purdue,b1.full-time.men,24312,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,b1.full-time.women,16469,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,b1.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Printed as 0; not blank.
+Purdue,b1.part-time.men,1195,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,b1.part-time.women,1380,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Printed as 0; not blank.
+Purdue,b2.total,43356,Common Data Set 2025-2026,sheet CDS-B; row 85,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Middle column; equals the sum of the six B1 degree-seeking cells.
+Purdue,b4.final-cohort,8139,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Fall 2019 cohort; total column F.
+Purdue,b4.graduated-in-six-years,6827,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,b4.six-year-rate,84%,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.8388008 and is formatted as a whole percent; so it shows 84%.
+Purdue,c1.applied.men,53833,Common Data Set 2025-2026,sheet CDS-C; row 15,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,c1.applied.women,33387,Common Data Set 2025-2026,sheet CDS-C; row 16,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,c1.applied.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 17,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Blank.
+Purdue,c1.admitted.men,21509,Common Data Set 2025-2026,sheet CDS-C; row 20,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,c1.admitted.women,16372,Common Data Set 2025-2026,sheet CDS-C; row 21,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,c1.admitted.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 22,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Blank.
+Purdue,f1.housing.first-years,93%,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.927; formatted as a whole percent.
+Purdue,f1.housing.undergraduates,40%,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.402; formatted as a whole percent.
+Purdue,h4.graduates,8681,Common Data Set 2025-2026,sheet CDS-H; row 132,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,h5.borrowers,2988,Common Data Set 2025-2026,sheet CDS-H; row 145,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Row A; any loan program.
+Purdue,h5.percent,34%,Common Data Set 2025-2026,sheet CDS-H; row 145,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.34.
+Purdue,i3.2-9,1113,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.10-19,1164,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.20-29,1159,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.30-39,714,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.40-49,407,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.50-99,739,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.100+,438,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,i3.total,5734,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,The seven sizes add up to 5734.
+Purdue,f1.out-of-state.first-years,54%,Common Data Set 2024-2025,sheet CDS-F; row 6,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.5437; formatted as a whole percent.
+Purdue,f1.out-of-state.undergraduates,49%,Common Data Set 2024-2025,sheet CDS-F; row 6,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Cell holds 0.4868; formatted as a whole percent.
+Purdue,g1.year,2025-2026,Common Data Set 2024-2025,sheet CDS-G; row 12,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,G1 text says FULL 2025-2026; but row 5 says provide 2024-2025 costs. G5 lists 2025-26 and 2024-25 residents separately; room and board 13720 matches 2025-26 there.
+Purdue,g1.tuition,$28520,Common Data Set 2024-2025,sheet CDS-G; row 28,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Out-of-state. In-state $9718; non-resident alien $31830.
+Purdue,g1.fees,$274,Common Data Set 2024-2025,sheet CDS-G; row 32,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,
+Purdue,g1.food-and-housing,$13720,Common Data Set 2024-2025,sheet CDS-G; row 33,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Labelled Room and Board (on-campus) on this form.
+Purdue,g1.year,2023-2024,Common Data Set 2023-2024,sheet CDS-G; row 20,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,G0 and G1 both name 2023-2024; sheet says tuition and fee data are Firm and Final.
+Purdue,g1.tuition,$28010.00,Common Data Set 2023-2024,sheet CDS-G; row 38,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Out-of-state. In-state $9208.00; international $30010.00.
+Purdue,g1.fees,$784.00,Common Data Set 2023-2024,sheet CDS-G; row 41,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,Much higher than the $274 on the 2024-2025 form.
+Purdue,g1.food-and-housing,$10030.00,Common Data Set 2023-2024,sheet CDS-G; row 42,https://www.purdue.edu/idata/products-services/common-data-set/,reader-3,G1 housing only is $4860.00; but G5 housing only for commuters is $6810.00.
+Rutgers,b1.full-time.men,19018,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b1.full-time.women,19081,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b1.full-time.unknown,0,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b1.part-time.men,615,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b1.part-time.women,558,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b1.part-time.unknown,0,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b2.total,39272,Common Data Set 2025-2026,page 5,https://irds.rutgers.edu/CDS_page.html,reader-4,Middle column; equals the four B1 degree-seeking cells summed.
+Rutgers,b4.final-cohort,7071,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html,reader-4,Fall 2019 cohort; Total column.
+Rutgers,b4.graduated-in-six-years,5939,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,b4.six-year-rate,83.99,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed without a percent sign.
+Rutgers,c1.applied.men,36942,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,c1.applied.women,41163,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,c1.applied.unknown,17,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,c1.admitted.men,21265,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,c1.admitted.women,24525,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,c1.admitted.unknown,10,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,f1.housing.first-years,77.00,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed with two decimals and no percent sign.
+Rutgers,f1.housing.undergraduates,38.00,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed with two decimals and no percent sign.
+Rutgers,h4.graduates,6194,Common Data Set 2025-2026,page 33,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,h5.borrowers,2911,Common Data Set 2025-2026,page 34,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,h5.percent,47.00,Common Data Set 2025-2026,page 34,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed without a percent sign.
+Rutgers,i3.2-9,473,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,Page header of this page says 2024-2025 but text says Fall 2025.
+Rutgers,i3.10-19,850,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.20-29,943,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.30-39,424,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.40-49,253,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.50-99,535,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.100+,333,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,i3.total,3811,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html,reader-4,Seven sizes add up to 3811.
+Rutgers,f1.out-of-state.first-years,16.00,Common Data Set 2024-2025,page 27,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed with two decimals and no percent sign.
+Rutgers,f1.out-of-state.undergraduates,8.00,Common Data Set 2024-2025,page 27,https://irds.rutgers.edu/CDS_page.html,reader-4,Printed with two decimals and no percent sign.
+Rutgers,g1.year,2025-2026,Common Data Set 2024-2025,page 28,https://irds.rutgers.edu/CDS_page.html,reader-4,not sure: Intro says provide 2024-2025 costs and a ticked box says 2025-2026 costs not yet available (date 07/31); but G1 text says FULL 2025-2026.
+Rutgers,g1.tuition,,Common Data Set 2024-2025,page 28,https://irds.rutgers.edu/CDS_page.html,reader-4,First-year column is blank; undergraduates column shows out-of-state $35758.00 (in-state $14933.00).
+Rutgers,g1.fees,,Common Data Set 2024-2025,page 28,https://irds.rutgers.edu/CDS_page.html,reader-4,First-year column is blank; undergraduates column shows $3894.00.
+Rutgers,g1.food-and-housing,,Common Data Set 2024-2025,page 28,https://irds.rutgers.edu/CDS_page.html,reader-4,First-year column is blank; undergraduates column shows $16720.00.
+Rutgers,g1.year,2023-2024,Common Data Set 2023-2024,page 21,https://irds.rutgers.edu/CDS_page.html,reader-4,Table heading AY 2023-2024. An X marks costs not available yet; with date July 31; 2023.
+Rutgers,g1.tuition,$32436,Common Data Set 2023-2024,page 21,https://irds.rutgers.edu/CDS_page.html,reader-4,Out-of-state; first-year; in-state is $13674.
+Rutgers,g1.fees,$3565,Common Data Set 2023-2024,page 21,https://irds.rutgers.edu/CDS_page.html,reader-4,
+Rutgers,g1.food-and-housing,$14715,Common Data Set 2023-2024,page 21,https://irds.rutgers.edu/CDS_page.html,reader-4,
+UCLA,b1.full-time.men,13232,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b1.full-time.women,19489,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b1.full-time.unknown,319,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b1.part-time.men,247,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b1.part-time.women,239,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b1.part-time.unknown,8,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,b2.total,26983,Common Data Set 2025-2026,page 6,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,The middle column sums to 26983; but B1 degree-seeking total is 33534; which is the printed Total Undergraduates in B2.
+UCLA,b4.final-cohort,5919,Common Data Set 2025-2026,page 8; line C,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Total column.
+UCLA,b4.graduated-in-six-years,5493,Common Data Set 2025-2026,page 9; line G,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Total column; D 5098 + E 343 + F 52 adds up.
+UCLA,b4.six-year-rate,92.80,Common Data Set 2025-2026,page 9; line H,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed as 92.80 without a percent sign.
+UCLA,c1.applied.men,65079,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,c1.applied.women,73508,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,c1.applied.unknown,6499,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Unusually large unknown-sex group.
+UCLA,c1.admitted.men,5546,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,c1.admitted.women,7274,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,c1.admitted.unknown,839,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,f1.housing.first-years,98.90,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed with two decimals; no percent sign.
+UCLA,f1.housing.undergraduates,41.80,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed with two decimals; no percent sign.
+UCLA,h4.graduates,6013,Common Data Set 2025-2026,page 34,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,h5.borrowers,1597,Common Data Set 2025-2026,page 35; line A,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Any loan program.
+UCLA,h5.percent,26.56,Common Data Set 2025-2026,page 35; line A,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed with two decimals; no percent sign.
+UCLA,i3.2-9,647,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Page header says Common Data Set 2024-2025 although text says Fall 2025.
+UCLA,i3.10-19,538,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.20-29,429,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.30-39,196,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.40-49,126,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.50-99,295,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.100+,334,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,
+UCLA,i3.total,2565,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Sum of the seven sizes matches.
+UCLA,b1.full-time.men,13232,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b1.full-time.women,19489,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b1.full-time.unknown,319,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b1.part-time.men,247,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b1.part-time.women,239,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b1.part-time.unknown,8,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b2.total,26983,Common Data Set 2025-2026,page 6,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,b4.final-cohort,5919,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Fall 2019 cohort; line C; Total column
+UCLA,b4.graduated-in-six-years,5493,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Line G; Total column
+UCLA,b4.six-year-rate,92.80,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed with two decimals; no percent sign
+UCLA,c1.applied.men,65079,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,c1.applied.women,73508,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,c1.applied.unknown,6499,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Labelled unknown sex
+UCLA,c1.admitted.men,5546,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,c1.admitted.women,7274,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,c1.admitted.unknown,839,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Labelled unknown sex
+UCLA,f1.housing.first-years,98.90,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed without percent sign
+UCLA,f1.housing.undergraduates,41.80,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed without percent sign
+UCLA,h4.graduates,6013,Common Data Set 2025-2026,page 34,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,h5.borrowers,1597,Common Data Set 2025-2026,page 35,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,h5.percent,26.56,Common Data Set 2025-2026,page 35,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed with two decimals although column says nearest 1%
+UCLA,i3.2-9,647,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.10-19,538,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.20-29,429,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.30-39,196,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.40-49,126,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.50-99,295,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.100+,334,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,
+UCLA,i3.total,2565,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Sizes add up to 2565. Page header reads 2024-2025 in the 2025-2026 file.
+UCLA,f1.out-of-state.first-years,12.79,Common Data Set 2024-2025,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed with two decimals; no percent sign.
+UCLA,f1.out-of-state.undergraduates,11.96,Common Data Set 2024-2025,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Printed with two decimals; no percent sign.
+UCLA,g1.year,2025-2026,Common Data Set 2024-2025,page 29; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,G1 text says FULL 2025-2026; the line above it asks for 2024-2025 costs. Other box: tuition is cohort based.
+UCLA,g1.tuition,$51204.00,Common Data Set 2024-2025,page 29; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Out-of-state; first-year column (undergraduates $46650.00; in-state $13602.00). Tuition is cohort based.
+UCLA,g1.fees,$2099.00,Common Data Set 2024-2025,page 29; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,First-year column; undergraduates $2024.00.
+UCLA,g1.food-and-housing,$18960.00,Common Data Set 2024-2025,page 29; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Same in both columns.
+UCLA,f1.out-of-state.first-years,12.79,Common Data Set 2024-2025,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed without percent sign
+UCLA,f1.out-of-state.undergraduates,11.96,Common Data Set 2024-2025,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Printed without percent sign
+UCLA,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,not sure: G1 text says FULL 2025-2026; line above G1 and the check box say 2024-2025. Both years are printed.
+UCLA,g1.tuition,$51204.00,Common Data Set 2024-2025,page 29,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Out-of-state; first-year; non-resident same. In-state $13602.00. Other box: Tuition is cohort based; link cut off.
+UCLA,g1.fees,$2099.00,Common Data Set 2024-2025,page 29,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Required fees; first-year
+UCLA,g1.food-and-housing,$18960.00,Common Data Set 2024-2025,page 29,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Food and housing on campus; first-year
+UCLA,g1.year,2024-2025,Common Data Set 2023-2024,page 38; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Heading and G1 text both name 2024-2025.
+UCLA,g1.tuition,$47346,Common Data Set 2023-2024,page 38; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Out-of-state; first-year column; undergraduates $44555; in-state $13146.
+UCLA,g1.fees,$1948,Common Data Set 2023-2024,page 39; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Same in both columns.
+UCLA,g1.food-and-housing,$18369,Common Data Set 2023-2024,page 39; section G1,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-5,Same in both columns.
+UCLA,g1.year,2024-2025,Common Data Set 2023-2024,page 38,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Heading and G1 text both say 2024-2025; one year after the form year
+UCLA,g1.tuition,$47346,Common Data Set 2023-2024,page 38,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Out-of-state; first-year; international same. In-state $13146.
+UCLA,g1.fees,$1948,Common Data Set 2023-2024,page 39,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Required fees; first-year
+UCLA,g1.food-and-housing,$18369,Common Data Set 2023-2024,page 39,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-8,Food and housing on campus; first-year
+USC,b1.full-time.men,9612,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Page header says Common Data Set 2024-2025; but the dates in the form are fall 2025.
+USC,b1.full-time.women,10638,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Printed 0 in the Total degree-seeking row; the cells above it are blank.
+USC,b1.part-time.men,207,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,b1.part-time.women,152,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Printed 0 in the Total degree-seeking row.
+USC,b2.total,20609,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Equals the sum of the six B1 degree-seeking cells.
+USC,b4.final-cohort,3158,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Fall 2019 cohort; Total column; line C. Initial cohort (A; page 6) is 3166.
+USC,b4.graduated-in-six-years,2852,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,b4.six-year-rate,0.90310323,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Printed as a decimal; not as a percent.
+USC,c1.applied.men,37036,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,c1.applied.women,46419,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,c1.applied.unknown,33,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,c1.admitted.men,4580,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,c1.admitted.women,4759,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,c1.admitted.unknown,6,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,f1.housing.first-years,97%,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,f1.housing.undergraduates,36%,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,h4.graduates,3978,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,h5.borrowers,1334,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Row A any loan; but row B federal loans prints a larger number (1386).
+USC,h5.percent,34%,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/,reader-6,1334 of 3978 would be 33.5 percent; the federal row prints 35%.
+USC,i3.2-9,534,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.10-19,1394,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.20-29,398,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.30-39,229,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.40-49,246,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.50-99,282,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.100+,108,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,i3.total,3191,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Sum of the seven sizes equals this.
+USC,f1.out-of-state.first-years,46%,Common Data Set 2024-2025,page 21,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,f1.out-of-state.undergraduates,38%,Common Data Set 2024-2025,page 21,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,g1.year,2025-2026,Common Data Set 2024-2025,page 22,https://oir.usc.edu/category/common-data-set-archive/,reader-6,G1 names 2025-2026; yet the box that says 2025-2026 costs are not yet available is marked X; and prices are still given.
+USC,g1.tuition,$66640,Common Data Set 2024-2025,page 22,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Same amount as in the 2023-2024 form; which names 2024-2025.
+USC,g1.fees,$2047,Common Data Set 2024-2025,page 22,https://oir.usc.edu/category/common-data-set-archive/,reader-6,First-year column; undergraduates column prints $1597.
+USC,g1.food-and-housing,$19200,Common Data Set 2024-2025,page 22,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Housing only $11910 and food only $7920 are also given.
+USC,g1.year,2024-2025,Common Data Set 2023-2024,page 39,https://oir.usc.edu/category/common-data-set-archive/,reader-6,The box 2024-2025 academic costs not currently available is checked; yet prices are given on page 40.
+USC,g1.tuition,$66640.00,Common Data Set 2023-2024,page 40,https://oir.usc.edu/category/common-data-set-archive/,reader-6,
+USC,g1.fees,$2047.00,Common Data Set 2023-2024,page 40,https://oir.usc.edu/category/common-data-set-archive/,reader-6,First-year column; undergraduates column prints $1597.00.
+USC,g1.food-and-housing,$19200.00,Common Data Set 2023-2024,page 40,https://oir.usc.edu/category/common-data-set-archive/,reader-6,Housing only $11910.00; food only $7290.00.
+Washington,b1.full-time.men,13379,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b1.full-time.women,16828,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b1.full-time.unknown,110,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b1.part-time.men,876,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b1.part-time.women,936,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b1.part-time.unknown,11,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,b2.total,32140,Common Data Set 2025-2026,page 6,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Equals the sum of the six B1 degree-seeking cells.
+Washington,b4.final-cohort,6915,Common Data Set 2025-2026,page 8; line C,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Total column.
+Washington,b4.graduated-in-six-years,5896,Common Data Set 2025-2026,page 9; line G,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Total column; D 5159 + E 634 + F 103 adds up.
+Washington,b4.six-year-rate,0.85,Common Data Set 2025-2026,page 9; line H,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed as a fraction (0.85); not a percent.
+Washington,c1.applied.men,33584,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,c1.applied.women,39263,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,c1.applied.unknown,86,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,c1.admitted.men,13032,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,c1.admitted.women,17369,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,c1.admitted.unknown,45,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,f1.housing.first-years,70.00,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed with two decimals; no percent sign.
+Washington,f1.housing.undergraduates,24.40,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed with two decimals; no percent sign.
+Washington,h4.graduates,6612,Common Data Set 2025-2026,page 34,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,h5.borrowers,1706,Common Data Set 2025-2026,page 35; line A,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Any loan program.
+Washington,h5.percent,26.00,Common Data Set 2025-2026,page 35; line A,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed as 26.00; 1706 of 6612 is about 25.8%.
+Washington,i3.2-9,212,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Page header says Common Data Set 2024-2025 although text says Fall 2025.
+Washington,i3.10-19,411,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.20-29,519,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.30-39,246,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.40-49,172,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.50-99,360,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.100+,264,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,
+Washington,i3.total,2184,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Sum of the seven sizes matches.
+Washington,f1.out-of-state.first-years,27,Common Data Set 2024-2025,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed without a percent sign.
+Washington,f1.out-of-state.undergraduates,23,Common Data Set 2024-2025,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Printed without a percent sign.
+Washington,g1.year,2025-2026,Common Data Set 2024-2025,page 29; section G1,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,G1 text says FULL 2025-2026; the line above asks for 2024-2025 costs. Box ticked that 2025-2026 costs are not yet available; date 6/1/2025.
+Washington,g1.tuition,42105,Common Data Set 2024-2025,page 29; section G1,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Out-of-state; first-year column; non-resident is the same; in-state 11869.
+Washington,g1.fees,1104,Common Data Set 2024-2025,page 29; section G1,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Same in both columns.
+Washington,g1.food-and-housing,18405,Common Data Set 2024-2025,page 29; section G1,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Housing 12117 plus food 6288 equals this.
+Washington,g1.year,2024-2025,Common Data Set 2023-2024,sheet CDS-G; row 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,G1 text says full 2024-2025. Row 9 reads Not Available and row 11 gives 2024-06-01 as the date costs would be available.
+Washington,g1.tuition,40878,Common Data Set 2023-2024,sheet CDS-G; row 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Out-of-state; First-Year column (C); non-resident equal; in-state 11524.
+Washington,g1.fees,1119,Common Data Set 2023-2024,sheet CDS-G; row 31,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Same in both columns.
+Washington,g1.food-and-housing,17982,Common Data Set 2023-2024,sheet CDS-G; row 32,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-5,Housing 12117 plus food 5865 equals this.
+Wisconsin,b1.full-time.men,16232,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column C.
+Wisconsin,b1.full-time.women,19312,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column D.
+Wisconsin,b1.full-time.unknown,5,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column E.
+Wisconsin,b1.part-time.men,836,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,b1.part-time.women,813,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,b2.total,37198,Common Data Set 2025-2026,sheet CDS-B; row 81,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column E; equals the sum of the six B1 degree-seeking cells.
+Wisconsin,b4.final-cohort,7550,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Fall 2019 cohort; column F (Total).
+Wisconsin,b4.graduated-in-six-years,6772,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,b4.six-year-rate,89.7%,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Cell holds 0.8969536423841059; shown with one decimal as a percent.
+Wisconsin,c1.applied.men,36086,Common Data Set 2025-2026,sheet CDS-C; row 11,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,c1.applied.women,37800,Common Data Set 2025-2026,sheet CDS-C; row 12,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,c1.applied.unknown,26,Common Data Set 2025-2026,sheet CDS-C; row 13,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,c1.admitted.men,13597,Common Data Set 2025-2026,sheet CDS-C; row 16,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,c1.admitted.women,16559,Common Data Set 2025-2026,sheet CDS-C; row 17,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,c1.admitted.unknown,11,Common Data Set 2025-2026,sheet CDS-C; row 18,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,f1.housing.first-years,94%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column C.
+Wisconsin,f1.housing.undergraduates,25%,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column D.
+Wisconsin,h4.graduates,7817,Common Data Set 2025-2026,sheet CDS-H; row 103,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column F.
+Wisconsin,h5.borrowers,2545,Common Data Set 2025-2026,sheet CDS-H; row 110,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column D; row A any loan program.
+Wisconsin,h5.percent,33.00%,Common Data Set 2025-2026,sheet CDS-H; row 110,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Cell holds 0.33 shown with two decimals; 2545 of 7817 would be 32.6 percent.
+Wisconsin,i3.2-9,471,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column D.
+Wisconsin,i3.10-19,1019,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.20-29,599,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.30-39,269,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.40-49,203,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.50-99,410,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.100+,368,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,i3.total,3339,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Column K; sum of the seven sizes equals this.
+Wisconsin,f1.out-of-state.first-years,51.00,Common Data Set 2024-2025,page 28,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Printed with two decimals and no percent sign.
+Wisconsin,f1.out-of-state.undergraduates,46.00,Common Data Set 2024-2025,page 28,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Printed with two decimals and no percent sign.
+Wisconsin,g1.year,2025-2026,Common Data Set 2024-2025,page 29,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,not sure: G1 text says FULL 2025-2026; but the line above says provide 2024-2025 costs. 2025-2026 box checked; date 8/1/2025. Prices look like 2024-25.
+Wisconsin,g1.tuition,42530.88,Common Data Set 2024-2025,page 29,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Out-of-state row. In-state 10506.48; non-resident (international) 43530.96. Same value in both columns.
+Wisconsin,g1.fees,1659.98,Common Data Set 2024-2025,page 29,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,g1.food-and-housing,14520,Common Data Set 2024-2025,page 29,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,
+Wisconsin,g1.year,2024-2025,Common Data Set 2023-2024,page 47,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Box 2024-2025 costs not currently available is checked; approximate date 8/1/2024.
+Wisconsin,g1.tuition,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,All of the G1 table is blank; public and private.
+Wisconsin,g1.fees,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Blank.
+Wisconsin,g1.food-and-housing,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Blank.

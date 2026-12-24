@@ -1,0 +1,18 @@
+[package]
+name = "referee"
+description = "Decides every match, season and bracket from the data. The only place where a winner is made."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# The example reads a table, and that can go wrong. So `cargo test` runs the test inside it too.
+[[example]]
+name = "one_match"
+test = true
+
+[dependencies]
+wasm-bindgen.workspace = true

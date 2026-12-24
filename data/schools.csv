@@ -1,0 +1,19 @@
+school,unitid,official_name,town,state,control,lat,lon,source,url
+Illinois,145637,University of Illinois Urbana-Champaign,Champaign,IL,public,40.1047,-88.2291,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Indiana,151351,Indiana University-Bloomington,Bloomington,IN,public,39.1661,-86.5266,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Iowa,153658,University of Iowa,Iowa City,IA,public,41.6619,-91.5364,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Maryland,163286,University of Maryland-College Park,College Park,MD,public,38.9882,-76.9447,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Michigan,170976,University of Michigan-Ann Arbor,Ann Arbor,MI,public,42.2784,-83.7348,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Michigan State,171100,Michigan State University,East Lansing,MI,public,42.7321,-84.4761,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Minnesota,174066,University of Minnesota-Twin Cities,Minneapolis,MN,public,44.9729,-93.2355,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Nebraska,181464,University of Nebraska-Lincoln,Lincoln,NE,public,40.8176,-96.7005,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Northwestern,147767,Northwestern University,Evanston,IL,private,42.0504,-87.6799,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Ohio State,204796,Ohio State University-Main Campus,Columbus,OH,public,39.9998,-83.0075,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Oregon,209551,University of Oregon,Eugene,OR,public,44.0451,-123.0758,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Penn State,214777,Pennsylvania State University-Main Campus,University Park,PA,public,40.7965,-77.8628,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Purdue,243780,Purdue University-Main Campus,West Lafayette,IN,public,40.4282,-86.9144,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Rutgers,186380,Rutgers University-New Brunswick,New Brunswick,NJ,public,40.4988,-74.4463,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+UCLA,110662,University of California-Los Angeles,Los Angeles,CA,public,34.0718,-118.4422,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+USC,123961,University of Southern California,Los Angeles,CA,private,34.0213,-118.2842,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Washington,236948,University of Washington-Seattle Campus,Seattle,WA,public,47.6554,-122.3051,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip
+Wisconsin,240444,University of Wisconsin-Madison,Madison,WI,public,43.0754,-89.4041,IPEDS HD2025,https://nces.ed.gov/ipeds/complete-data-files/HD2025.zip

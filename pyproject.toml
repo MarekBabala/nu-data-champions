@@ -1,0 +1,48 @@
+# The Python half of the project: scripts that gather, build and check. None of it runs in the
+# browser. uv (https://docs.astral.sh/uv/) installs what is needed and runs it: uv run scripts/files.py
+[project]
+name = "nu-data-champions"
+version = "0.1.0"
+description = "Scripts that gather, build and check the Big Ten data visualization"
+requires-python = ">=3.15.3"
+dependencies = [
+    "openpyxl==3.1.5",  # reads Excel files
+    "pillow==13.0.0",  # reads and writes pictures
+    "pypdfium2==5.16.0",  # reads PDF files, with the PDF engine of the Chrome browser
+]
+
+[dependency-groups]
+dev = [
+    "mypy==2.5.0",
+    "ruff==0.17.8",
+    "types-openpyxl==3.1.5.20261223",
+]
+
+[tool.uv]
+package = false
+# Everything we use comes ready-made. A package that wants to run its own code while it is installed is refused.
+no-build = true
+# The one minimum among all our versions. uv only installs the exact versions of the others, so a newer uv gives the
+# same result, and nobody has to go back to an older one.
+required-version = ">=0.14.0"
+# Northwestern's advice: let others find a bad release first. Nothing younger than a day is installed.
+exclude-newer = "1 day"
+
+# Our Python style: what Ruff formats and flags, plus strict types (rule CODE-3 in AGENTS.md).
+[tool.ruff]
+line-length = 120
+extend-exclude = ["BigTen_CDS"]
+
+[tool.ruff.lint]
+# Style, mistakes, import order, modern Python, likely bugs, security.
+select = ["E", "W", "F", "I", "UP", "B", "S"]
+# Our scripts run git, cargo and tesseract with fixed words, never with text from outside.
+ignore = ["S603", "S607"]
+
+[tool.mypy]
+strict = true
+files = ["scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*"]  # comes without a description of its types
+ignore_missing_imports = true

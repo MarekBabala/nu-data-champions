@@ -1,0 +1,29 @@
+# The Rust half of the project. Two small programs that never import each other:
+#   crates/referee  decides who wins, from the data
+#   crates/tumbler  makes things fall over, and never sees the data
+[workspace]
+members = ["crates/referee", "crates/tumbler"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+# Pinned: this must match the wasm-bindgen command-line tool exactly.
+wasm-bindgen = "=0.2.130"
+
+# Tests and terminal examples: quick to build, and quick enough to run.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+# What goes to the browser: slow to build, small to download, fast to run.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

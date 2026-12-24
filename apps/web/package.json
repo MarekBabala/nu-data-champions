@@ -1,0 +1,27 @@
+{
+  "name": "nu-data-champions-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "bun test speed && bun test --parallel --path-ignore-patterns='**/speed*'",
+    "style": "biome check .",
+    "style:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "astro": "7.5.3",
+    "three": "0.188.0"
+  },
+  "trustedDependencies": [],
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

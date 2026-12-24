@@ -1,0 +1,26 @@
+# Installed or built, never written by hand
+node_modules/
+dist/
+dist-folder/
+.astro/
+.venv/
+/target/
+apps/web/src/wasm/
+apps/web/screenshots/
+
+# Not for the public: decisions, ideas, plans and unchecked notes. On Marek's computer only (rule SEC-4)
+/private/
+
+# The forms of the universities. They are not ours to publish, and they name people who work there. Our scripts
+# read them, and scripts/get_forms.py fetches them from a public place at Northwestern
+/BigTen_CDS/
+
+# Notes a tool keeps for itself
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+
+# Private to one machine
+.env
+.env.*
+.claude/settings.local.json

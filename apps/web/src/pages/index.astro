@@ -1,0 +1,382 @@
+---
+import { Font } from 'astro:assets';
+/**
+ * The page: a match between any two of the 18 schools.
+ *
+ * - Version: 1.5.0 (8 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-24 03:10 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-24 11:38 CST by Marek Babala (no school is greyed out any more, and a link to the code)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ *
+ * Purpose: holds every word and number as real HTML, so the page makes sense before, and without, any
+ * script or 3D (rule WEB-7).
+ *
+ * Inputs: the tables in data/, read by src/league.js, and the referee, which works out the example results of all
+ * 153 matches while the site is built.
+ *
+ * Outputs: index.html. It shows the match of two schools, and carries the numbers of all 18 as JSON for src/main.js.
+ *
+ * Run: `bun run dev` or `bun run build`, after `scripts/build-wasm.sh`
+ */
+import { readFileSync } from 'node:fs';
+import '../styles/page.css';
+import { openReferee } from '../engines/referee.js';
+import { readLeague } from '../league.js';
+import { allPairs, pickMatch } from '../match.js';
+import {
+  counted,
+  PRESETS,
+  position,
+  proud,
+  side,
+  sourceMore,
+  sourceName,
+  spoken,
+  sum,
+  taken,
+  tippingPoint,
+  title,
+  verdict,
+  winner,
+  wish,
+} from '../words.js';
+
+const league = readLeague();
+const referee = await openReferee(league, { bytes: readFileSync('src/wasm/referee/referee_bg.wasm') });
+
+// The browser works these out again and compares (rule WEB-2).
+const expected = allPairs(league).map((pair) => PRESETS.map(({ mix }) => referee.play(pair, mix).score));
+
+// The match that is on the page before anybody chooses another one.
+const pair = ['Northwestern', 'Illinois'].map((school) => league.schools.findIndex(({ name }) => name === school));
+const match = pickMatch(league, pair);
+const { name: opening, mix } = PRESETS[0];
+const { gains, score } = referee.play(pair, mix);
+const tip = tippingPoint(match, mix, referee.tippingPoint(pair, mix), score);
+const SIDES = ['first', 'second'];
+/** All 18 schools as the choices of one menu. */
+const choices = (i) => league.schools.map(({ name }, place) => ({ name, place, selected: place === pair[i] }));
+/** How wide a bar is drawn. Without a number there is none, and no groove for it either. */
+const width = (height) => (height === null ? 0 : (100 * height).toFixed(1));
+const message = 'There is no best Big Ten school. Only the best one for what you value.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title(match)}</title>
+    <meta name="description" content={message} />
+    {/* Search engines may list the page once the contest entry is finished. Until then only the link leads here. */}
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <Font cssVariable="--typeface" preload />
+  </head>
+  <body>
+    <a class="skip-link" href="#faders">Go to the faders</a>
+
+    <main>
+      <div class="arena">
+        <canvas id="stage" class="needs-picture" aria-hidden="true"></canvas>
+
+        <header class="opening">
+          <h1>There is no best Big Ten school. <span>Only the best one for what you value.</span></h1>
+        </header>
+
+        <noscript>
+          <p>
+            This is the match for a visitor whose wish is “{opening}”. Other schools and other wishes need JavaScript,
+            because your own computer works out who wins. The numbers of these two schools are in the table below.
+          </p>
+        </noscript>
+
+        <section class="desk needs-script" aria-labelledby="desk-title">
+          <h2 id="desk-title">Pick two schools and what you want</h2>
+          <div class="presets" role="group" aria-label="Examples to start from, and who wins them">
+            {
+              PRESETS.map(({ name, mix: wishes }, i) => {
+                const result = referee.play(pair, wishes).score;
+                return (
+                  <button type="button" disabled data-preset={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                    {name}
+                    <i class={`mark ${side(result[0] - result[1])}`} aria-hidden="true" />
+                    <span class="unseen">{winner(match, result)}</span>
+                  </button>
+                );
+              })
+            }
+          </div>
+          <button type="button" disabled class="play needs-motion" id="play">Play the match</button>
+          <div class="dial needs-motion">
+            <label for="goat">Goat dial</label>
+            <input
+              type="range"
+              disabled
+              autocomplete="off"
+              id="goat"
+              min="0"
+              max="11"
+              step="1"
+              value="3"
+              aria-describedby="goat-says"
+            />
+            <b class="you" id="goat-now" aria-hidden="true">3</b>
+            <small id="goat-says">how silly they fall, never who wins</small>
+          </div>
+        </section>
+
+        <section class="result" aria-labelledby="result-title">
+          <h2 id="result-title" class="unseen">The result</h2>
+          <div class="score">
+            <span class="side first">
+              <i class="mark first" aria-hidden="true"></i>
+              <span class="instead-of-faders" data-school="first">{match.schools[0]}</span>
+              <select class="needs-script" disabled autocomplete="off" data-choose="first" aria-label="The first school">
+                {
+                  choices(0).map(({ name, place, selected }) => (
+                    <option value={place} selected={selected}>
+                      {name}
+                    </option>
+                  ))
+                }
+              </select>
+            </span>
+            <b class="first" data-score="first">{score[0]}</b>
+            <span class="to">to</span>
+            <b class="second" data-score="second">{score[1]}</b>
+            <span class="side second">
+              <i class="mark second" aria-hidden="true"></i>
+              <span class="instead-of-faders" data-school="second">{match.schools[1]}</span>
+              <select class="needs-script" disabled autocomplete="off" data-choose="second" aria-label="The second school">
+                {
+                  choices(1).map(({ name, place, selected }) => (
+                    <option value={place} selected={selected}>
+                      {name}
+                    </option>
+                  ))
+                }
+              </select>
+            </span>
+            {
+              SIDES.map((which, i) => (
+                <span class={`sum ${which}`}>
+                  <span class="unseen"><span data-school={which}>{match.schools[i]}</span>: </span>
+                  <span data-sum={which}>{sum(match, gains, i)}</span>
+                </span>
+              ))
+            }
+          </div>
+          <p class="verdict">
+            <b id="verdict" role="status">{verdict(match, score, mix)}</b>{' '}
+            <span id="tipping">{tip}</span>
+          </p>
+          <p class="proud" id="proud">{proud(match, score)}</p>
+        </section>
+
+        <div class="view needs-picture" id="view"></div>
+
+        <section class="mixer" aria-labelledby="faders-title">
+          <h2 id="faders-title" class="unseen">The ten faders</h2>
+          <p class="score-bar" aria-hidden="true">
+            <i class="mark first"></i><span data-school="first">{match.schools[0]}</span>
+            <b data-score="first">{score[0]}</b>
+            <b data-score="second">{score[1]}</b>
+            <span data-school="second">{match.schools[1]}</span><i class="mark second"></i>
+          </p>
+          <div class="bands" id="faders">
+            {
+              match.measures.map((measure, band) => (
+                <div class="band" data-band={band} data-winner={side(gains[band])}>
+                  <h3 id={`label-${measure.id}`}>{measure.label}</h3>
+                  <p class="values" id={`values-${measure.id}`}>
+                    {SIDES.map((which, i) => (
+                      <span>
+                        <i class={`mark ${which}`} aria-hidden="true" />
+                        <span class="unseen"><span data-school={which}>{match.schools[i]}</span>: </span>
+                        <span data-value={which}>{measure.printed[i]}</span>
+                      </span>
+                    ))}
+                    <small>{counted(measure)}</small>
+                    <svg class="bars" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                      {SIDES.map((which, i) => (
+                        <Fragment>
+                          <rect class="full" y={i * 7} width={measure.heights[i] === null ? 0 : 100} height="5" />
+                          <rect class={which} y={i * 7} width={width(measure.heights[i])} height="5" />
+                        </Fragment>
+                      ))}
+                    </svg>
+                  </p>
+                  <div class="fader needs-script">
+                    <input
+                      type="range"
+                      disabled
+                      autocomplete="off"
+                      min={measure.better === 'either' ? -11 : 0}
+                      max="11"
+                      step="1"
+                      value={mix[band]}
+                      aria-labelledby={`label-${measure.id}`}
+                      aria-describedby={`values-${measure.id}`}
+                      aria-valuetext={spoken(match, measure, mix[band], gains[band])}
+                    />
+                  </div>
+                  <p class="wish">
+                    <b class="you">{position(mix[band])}</b> <span>{wish(measure, mix[band])}</span>
+                  </p>
+                  <p class="taken">{taken(match, measure, mix[band], gains[band])}</p>
+                </div>
+              ))
+            }
+          </div>
+          <p class="trouble" id="trouble" hidden></p>
+        </section>
+      </div>
+
+      <div class="more">
+        <section class="needs-script" aria-labelledby="crowd-title">
+          <h2 id="crowd-title">And with other wishes?</h2>
+          <p>
+            Your wishes are one way to set ten faders. Let your computer set them at random, a million times, and
+            count who wins.
+          </p>
+          <button type="button" disabled id="ask-crowd">Play a million random matches</button>
+          <div class="crowd-bar" id="crowd-bar" hidden aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="crowd" id="crowd" role="status"></p>
+        </section>
+
+        <section aria-labelledby="table-title">
+          <h2 id="table-title">The same match as a table</h2>
+          <p>
+            Six of the ten come from the <b>Common Data Set</b>, a form with the same questions for every university:
+            how many people applied, how big the classes are, how many students finish. The schools fill it in once a
+            year and publish it themselves. Prices and home states come from the US Department of Education, city sizes
+            from the US Census Bureau, and sunshine from NASA. Every number was read twice, in two different ways.
+            That finds our mistakes, but not those of the sources.
+          </p>
+          <div class="scroll" role="group" aria-label="The table. It scrolls sideways on a narrow screen." tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">What is compared</th>
+                  {SIDES.map((which, i) => <th scope="col" data-school={which}>{match.schools[i]}</th>)}
+                  <th scope="col">Your fader</th>
+                  <th scope="col">Points</th>
+                  <th scope="col">Where the numbers come from</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  match.measures.map((measure, band) => (
+                    <tr data-row={band}>
+                      <th scope="row">
+                        {measure.label} <small>{measure.unit}</small>
+                      </th>
+                      {SIDES.map((which, i) => <td data-value={which}>{measure.printed[i]}</td>)}
+                      <td data-cell="fader">{position(mix[band])}</td>
+                      <td data-cell="taken">{taken(match, measure, mix[band], gains[band])}</td>
+                      <td class="sources">
+                        {SIDES.map((which, i) => (
+                          <p data-source={which}>
+                            <a href={measure.sources[i].url}>{sourceName(match.schools[i], measure.sources[i])}</a>
+                            <span>{sourceMore(measure.sources[i])}</span>
+                          </p>
+                        ))}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="how-title">
+          <h2 id="how-title">How to read it</h2>
+          <ul>
+            <li>
+              <b>A fader</b> says what you want, and how much. The school that has more of it takes all the points of
+              that fader, whether it leads by a hair or by a mile. So 28 to 2 means: ahead on almost everything you
+              asked for. It does not mean: far better.
+            </li>
+            <li class="needs-script">
+              <b>The marks on the examples</b> (<i class="mark first" aria-hidden="true"></i><span data-school="first"
+                >{match.schools[0]}</span
+              >, <i class="mark second" aria-hidden="true"></i><span data-school="second">{match.schools[1]}</span>) show
+              who wins them. The same two schools, but other wishes, and often another winner.
+            </li>
+            <li>
+              <b>No signal</b> means that a school has not published this number. It is not a zero. That measure then
+              gives no points to either side<span class="needs-picture">, and that school has no tower there</span>.
+            </li>
+            <li class="needs-picture">
+              <b>Two towers side by side</b> are one measure, in the order of the faders. Each starts at zero. If the
+              number is a percentage, a full tower is 100% and each block is 5%. If it is not, the larger of the two
+              numbers fills its tower. So compare a tower with its partner, and not with the other pairs. The faint
+              blocks show how tall a full tower is.
+            </li>
+            <li class="instead-of-picture">
+              <b>Two bars, one above the other,</b> are one measure. Each starts at zero. If the number is a percentage,
+              a full bar is 100%. If it is not, the larger of the two numbers fills its bar.
+            </li>
+            <li class="needs-picture">
+              <b>A bright tower</b> won its measure with your wishes, and the dark one beside it lost. Where your fader
+              stands at 0 nobody wins, and both towers are dim.{' '}
+              <span class="needs-motion"
+                >When a match is played, the dark one falls and stands up again. The physics decides how it falls, never
+                which one.</span
+              >
+            </li>
+            <li class="needs-motion">
+              <b>The goat dial</b> says how silly a fall may look, from 0 (nothing falls) to 11. The result is the same
+              at every setting.
+            </li>
+            <li class="needs-picture">
+              <b>The two beams</b> stand on the two campuses and share out the points in play. The number beside each
+              town is its points.
+            </li>
+            <li class="needs-picture">
+              <b>Scenery:</b> the board and the stars. The lights of the Earth at night are real: NASA put them
+              together from satellite pictures.
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p id="self-check">
+        The program that decides who wins worked out the examples for every two schools when this page was built. Your
+        browser works them out again before it uses the program.
+      </p>
+      <p>
+        Numbers: Common Data Sets of the 18 universities, gathered by Colby Witherup Wood; the US Department of
+        Education (IPEDS, the government’s survey of all colleges); and the US Census Bureau. Sunshine: “The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research
+        Center’s Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science
+        Division.” (POWER Climatology, version 2.10.2, on 24 December 2026.)
+      </p>
+      <p>
+        Night lights: NASA, put together from pictures of 2012 and 2016. We acknowledge the use of imagery provided by
+        services from NASA’s Global Imagery Browse Services (GIBS), part of NASA’s Earth Science Data and Information
+        System (ESDIS).
+      </p>
+      <p>
+        Made by Marek Babala, Northwestern University Libraries. Claude, an AI agent by Anthropic, wrote most of the
+        code and the text under Marek’s direction. Built with Rust, Python, Astro, three.js and Rapier, and set in
+        Archivo: <a href={`${import.meta.env.BASE_URL}third-party-notices.txt`}>all the open software inside, and its
+        licences</a>. Our own code and every number with its source are open too:{' '}
+        <a href="https://github.com/MarekBabala/nu-data-champions">the project on GitHub</a>, where you can also tell us
+        about a mistake. A personal contest entry, not affiliated with or endorsed by the Big Ten Conference, the NCAA or
+        the Big Ten Academic Alliance.
+      </p>
+    </footer>
+
+    <script is:inline type="application/json" id="league" set:html={JSON.stringify({ ...league, pair, expected }).replaceAll('<', '\\u003c')} />
+    <script>
+      import '../main.js';
+    </script>
+  </body>
+</html>

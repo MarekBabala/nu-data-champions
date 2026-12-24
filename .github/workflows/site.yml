@@ -1,0 +1,104 @@
+# Checks every change, and puts the page online when the change is on main.
+#
+# Version:          1.0.0 (0 edits)
+# Created by:       Marek Babala
+# Created:          2026-12-24 11:12 CST
+# Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+# Last edited:      2026-12-24 11:12 CST by Marek Babala (created)
+# Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+#
+# Purpose:  nobody has to remember the checks, and what visitors see is always built from a commit on main, by a
+#           computer that starts empty (rule GIT-4 in AGENTS.md).
+# Inputs:   a push to main, a pull request, or the button "Run workflow" on GitHub. The files that pin our versions.
+# Outputs:  the page at https://marekbabala.github.io/nu-data-champions/. If a check fails, the page stays as it was.
+#           For a pull request, or while the repository is private, only the checks run.
+# Run:      GitHub runs it by itself
+#
+# Each action is pinned to one commit by its full number, because a name like v7 can be moved to other code.
+name: Check and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Nobody has any rights here, except where a job asks for one.
+permissions: {}
+
+# One publication after the other, so that an older page never lands on top of a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  check:
+    name: Check everything, build the page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: apps/web/package.json
+
+      - name: Bring back what Rust compiled the last time
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/wasm-bindgen
+            ~/.cargo/registry
+            target
+          key: rust-${{ hashFiles('rust-toolchain.toml', 'Cargo.toml', 'Cargo.lock', 'crates/**') }}
+          restore-keys: rust-
+
+      - name: Install Rust and its door to the browser
+        run: |
+          rustup toolchain install
+          version=$(sed -n 's/^wasm-bindgen = "=\(.*\)"$/\1/p' Cargo.toml)
+          [ "$(wasm-bindgen --version 2>/dev/null)" = "wasm-bindgen $version" ] ||
+            cargo install wasm-bindgen-cli --version "$version" --locked --force
+          cargo fetch --locked
+
+      - name: Build the two Rust programs
+        run: scripts/build-wasm.sh
+
+      - name: Check files, documents, numbers, Python and Rust
+        run: scripts/check.sh files docs data python rust
+
+      # On its own, because it measures how soon the words are there.
+      - name: Check the page in a real browser
+        run: scripts/check.sh web
+
+      - name: Build the page for its address
+        working-directory: apps/web
+        run: bun run build
+        env:
+          SITE_BASE: /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.ref == 'refs/heads/main' && !github.event.repository.private
+        with:
+          path: apps/web/dist
+
+  publish:
+    name: Put the page online
+    needs: check
+    if: github.ref == 'refs/heads/main' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.online.outputs.page_url }}
+    steps:
+      - id: online
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

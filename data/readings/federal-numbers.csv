@@ -1,0 +1,217 @@
+school,item,value,source,place,url
+Illinois,first-years.all,9008,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Illinois,first-years.from-this-state,6403,IPEDS EF2024C,line 17; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Illinois,first-years.from-abroad,1250,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Illinois,first-years.home-unknown,119,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Illinois,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Illinois,price.tuition,31832,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Illinois,price.fees,3292,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Illinois,price.food-and-housing,14522,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Illinois,metro.people,239979,US Census Bureau population estimates,metro area Champaign-Urbana IL,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Illinois,metro.people-by-county,239979,US Census Bureau population estimates,sum of 3 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Illinois,sun.winter,2.045,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.1 N 88.23 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.10&longitude=-88.23
+Illinois,sun.winter-by-month,2.053,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.1 N 88.23 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.10&longitude=-88.23&start=2001&end=2025
+Indiana,first-years.all,9611,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Indiana,first-years.from-this-state,5244,IPEDS EF2024C,line 18; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Indiana,first-years.from-abroad,383,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Indiana,first-years.home-unknown,0,IPEDS EF2024C,no line 57; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Indiana,first-years.home-not-reported,41,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Indiana,price.tuition,40369,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Indiana,price.fees,1522,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Indiana,price.food-and-housing,13984,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Indiana,metro.people,165231,US Census Bureau population estimates,metro area Bloomington IN,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Indiana,metro.people-by-county,165231,US Census Bureau population estimates,sum of 2 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Indiana,sun.winter,1.999,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 39.17 N 86.53 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=39.17&longitude=-86.53
+Indiana,sun.winter-by-month,2.014,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 39.17 N 86.53 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=39.17&longitude=-86.53&start=2001&end=2025
+Iowa,first-years.all,5208,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Iowa,first-years.from-this-state,2812,IPEDS EF2024C,line 19; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Iowa,first-years.from-abroad,57,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Iowa,first-years.home-unknown,8,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Iowa,first-years.home-not-reported,1,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Iowa,price.tuition,31374,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Iowa,price.fees,1997,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Iowa,price.food-and-housing,12920,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Iowa,metro.people,182711,US Census Bureau population estimates,metro area Iowa City IA,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Iowa,metro.people-by-county,182711,US Census Bureau population estimates,sum of 2 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Iowa,sun.winter,2.085,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 41.66 N 91.54 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=41.66&longitude=-91.54
+Iowa,sun.winter-by-month,2.109,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 41.66 N 91.54 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=41.66&longitude=-91.54&start=2001&end=2025
+Maryland,first-years.all,5818,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Maryland,first-years.from-this-state,4079,IPEDS EF2024C,line 24; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Maryland,first-years.from-abroad,111,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Maryland,first-years.home-unknown,16,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Maryland,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Maryland,price.tuition,39464,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Maryland,price.fees,1722,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Maryland,price.food-and-housing,15958,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Maryland,metro.people,6465724,US Census Bureau population estimates,metro area Washington-Arlington-Alexandria DC-VA-MD-WV,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Maryland,metro.people-by-county,6465724,US Census Bureau population estimates,sum of 23 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Maryland,sun.winter,2.381,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 38.99 N 76.94 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=38.99&longitude=-76.94
+Maryland,sun.winter-by-month,2.374,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 38.99 N 76.94 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=38.99&longitude=-76.94&start=2001&end=2025
+Michigan,first-years.all,7278,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan,first-years.from-this-state,3785,IPEDS EF2024C,line 26; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan,first-years.from-abroad,305,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan,first-years.home-unknown,87,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan,price.tuition,60614,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan,price.fees,332,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan,price.food-and-housing,15328,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan,metro.people,370214,US Census Bureau population estimates,metro area Ann Arbor MI,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Michigan,metro.people-by-county,370214,US Census Bureau population estimates,sum of 1 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Michigan,sun.winter,1.752,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 42.28 N 83.73 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.28&longitude=-83.73
+Michigan,sun.winter-by-month,1.759,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 42.28 N 83.73 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.28&longitude=-83.73&start=2001&end=2025
+Michigan State,first-years.all,9804,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan State,first-years.from-this-state,7506,IPEDS EF2024C,line 26; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan State,first-years.from-abroad,442,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan State,first-years.home-unknown,4,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan State,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Michigan State,price.tuition,43502,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan State,price.fees,340,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan State,price.food-and-housing,12564,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Michigan State,metro.people,479722,US Census Bureau population estimates,metro area Lansing-East Lansing MI,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Michigan State,metro.people-by-county,479722,US Census Bureau population estimates,sum of 3 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Michigan State,sun.winter,1.717,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 42.73 N 84.48 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.73&longitude=-84.48
+Michigan State,sun.winter-by-month,1.715,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 42.73 N 84.48 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.73&longitude=-84.48&start=2001&end=2025
+Minnesota,first-years.all,7405,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Minnesota,first-years.from-this-state,4819,IPEDS EF2024C,line 27; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Minnesota,first-years.from-abroad,523,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Minnesota,first-years.home-unknown,60,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Minnesota,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Minnesota,price.tuition,36296,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Minnesota,price.fees,2066,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Minnesota,price.food-and-housing,13856,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Minnesota,metro.people,3790295,US Census Bureau population estimates,metro area Minneapolis-St. Paul-Bloomington MN-WI,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Minnesota,metro.people-by-county,3790295,US Census Bureau population estimates,sum of 15 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Minnesota,sun.winter,2.030,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 44.97 N 93.24 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=44.97&longitude=-93.24
+Minnesota,sun.winter-by-month,2.016,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 44.97 N 93.24 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=44.97&longitude=-93.24&start=2001&end=2025
+Nebraska,first-years.all,4650,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Nebraska,first-years.from-this-state,3546,IPEDS EF2024C,line 31; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Nebraska,first-years.from-abroad,65,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Nebraska,first-years.home-unknown,6,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Nebraska,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Nebraska,price.tuition,26400,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Nebraska,price.fees,2184,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Nebraska,price.food-and-housing,14120,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Nebraska,metro.people,352081,US Census Bureau population estimates,metro area Lincoln NE,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Nebraska,metro.people-by-county,352081,US Census Bureau population estimates,sum of 2 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Nebraska,sun.winter,2.388,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.82 N 96.7 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.82&longitude=-96.70
+Nebraska,sun.winter-by-month,2.405,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.82 N 96.7 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.82&longitude=-96.70&start=2001&end=2025
+Northwestern,first-years.all,2105,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Northwestern,first-years.from-this-state,394,IPEDS EF2024C,line 17; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Northwestern,first-years.from-abroad,324,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Northwestern,first-years.home-unknown,2,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Northwestern,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Northwestern,price.tuition,67158,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Northwestern,price.fees,1164,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Northwestern,price.food-and-housing,21126,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Northwestern,metro.people,9434123,US Census Bureau population estimates,metro area Chicago-Naperville-Elgin IL-IN,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Northwestern,metro.people-by-county,9434123,US Census Bureau population estimates,sum of 13 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Northwestern,sun.winter,1.634,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 42.05 N 87.68 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.05&longitude=-87.68
+Northwestern,sun.winter-by-month,1.652,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 42.05 N 87.68 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=42.05&longitude=-87.68&start=2001&end=2025
+Ohio State,first-years.all,9607,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Ohio State,first-years.from-this-state,6107,IPEDS EF2024C,line 39; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Ohio State,first-years.from-abroad,823,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Ohio State,first-years.home-unknown,4,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Ohio State,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Ohio State,price.tuition,38958,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Ohio State,price.fees,1064,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Ohio State,price.food-and-housing,14738,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Ohio State,metro.people,2242028,US Census Bureau population estimates,metro area Columbus OH,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Ohio State,metro.people-by-county,2242028,US Census Bureau population estimates,sum of 10 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Ohio State,sun.winter,1.896,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.0 N 83.01 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.00&longitude=-83.01
+Ohio State,sun.winter-by-month,1.910,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.0 N 83.01 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.00&longitude=-83.01&start=2001&end=2025
+Oregon,first-years.all,5087,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Oregon,first-years.from-this-state,2420,IPEDS EF2024C,line 41; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Oregon,first-years.from-abroad,64,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Oregon,first-years.home-unknown,7,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Oregon,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Oregon,price.tuition,41865,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Oregon,price.fees,2733,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Oregon,price.food-and-housing,16611,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Oregon,metro.people,381584,US Census Bureau population estimates,metro area Eugene-Springfield OR,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Oregon,metro.people-by-county,381584,US Census Bureau population estimates,sum of 1 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Oregon,sun.winter,1.538,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 44.05 N 123.08 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=44.05&longitude=-123.08
+Oregon,sun.winter-by-month,1.532,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 44.05 N 123.08 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=44.05&longitude=-123.08&start=2001&end=2025
+Penn State,first-years.all,9167,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Penn State,first-years.from-this-state,4821,IPEDS EF2024C,line 42; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Penn State,first-years.from-abroad,642,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Penn State,first-years.home-unknown,2,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Penn State,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Penn State,price.tuition,41212,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Penn State,price.fees,578,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Penn State,price.food-and-housing,14474,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Penn State,metro.people,157393,US Census Bureau population estimates,metro area State College PA,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Penn State,metro.people-by-county,157393,US Census Bureau population estimates,sum of 1 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Penn State,sun.winter,1.941,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.8 N 77.86 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.80&longitude=-77.86
+Penn State,sun.winter-by-month,1.949,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.8 N 77.86 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.80&longitude=-77.86&start=2001&end=2025
+Purdue,first-years.all,11467,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Purdue,first-years.from-this-state,4758,IPEDS EF2024C,line 18; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Purdue,first-years.from-abroad,1038,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Purdue,first-years.home-unknown,235,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Purdue,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Purdue,price.tuition,28520,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Purdue,price.fees,274,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Purdue,price.food-and-housing,12820,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Purdue,metro.people,228468,US Census Bureau population estimates,metro area Lafayette-West Lafayette IN,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Purdue,metro.people-by-county,228468,US Census Bureau population estimates,sum of 4 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Purdue,sun.winter,1.956,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.43 N 86.91 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.43&longitude=-86.91
+Purdue,sun.winter-by-month,1.967,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.43 N 86.91 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.43&longitude=-86.91&start=2001&end=2025
+Rutgers,first-years.all,8191,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Rutgers,first-years.from-this-state,6167,IPEDS EF2024C,line 34; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Rutgers,first-years.from-abroad,854,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Rutgers,first-years.home-unknown,68,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Rutgers,first-years.home-not-reported,1,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Rutgers,price.tuition,33734,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Rutgers,price.fees,3707,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Rutgers,price.food-and-housing,15714,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Rutgers,metro.people,20112448,US Census Bureau population estimates,metro area New York-Newark-Jersey City NY-NJ,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Rutgers,metro.people-by-county,20112448,US Census Bureau population estimates,sum of 22 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Rutgers,sun.winter,2.112,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 40.5 N 74.45 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.50&longitude=-74.45
+Rutgers,sun.winter-by-month,2.105,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 40.5 N 74.45 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=40.50&longitude=-74.45&start=2001&end=2025
+UCLA,first-years.all,6610,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+UCLA,first-years.from-this-state,5241,IPEDS EF2024C,line 6; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+UCLA,first-years.from-abroad,582,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+UCLA,first-years.home-unknown,0,IPEDS EF2024C,no line 57; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+UCLA,first-years.home-not-reported,1,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+UCLA,price.tuition,47346,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+UCLA,price.fees,2057,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+UCLA,price.food-and-housing,18369,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+UCLA,metro.people,12844441,US Census Bureau population estimates,metro area Los Angeles-Long Beach-Anaheim CA,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+UCLA,metro.people-by-county,12844441,US Census Bureau population estimates,sum of 2 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+UCLA,sun.winter,3.351,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 34.07 N 118.44 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=34.07&longitude=-118.44
+UCLA,sun.winter-by-month,3.348,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 34.07 N 118.44 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=34.07&longitude=-118.44&start=2001&end=2025
+USC,first-years.all,3489,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+USC,first-years.from-this-state,1481,IPEDS EF2024C,line 6; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+USC,first-years.from-abroad,628,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+USC,first-years.home-unknown,1,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+USC,first-years.home-not-reported,3,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+USC,price.tuition,69904,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+USC,price.fees,2193,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+USC,price.food-and-housing,19931,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+USC,metro.people,12844441,US Census Bureau population estimates,metro area Los Angeles-Long Beach-Anaheim CA,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+USC,metro.people-by-county,12844441,US Census Bureau population estimates,sum of 2 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+USC,sun.winter,3.351,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 34.02 N 118.28 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=34.02&longitude=-118.28
+USC,sun.winter-by-month,3.348,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 34.02 N 118.28 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=34.02&longitude=-118.28&start=2001&end=2025
+Washington,first-years.all,7196,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Washington,first-years.from-this-state,4616,IPEDS EF2024C,line 53; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Washington,first-years.from-abroad,833,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Washington,first-years.home-unknown,0,IPEDS EF2024C,no line 57; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Washington,first-years.home-not-reported,23,IPEDS EF2024C,line 98; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Washington,price.tuition,42105,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Washington,price.fees,1104,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Washington,price.food-and-housing,18405,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Washington,metro.people,4161883,US Census Bureau population estimates,metro area Seattle-Tacoma-Bellevue WA,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Washington,metro.people-by-county,4161883,US Census Bureau population estimates,sum of 3 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Washington,sun.winter,1.267,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 47.66 N 122.31 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=47.66&longitude=-122.31
+Washington,sun.winter-by-month,1.262,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 47.66 N 122.31 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=47.66&longitude=-122.31&start=2001&end=2025
+Wisconsin,first-years.all,8514,IPEDS EF2024C,line 99; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Wisconsin,first-years.from-this-state,3797,IPEDS EF2024C,line 55; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Wisconsin,first-years.from-abroad,760,IPEDS EF2024C,line 90; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Wisconsin,first-years.home-unknown,5,IPEDS EF2024C,line 57; column EFRES01,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Wisconsin,first-years.home-not-reported,0,IPEDS EF2024C,no line 98; so there are none,https://nces.ed.gov/ipeds/complete-data-files/EF2024C.zip
+Wisconsin,price.tuition,40506,IPEDS COST1_2024,column CHG3AT3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Wisconsin,price.fees,1597,IPEDS COST1_2024,column CHG3AF3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Wisconsin,price.food-and-housing,14124,IPEDS COST1_2024,column CHG5AY3,https://nces.ed.gov/ipeds/complete-data-files/COST1_2024.zip
+Wisconsin,metro.people,709685,US Census Bureau population estimates,metro area Madison WI,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/metro/totals/cbsa-est2025-alldata.csv
+Wisconsin,metro.people-by-county,709685,US Census Bureau population estimates,sum of 4 counties,https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Wisconsin,sun.winter,1.957,NASA POWER climatology v2.10.2,ALLSKY_SFC_SW_DWN at 43.08 N 89.4 W; mean of December January and February; 2001 to 2025,https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=43.08&longitude=-89.40
+Wisconsin,sun.winter-by-month,1.955,NASA POWER monthly,ALLSKY_SFC_SW_DWN at 43.08 N 89.4 W; mean of December January and February; 75 months,https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN&community=RE&format=JSON&latitude=43.08&longitude=-89.40&start=2001&end=2025

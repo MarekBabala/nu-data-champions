@@ -1,0 +1,51 @@
+/**
+ * One match, picked out of the 18 schools.
+ *
+ * - Version: 2.0.0 (6 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-24 03:07 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-24 10:43 CST by Marek Babala (cuts any two schools out of the league, also in the browser)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: puts two schools side by side: their numbers, how those are printed, and how tall their towers are.
+ * The page does it once while it is built, and again in the browser each time a visitor chooses other schools.
+ *
+ * Inputs: the league of src/league.js, and the places of two schools in its list.
+ *
+ * Outputs: `pickMatch()`: the two schools, their towns, and the ten measures, each with two values. `allPairs()`:
+ * every match there is.
+ *
+ * Run: called by src/pages/index.astro and src/main.js
+ */
+
+/** The places in the list of every two schools that can meet: 153 pairs for 18 schools. */
+export const allPairs = ({ schools }) => schools.flatMap((_, a) => schools.slice(a + 1).map((_, i) => [a, a + 1 + i]));
+
+/** The match between two schools, in the order in which they are given: the first one stands on the left. */
+export function pickMatch({ schools, measures }, pair) {
+  const [first, second] = pair.map((place) => schools[place]);
+  if (!first || !second || first === second) throw new Error(`A match needs two different schools, not ${pair}`);
+  const pick = (list) => pair.map((place) => list[place]);
+  return {
+    pair,
+    schools: [first.name, second.name],
+    towns: [first, second],
+    measures: measures.map((measure) => {
+      const values = pick(measure.values);
+      // Shares are drawn out of 100. For everything else, the larger of the two fills its tower.
+      const share = measure.unit.startsWith('%');
+      const full = share ? 100 : Math.max(...values.filter((value) => value !== null));
+      return {
+        ...measure,
+        share,
+        values,
+        printed: pick(measure.printed),
+        sources: pick(measure.sources),
+        // A number that nobody published has no tower. That is not the same as a tower of height zero.
+        heights: values.map((value) => (value === null ? null : value / full)),
+        silent: values.includes(null),
+      };
+    }),
+  };
+}

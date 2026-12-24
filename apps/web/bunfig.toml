@@ -1,0 +1,6 @@
+# How Bun installs packages here. Northwestern's advice: let others find a bad release first.
+[install]
+# Write exact versions, never "this or anything newer".
+exact = true
+# Nothing that was published less than a day ago (in seconds).
+minimumReleaseAge = 86400

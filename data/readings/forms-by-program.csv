@@ -1,0 +1,594 @@
+school,item,value,source,place,url
+Illinois,b1.full-time.men,18746,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b1.full-time.women,18126,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b1.full-time.unknown,9,Common Data Set 2025-2026,sheet CDS-B; row 16,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b1.part-time.men,451,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b1.part-time.women,229,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b1.part-time.unknown,1,Common Data Set 2025-2026,sheet CDS-B; row 24,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b2.total,37562,Common Data Set 2025-2026,sheet CDS-B; row 81,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b4.final-cohort,7655,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b4.graduated-in-six-years,6606,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,b4.six-year-rate,86.29653821,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.applied.men,46897,Common Data Set 2025-2026,sheet CDS-C; row 11,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.applied.women,36114,Common Data Set 2025-2026,sheet CDS-C; row 12,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.applied.unknown,34,Common Data Set 2025-2026,sheet CDS-C; row 13,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.admitted.men,14656,Common Data Set 2025-2026,sheet CDS-C; row 16,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.admitted.women,15713,Common Data Set 2025-2026,sheet CDS-C; row 17,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.admitted.unknown,15,Common Data Set 2025-2026,sheet CDS-C; row 18,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.applied.total,83045,Common Data Set 2025-2026,sheet CDS-C; row 37,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.admitted.total,30384,Common Data Set 2025-2026,sheet CDS-C; row 38,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,f1.housing.first-years,99,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,f1.housing.undergraduates,37,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,f1.off-campus.first-years,1,Common Data Set 2025-2026,sheet CDS-F; row 9,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,f1.off-campus.undergraduates,63,Common Data Set 2025-2026,sheet CDS-F; row 9,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,h4.graduates,7523,Common Data Set 2025-2026,sheet CDS-H; row 103,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,h5.borrowers,2844,Common Data Set 2025-2026,sheet CDS-H; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,h5.percent,38,Common Data Set 2025-2026,sheet CDS-H; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.2-9,552,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.10-19,961,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.20-29,960,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.30-39,509,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.40-49,273,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.50-99,412,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.100+,373,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,i3.total,4040,Common Data Set 2025-2026,sheet CDS-I; row 49,https://dair.illinois.edu/access-data/common-data-set/
+Indiana,b1.full-time.men,18727,Common Data Set 2025-2026,table row 54,https://iuapps.iu.edu/cds/
+Indiana,b1.full-time.women,18725,Common Data Set 2025-2026,table row 54,https://iuapps.iu.edu/cds/
+Indiana,b1.full-time.unknown,3,Common Data Set 2025-2026,table row 54,https://iuapps.iu.edu/cds/
+Indiana,b1.part-time.men,387,Common Data Set 2025-2026,table row 62,https://iuapps.iu.edu/cds/
+Indiana,b1.part-time.women,335,Common Data Set 2025-2026,table row 62,https://iuapps.iu.edu/cds/
+Indiana,b1.part-time.unknown,0,Common Data Set 2025-2026,table row 62,https://iuapps.iu.edu/cds/
+Indiana,b2.total,38177,Common Data Set 2025-2026,table row 103,https://iuapps.iu.edu/cds/
+Indiana,b4.final-cohort,8260,Common Data Set 2025-2026,table row 118,https://iuapps.iu.edu/cds/
+Indiana,b4.graduated-in-six-years,6612,Common Data Set 2025-2026,table row 122,https://iuapps.iu.edu/cds/
+Indiana,b4.six-year-rate,80.04,Common Data Set 2025-2026,table row 123,https://iuapps.iu.edu/cds/
+Indiana,c1.applied.men,36410,Common Data Set 2025-2026,table row 138,https://iuapps.iu.edu/cds/
+Indiana,c1.applied.women,37658,Common Data Set 2025-2026,table row 139,https://iuapps.iu.edu/cds/
+Indiana,c1.applied.unknown,9,Common Data Set 2025-2026,table row 140,https://iuapps.iu.edu/cds/
+Indiana,c1.admitted.men,26562,Common Data Set 2025-2026,table row 143,https://iuapps.iu.edu/cds/
+Indiana,c1.admitted.women,29652,Common Data Set 2025-2026,table row 144,https://iuapps.iu.edu/cds/
+Indiana,c1.admitted.unknown,4,Common Data Set 2025-2026,table row 145,https://iuapps.iu.edu/cds/
+Indiana,c1.applied.total,74077,Common Data Set 2025-2026,table row 160,https://iuapps.iu.edu/cds/
+Indiana,c1.admitted.total,56218,Common Data Set 2025-2026,table row 161,https://iuapps.iu.edu/cds/
+Indiana,f1.housing.first-years,96.66,Common Data Set 2025-2026,table row 496,https://iuapps.iu.edu/cds/
+Indiana,f1.housing.undergraduates,33.18,Common Data Set 2025-2026,table row 496,https://iuapps.iu.edu/cds/
+Indiana,f1.off-campus.first-years,3.34,Common Data Set 2025-2026,table row 497,https://iuapps.iu.edu/cds/
+Indiana,f1.off-campus.undergraduates,66.82,Common Data Set 2025-2026,table row 497,https://iuapps.iu.edu/cds/
+Indiana,h4.graduates,7577,Common Data Set 2025-2026,table row 633,https://iuapps.iu.edu/cds/
+Indiana,h5.borrowers,3010,Common Data Set 2025-2026,table row 636,https://iuapps.iu.edu/cds/
+Indiana,h5.percent,40,Common Data Set 2025-2026,table row 636,https://iuapps.iu.edu/cds/
+Indiana,i3.2-9,554,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.10-19,1010,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.20-29,1125,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.30-39,465,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.40-49,433,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.50-99,589,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.100+,303,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Indiana,i3.total,4479,Common Data Set 2025-2026,table row 733,https://iuapps.iu.edu/cds/
+Iowa,b1.full-time.men,9145,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b1.full-time.women,12463,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b1.full-time.unknown,308,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b1.part-time.men,470,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b1.part-time.women,548,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b1.part-time.unknown,31,Common Data Set 2025-2026,page 6,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b2.total,22965,Common Data Set 2025-2026,page 8,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b4.final-cohort,4925,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b4.graduated-in-six-years,3734,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,b4.six-year-rate,75.82,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.applied.men,12932,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.applied.women,18432,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.applied.unknown,90,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.admitted.men,9991,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.admitted.women,15089,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.admitted.unknown,51,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.applied.total,31454,Common Data Set 2025-2026,page 13,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,f1.housing.first-years,92,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,f1.housing.undergraduates,28,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,f1.off-campus.first-years,8,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,f1.off-campus.undergraduates,72,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,h4.graduates,3773,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,h5.borrowers,1925,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,h5.percent,51,Common Data Set 2025-2026,page 32,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.2-9,569,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.10-19,841,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.20-29,656,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.30-39,261,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.40-49,132,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.50-99,279,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.100+,167,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,i3.total,,Common Data Set 2025-2026,page 38,https://provost.uiowa.edu/data-and-reports/common-data-set
+Maryland,b1.full-time.men,14965,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b1.full-time.women,14788,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b1.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 16,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b1.part-time.men,964,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b1.part-time.women,765,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b2.total,31482,Common Data Set 2025-2026,sheet CDS-B; row 81,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b4.final-cohort,5299,Common Data Set 2025-2026,sheet CDS-B; row 107,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b4.graduated-in-six-years,4677,Common Data Set 2025-2026,sheet CDS-B; row 111,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,b4.six-year-rate,88.26193621,Common Data Set 2025-2026,sheet CDS-B; row 112,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.applied.men,33095,Common Data Set 2025-2026,sheet CDS-C; row 11,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.applied.women,34006,Common Data Set 2025-2026,sheet CDS-C; row 12,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.applied.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 13,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.admitted.men,14151,Common Data Set 2025-2026,sheet CDS-C; row 16,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.admitted.women,16067,Common Data Set 2025-2026,sheet CDS-C; row 17,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.admitted.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 18,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.applied.total,67101,Common Data Set 2025-2026,sheet CDS-C; row 37,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.admitted.total,30218,Common Data Set 2025-2026,sheet CDS-C; row 38,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,f1.housing.first-years,88.3,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,f1.housing.undergraduates,39.2,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,f1.off-campus.first-years,11.7,Common Data Set 2025-2026,sheet CDS-F; row 9,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,f1.off-campus.undergraduates,60.8,Common Data Set 2025-2026,sheet CDS-F; row 9,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,h4.graduates,5749,Common Data Set 2025-2026,sheet CDS-H; row 103,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,h5.borrowers,1802,Common Data Set 2025-2026,sheet CDS-H; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,h5.percent,31.34,Common Data Set 2025-2026,sheet CDS-H; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.2-9,544,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.10-19,1306,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.20-29,743,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.30-39,455,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.40-49,274,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.50-99,444,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.100+,341,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,i3.total,4107,Common Data Set 2025-2026,sheet CDS-I; row 49,https://irpa.umd.edu/InstitutionalData/cds.html
+Michigan,b1.full-time.men,15349,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b1.full-time.women,18585,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b1.full-time.unknown,,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b1.part-time.men,630,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b1.part-time.women,514,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b1.part-time.unknown,,Common Data Set 2025-2026,page 3,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b2.total,35078,Common Data Set 2025-2026,page 6,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b4.final-cohort,6808,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b4.graduated-in-six-years,6345,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,b4.six-year-rate,93,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.applied.men,53044,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.applied.women,56068,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.admitted.men,7593,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.admitted.women,10322,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.applied.total,109112,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.admitted.total,17915,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,f1.housing.first-years,96,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,f1.housing.undergraduates,26,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,f1.off-campus.first-years,4,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,f1.off-campus.undergraduates,74,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,h4.graduates,7112,Common Data Set 2025-2026,page 42,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,h5.borrowers,2198,Common Data Set 2025-2026,page 43,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,h5.percent,31,Common Data Set 2025-2026,page 43,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.2-9,734,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.10-19,1598,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.20-29,893,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.30-39,303,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.40-49,177,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.50-99,505,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.100+,349,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,i3.total,4559,Common Data Set 2025-2026,page 51,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan State,b1.full-time.men,18591,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b1.full-time.women,20055,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b1.part-time.men,1367,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b1.part-time.women,1184,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://ir.msu.edu/cds
+Michigan State,b2.total,41197,Common Data Set 2025-2026,page 6,https://ir.msu.edu/cds
+Michigan State,b4.final-cohort,8470,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,b4.graduated-in-six-years,6860,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,b4.six-year-rate,80.99,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,c1.applied.men,29174,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.applied.women,33760,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.applied.unknown,31,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.admitted.men,24194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.admitted.women,28194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.admitted.unknown,23,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.applied.total,62965,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds
+Michigan State,c1.admitted.total,52411,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds
+Michigan State,f1.housing.first-years,95,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
+Michigan State,f1.housing.undergraduates,40,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
+Michigan State,f1.off-campus.first-years,5,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
+Michigan State,f1.off-campus.undergraduates,60,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
+Michigan State,h4.graduates,7667,Common Data Set 2025-2026,page 34,https://ir.msu.edu/cds
+Michigan State,h5.borrowers,3489,Common Data Set 2025-2026,page 35,https://ir.msu.edu/cds
+Michigan State,h5.percent,45,Common Data Set 2025-2026,page 35,https://ir.msu.edu/cds
+Michigan State,i3.2-9,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.10-19,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.20-29,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.30-39,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.40-49,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.50-99,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.100+,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Michigan State,i3.total,,Common Data Set 2025-2026,page 40,https://ir.msu.edu/cds
+Minnesota,b1.full-time.men,14147,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b1.full-time.women,16297,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b1.full-time.unknown,195,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b1.part-time.men,902,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b1.part-time.women,1045,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b1.part-time.unknown,46,Common Data Set 2025-2026,page 4,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b2.total,32632,Common Data Set 2025-2026,page 5,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b4.final-cohort,6256,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b4.graduated-in-six-years,5330,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,b4.six-year-rate,85.2,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.applied.men,21161,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.applied.women,22601,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.applied.unknown,167,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.admitted.men,16590,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.admitted.women,17929,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.admitted.unknown,129,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.applied.total,43929,Common Data Set 2025-2026,page 11,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.admitted.total,34648,Common Data Set 2025-2026,page 11,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,f1.housing.first-years,75.28,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,f1.housing.undergraduates,19.99,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,f1.off-campus.first-years,24.72,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,f1.off-campus.undergraduates,80.01,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,h4.graduates,5585,Common Data Set 2025-2026,page 31,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,h5.borrowers,2656,Common Data Set 2025-2026,page 32,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,h5.percent,47.56,Common Data Set 2025-2026,page 32,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.2-9,468,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.10-19,1087,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.20-29,1053,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.30-39,474,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.40-49,337,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.50-99,516,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.100+,367,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,i3.total,4302,Common Data Set 2025-2026,page 37,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Nebraska,b1.full-time.men,9289,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b1.full-time.women,9196,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b1.full-time.unknown,16,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b1.part-time.men,429,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b1.part-time.women,299,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b1.part-time.unknown,1,Common Data Set 2025-2026,table row 19,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b2.total,19230,Common Data Set 2025-2026,table row 44,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b4.final-cohort,4222,Common Data Set 2025-2026,table row 58,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b4.graduated-in-six-years,2915,Common Data Set 2025-2026,table row 62,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,b4.six-year-rate,69,Common Data Set 2025-2026,table row 63,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.applied.men,8295,Common Data Set 2025-2026,table row 65,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.applied.women,10324,Common Data Set 2025-2026,table row 66,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.applied.unknown,29,Common Data Set 2025-2026,table row 67,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.admitted.men,7196,Common Data Set 2025-2026,table row 69,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.admitted.women,9153,Common Data Set 2025-2026,table row 70,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.admitted.unknown,23,Common Data Set 2025-2026,table row 71,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.applied.total,18648,Common Data Set 2025-2026,table row 84,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.admitted.total,16372,Common Data Set 2025-2026,table row 85,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,f1.housing.first-years,91,Common Data Set 2025-2026,table row 214,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,f1.housing.undergraduates,52,Common Data Set 2025-2026,table row 214,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,f1.off-campus.first-years,9,Common Data Set 2025-2026,table row 215,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,f1.off-campus.undergraduates,48,Common Data Set 2025-2026,table row 215,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,h4.graduates,3206,Common Data Set 2025-2026,below table row 273,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,h5.borrowers,1885,Common Data Set 2025-2026,table row 275,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,h5.percent,46,Common Data Set 2025-2026,table row 275,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.2-9,171,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.10-19,360,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.20-29,483,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.30-39,226,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.40-49,162,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.50-99,198,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.100+,152,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,i3.total,1752,Common Data Set 2025-2026,table row 311,https://iea.unl.edu/common-data-set-2025-2026/
+Northwestern,b1.full-time.men,4147,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b1.full-time.women,4737,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b1.full-time.unknown,26,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b1.part-time.men,53,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b1.part-time.women,54,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b1.part-time.unknown,1,Common Data Set 2025-2026,page 4,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b2.total,9018,Common Data Set 2025-2026,page 7,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b4.final-cohort,2006,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b4.graduated-in-six-years,1928,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,b4.six-year-rate,96,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.applied.men,25258,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.applied.women,27390,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.applied.unknown,28,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.admitted.men,1828,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.admitted.women,2105,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.admitted.unknown,0,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.applied.total,,Common Data Set 2025-2026,page 16,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.admitted.total,,Common Data Set 2025-2026,page 16,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,f1.housing.first-years,99,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,f1.housing.undergraduates,55,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,f1.off-campus.first-years,1,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,f1.off-campus.undergraduates,45,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,h4.graduates,1696,Common Data Set 2025-2026,page 42,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,h5.borrowers,403,Common Data Set 2025-2026,page 43,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,h5.percent,24,Common Data Set 2025-2026,page 43,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.2-9,1061,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.10-19,753,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.20-29,208,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.30-39,133,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.40-49,45,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.50-99,121,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.100+,42,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,i3.total,2363,Common Data Set 2025-2026,page 51,https://enrollment.northwestern.edu/data/common-data-set.html
+Ohio State,b1.full-time.men,21183,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b1.full-time.women,21705,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b1.full-time.unknown,,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b1.part-time.men,1359,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b1.part-time.women,1186,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b1.part-time.unknown,,Common Data Set 2025-2026,page 5,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b2.total,45433,Common Data Set 2025-2026,page 6,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b4.final-cohort,7701,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b4.graduated-in-six-years,6669,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,b4.six-year-rate,87,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.applied.men,39510,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.applied.women,41882,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.admitted.men,19444,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.admitted.women,20603,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.applied.total,81392,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.admitted.total,40047,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,f1.housing.first-years,92,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,f1.housing.undergraduates,33,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,f1.off-campus.first-years,8,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,f1.off-campus.undergraduates,67,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,h4.graduates,8930,Common Data Set 2025-2026,page 34,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,h5.borrowers,3757,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,h5.percent,42.07,Common Data Set 2025-2026,page 35,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.2-9,567,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.10-19,1102,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.20-29,835,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.30-39,503,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.40-49,400,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.50-99,514,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.100+,314,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,i3.total,4235,Common Data Set 2025-2026,page 40,https://irp.osu.edu/institutional-data-and-reports
+Oregon,b1.full-time.men,8527,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b1.full-time.women,10931,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b1.full-time.unknown,96,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b1.part-time.men,505,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b1.part-time.women,533,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b1.part-time.unknown,13,Common Data Set 2025-2026,page 5,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b2.total,20605,Common Data Set 2025-2026,page 6,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b4.final-cohort,4462,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b4.graduated-in-six-years,3158,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,b4.six-year-rate,70.78,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.applied.men,17548,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.applied.women,23726,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.applied.unknown,94,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.admitted.men,15055,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.admitted.women,21019,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.admitted.unknown,74,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.applied.total,41368,Common Data Set 2025-2026,page 14,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.admitted.total,36148,Common Data Set 2025-2026,page 14,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,f1.housing.first-years,94,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,f1.housing.undergraduates,27,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,f1.off-campus.first-years,6,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,f1.off-campus.undergraduates,73,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,h4.graduates,3457,Common Data Set 2025-2026,page 34,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,h5.borrowers,1399,Common Data Set 2025-2026,page 35,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,h5.percent,40.47,Common Data Set 2025-2026,page 35,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.2-9,110,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.10-19,368,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.20-29,462,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.30-39,164,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.40-49,109,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.50-99,191,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.100+,173,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,i3.total,1577,Common Data Set 2025-2026,page 40,https://data.uoregon.edu/uo-overview/common-data-set
+Penn State,b1.full-time.men,21632,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b1.full-time.women,20020,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b1.full-time.unknown,27,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b1.part-time.men,504,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b1.part-time.women,296,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b1.part-time.unknown,0,Common Data Set 2025-2026,page 4,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b2.total,42479,Common Data Set 2025-2026,page 6,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b4.final-cohort,8300,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b4.graduated-in-six-years,7089,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,b4.six-year-rate,85,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.applied.men,47811,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.applied.women,58615,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.applied.unknown,121,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.admitted.men,25375,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.admitted.women,33514,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.admitted.unknown,63,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.applied.total,106547,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.admitted.total,58952,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,f1.housing.first-years,96,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,f1.housing.undergraduates,35,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,f1.off-campus.first-years,4,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,f1.off-campus.undergraduates,65,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,h4.graduates,7751,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,h5.borrowers,4083,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,h5.percent,53,Common Data Set 2025-2026,page 33,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.2-9,530,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.10-19,1122,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.20-29,1497,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.30-39,540,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.40-49,552,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.50-99,512,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.100+,412,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,i3.total,5165,Common Data Set 2025-2026,page 40,https://opair.psu.edu/institutional-research/projects/cds/
+Purdue,b1.full-time.men,24312,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b1.full-time.women,16469,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b1.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 16,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b1.part-time.men,1195,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b1.part-time.women,1380,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b2.total,43356,Common Data Set 2025-2026,sheet CDS-B; row 85,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b4.final-cohort,8139,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b4.graduated-in-six-years,6827,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,b4.six-year-rate,83.88008355,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.applied.men,53833,Common Data Set 2025-2026,sheet CDS-C; row 15,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.applied.women,33387,Common Data Set 2025-2026,sheet CDS-C; row 16,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.applied.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 17,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.admitted.men,21509,Common Data Set 2025-2026,sheet CDS-C; row 20,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.admitted.women,16372,Common Data Set 2025-2026,sheet CDS-C; row 21,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.admitted.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 22,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.applied.total,87220,Common Data Set 2025-2026,sheet CDS-C; row 41,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.admitted.total,37881,Common Data Set 2025-2026,sheet CDS-C; row 42,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,f1.housing.first-years,92.7,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,f1.housing.undergraduates,40.2,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,f1.off-campus.first-years,7,Common Data Set 2025-2026,sheet CDS-F; row 10,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,f1.off-campus.undergraduates,60,Common Data Set 2025-2026,sheet CDS-F; row 10,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,h4.graduates,8681,Common Data Set 2025-2026,sheet CDS-H; row 132,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,h5.borrowers,2988,Common Data Set 2025-2026,sheet CDS-H; row 145,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,h5.percent,34,Common Data Set 2025-2026,sheet CDS-H; row 145,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.2-9,1113,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.10-19,1164,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.20-29,1159,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.30-39,714,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.40-49,407,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.50-99,739,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.100+,438,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,i3.total,5734,Common Data Set 2025-2026,sheet CDS-I; row 97,https://www.purdue.edu/idata/products-services/common-data-set/
+Rutgers,b1.full-time.men,19018,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b1.full-time.women,19081,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b1.full-time.unknown,0,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b1.part-time.men,615,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b1.part-time.women,558,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b1.part-time.unknown,0,Common Data Set 2025-2026,page 4,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b2.total,39272,Common Data Set 2025-2026,page 5,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b4.final-cohort,7071,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b4.graduated-in-six-years,5939,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,b4.six-year-rate,83.99,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.applied.men,36942,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.applied.women,41163,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.applied.unknown,17,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.admitted.men,21265,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.admitted.women,24525,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.admitted.unknown,10,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.applied.total,78122,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.admitted.total,45800,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html
+Rutgers,f1.housing.first-years,77,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
+Rutgers,f1.housing.undergraduates,38,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
+Rutgers,f1.off-campus.first-years,23,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
+Rutgers,f1.off-campus.undergraduates,62,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
+Rutgers,h4.graduates,6194,Common Data Set 2025-2026,page 33,https://irds.rutgers.edu/CDS_page.html
+Rutgers,h5.borrowers,2911,Common Data Set 2025-2026,page 34,https://irds.rutgers.edu/CDS_page.html
+Rutgers,h5.percent,47,Common Data Set 2025-2026,page 34,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.2-9,473,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.10-19,850,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.20-29,943,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.30-39,424,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.40-49,253,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.50-99,535,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.100+,333,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+Rutgers,i3.total,3811,Common Data Set 2025-2026,page 39,https://irds.rutgers.edu/CDS_page.html
+UCLA,b1.full-time.men,13232,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b1.full-time.women,19489,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b1.full-time.unknown,319,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b1.part-time.men,247,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b1.part-time.women,239,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b1.part-time.unknown,8,Common Data Set 2025-2026,page 5,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b2.total,26983,Common Data Set 2025-2026,page 6,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b4.final-cohort,5919,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b4.graduated-in-six-years,5493,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,b4.six-year-rate,92.8,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.applied.men,65079,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.applied.women,73508,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.applied.unknown,6499,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.admitted.men,5546,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.admitted.women,7274,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.admitted.unknown,839,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.applied.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.admitted.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,f1.housing.first-years,98.9,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,f1.housing.undergraduates,41.8,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,f1.off-campus.first-years,,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,f1.off-campus.undergraduates,,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,h4.graduates,6013,Common Data Set 2025-2026,page 34,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,h5.borrowers,1597,Common Data Set 2025-2026,page 35,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,h5.percent,26.56,Common Data Set 2025-2026,page 35,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.2-9,647,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.10-19,538,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.20-29,429,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.30-39,196,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.40-49,126,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.50-99,295,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.100+,334,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,i3.total,2565,Common Data Set 2025-2026,page 40,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+USC,b1.full-time.men,9612,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b1.full-time.women,10638,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b1.full-time.unknown,0,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b1.part-time.men,207,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b1.part-time.women,152,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b1.part-time.unknown,0,Common Data Set 2025-2026,page 5,https://oir.usc.edu/category/common-data-set-archive/
+USC,b2.total,20609,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/
+USC,b4.final-cohort,3158,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,b4.graduated-in-six-years,2852,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,b4.six-year-rate,90.310323,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.applied.men,37036,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.applied.women,46419,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.applied.unknown,33,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.admitted.men,4580,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.admitted.women,4759,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.admitted.unknown,6,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.applied.total,83488,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.admitted.total,9345,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,f1.housing.first-years,97,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
+USC,f1.housing.undergraduates,36,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
+USC,f1.off-campus.first-years,3,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
+USC,f1.off-campus.undergraduates,64,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
+USC,h4.graduates,3978,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/
+USC,h5.borrowers,1334,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/
+USC,h5.percent,34,Common Data Set 2025-2026,page 26,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.2-9,534,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.10-19,1394,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.20-29,398,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.30-39,229,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.40-49,246,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.50-99,282,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.100+,108,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+USC,i3.total,3191,Common Data Set 2025-2026,page 31,https://oir.usc.edu/category/common-data-set-archive/
+Washington,b1.full-time.men,13379,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b1.full-time.women,16828,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b1.full-time.unknown,110,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b1.part-time.men,876,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b1.part-time.women,936,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b1.part-time.unknown,11,Common Data Set 2025-2026,page 5,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b2.total,32140,Common Data Set 2025-2026,page 6,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b4.final-cohort,6915,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b4.graduated-in-six-years,5896,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,b4.six-year-rate,85,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.applied.men,33584,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.applied.women,39263,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.applied.unknown,86,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.admitted.men,13032,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.admitted.women,17369,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.admitted.unknown,45,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.applied.total,72933,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.admitted.total,30446,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,f1.housing.first-years,70,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,f1.housing.undergraduates,24.4,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,f1.off-campus.first-years,30,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,f1.off-campus.undergraduates,75.6,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,h4.graduates,6612,Common Data Set 2025-2026,page 34,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,h5.borrowers,1706,Common Data Set 2025-2026,page 35,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,h5.percent,26,Common Data Set 2025-2026,page 35,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.2-9,212,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.10-19,411,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.20-29,519,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.30-39,246,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.40-49,172,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.50-99,360,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.100+,264,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,i3.total,2184,Common Data Set 2025-2026,page 40,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Wisconsin,b1.full-time.men,16232,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b1.full-time.women,19312,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b1.full-time.unknown,5,Common Data Set 2025-2026,sheet CDS-B; row 16,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b1.part-time.men,836,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b1.part-time.women,813,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b1.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-B; row 24,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b2.total,37198,Common Data Set 2025-2026,sheet CDS-B; row 81,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b4.final-cohort,7550,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b4.graduated-in-six-years,6772,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,b4.six-year-rate,89.69536424,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.applied.men,36086,Common Data Set 2025-2026,sheet CDS-C; row 11,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.applied.women,37800,Common Data Set 2025-2026,sheet CDS-C; row 12,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.applied.unknown,26,Common Data Set 2025-2026,sheet CDS-C; row 13,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.admitted.men,13597,Common Data Set 2025-2026,sheet CDS-C; row 16,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.admitted.women,16559,Common Data Set 2025-2026,sheet CDS-C; row 17,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.admitted.unknown,11,Common Data Set 2025-2026,sheet CDS-C; row 18,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.applied.total,73912,Common Data Set 2025-2026,sheet CDS-C; row 37,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.admitted.total,30167,Common Data Set 2025-2026,sheet CDS-C; row 38,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,f1.housing.first-years,94,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,f1.housing.undergraduates,25,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,f1.off-campus.first-years,6,Common Data Set 2025-2026,sheet CDS-F; row 9,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,f1.off-campus.undergraduates,75,Common Data Set 2025-2026,sheet CDS-F; row 9,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,h4.graduates,7817,Common Data Set 2025-2026,sheet CDS-H; row 103,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,h5.borrowers,2545,Common Data Set 2025-2026,sheet CDS-H; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,h5.percent,33,Common Data Set 2025-2026,sheet CDS-H; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.2-9,471,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.10-19,1019,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.20-29,599,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.30-39,269,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.40-49,203,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.50-99,410,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.100+,368,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,i3.total,3339,Common Data Set 2025-2026,sheet CDS-I; row 49,https://data.wisc.edu/common-data-set-and-rankings/
