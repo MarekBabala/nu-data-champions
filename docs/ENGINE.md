@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:57 CST
 >
-> **Document Edited:** 2026-12-24 11:38 CST (written for everybody, now that the repository is public)
+> **Document Edited:** 2026-12-24 12:03 CST (tried again in Firefox and in the engine of Safari)
 
 **In short: we build our own small engine from open-source parts, and it does what we need.** Unreal is a wonderful tool for the wrong job here. It is not open source, its version for web pages is two weeks old and experimental, and a visitor would download 75 MB or more before seeing one number. Our programs weigh less than 1 MB together.
 
@@ -108,7 +108,7 @@ A good first change: in [dial.rs](../crates/tumbler/src/dial.rs), give the calm 
 | Risk | What we do about it |
 |---|---|
 | It is slow on an ordinary laptop | Not yet tried on one. The page steps down by itself, see above |
-| A browser other than Chrome shows something else | Tried on 24 December in Firefox 162 and in the engine of Safari 27.2, at laptop and phone size: same results, same picture. A real iPhone is still to be tried |
+| A browser other than Chrome shows something else | Tried on 24 December in Firefox 162 and in the engine of Safari 27.2, at laptop and phone size: same results, same picture, and the menus, the keyboard and a finger work. That was a single try. Our tests visit the page only in Chrome. A real iPhone is still to be tried |
 | 3D pieces made elsewhere are too heavy | None are in the site yet. Each will have a limit, and a script will check it before the piece gets in |
 | Somebody has an old browser | The page is made for Chrome 120, Firefox 117, Safari 17.2 and everything newer. All three are from 2023, and the limit is [how our style sheet is written](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Nesting_selector#browser_compatibility). In an older one the page may look untidy or stay at layer 1. Not tried |
 | A new version of a library breaks something | Exact versions are fixed in the project. From 8 January until the contest we upgrade only to close a security hole |

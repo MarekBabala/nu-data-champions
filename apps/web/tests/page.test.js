@@ -1,11 +1,11 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.4.0 (4 edits)
+ * - Version: 1.4.1 (5 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (spread letters, taps beside a knob, menus by keyboard)
+ * - Last edited: 2026-12-24 12:04 CST by Marek Babala (a picked school stands, whatever key comes next)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
@@ -252,10 +252,13 @@ describe.skipIf(!chrome)('the page', () => {
         ['8', '11'],
       ]);
       expect(await page.locator('option:disabled').count()).toBe(0);
-      // Whoever opens the menu again starts from what stands there now.
+      // What was picked stands. Whoever goes on in the same menu, with the arrow keys or not, starts from there.
+      await page.locator('[data-choose="second"]').focus();
+      await page.keyboard.press('ArrowDown');
+      expect(await menus()).toEqual(['Northwestern', 'Indiana']);
       await page.locator('[data-choose="second"]').dispatchEvent('pointerdown');
-      await page.locator('[data-choose="second"]').selectOption({ label: 'Iowa' });
-      expect(await menus()).toEqual(['Northwestern', 'Iowa']);
+      await page.locator('[data-choose="second"]').selectOption({ label: 'Northwestern' });
+      expect(await menus()).toEqual(['Indiana', 'Northwestern']);
       expect(problems.filter((line) => !line.includes('ERR_FAILED'))).toEqual([]);
       await context.close();
     },

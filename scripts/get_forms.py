@@ -1,10 +1,10 @@
 """Fetches the forms of the 18 universities, so that anybody can read our numbers again at their source.
 
-Version:          1.0.0 (0 edits)
+Version:          1.0.1 (1 edit)
 Created by:       Marek Babala
 Created:          2026-12-24 11:12 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:12 CST by Marek Babala (created)
+Last edited:      2026-12-24 12:03 CST by Marek Babala (a full disk leaves no half form behind)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
 
 Purpose:  the forms belong to the universities, and their first page names people who work there. So they are not in
@@ -76,7 +76,10 @@ def get(file: File, root: Path = ROOT, fetch: Callable[[str], bytes] = download)
     if mark_of(content) != file.mark:
         raise ValueError(f"{file.path} arrived damaged, or is another file")
     place.parent.mkdir(parents=True, exist_ok=True)
-    place.write_bytes(content)
+    # Under another name first. If the disk is full or somebody stops us, no half form lies in the place of a whole one.
+    part = place.with_name(f"{place.name}.part")
+    part.write_bytes(content)
+    part.replace(place)
     return True
 
 

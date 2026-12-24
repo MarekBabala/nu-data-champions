@@ -1,10 +1,10 @@
 """Keep the documents honest.
 
-Version:          1.4.0 (6 edits)
+Version:          1.5.0 (7 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:54 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:38 CST by Marek Babala (finds addresses, home folders and links to what stays back)
+Last edited:      2026-12-24 12:03 CST by Marek Babala (more ways to write a link or somebody's folder)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
 
 Purpose:  a document that is wrong is worse than none, and AGENTS.md steers every AI agent. This
@@ -38,7 +38,8 @@ SECOND_GUIDES = {
     ".cursorrules", ".windsurfrules", ".clinerules",
 }  # fmt: skip
 
-LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)(?: "[^"]*")?\)')
+# The three ways to write a link: [words](place), "[mark]: place" at the end of a page, and plain HTML.
+LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)(?: "[^"]*")?\)|^ {0,3}\[[^\]]+\]: *(\S+)|\b(?:href|src)="([^"]+)"', re.M)
 HEADING = re.compile(r"^#{1,6} (.+)$", re.M)
 RULE = re.compile(r"\b((?:OWN|AUTO|FILE|HDR|CODE|TEST|SRC|VIZ|WEB|A11Y|WORLD|WORDS|NU|SEC|GIT|DOC|AGT)-\d+)\b")
 NEW_RULE = re.compile(r"^- \*\*([A-Z0-9]+-\d+) ", re.M)
@@ -57,7 +58,9 @@ FENCE = re.compile(r"^```.*?^```", re.M | re.S)
 # What belongs to one person or one computer. An address that nobody reads is no secret.
 PERSONAL = {
     "somebody's e-mail address": re.compile(r"\b(?!no-?reply@)[\w.+-]+@(?:[a-z\d-]+\.)+[a-z]{2,}\b", re.I),
-    "a folder on somebody's computer": re.compile(r"(?:(?<![\w.~-])/(?:home|Users)|\b[a-z]:\\+Users)[/\\]+\w", re.I),
+    "a folder on somebody's computer": re.compile(
+        r"(?:(?<![\w.~-])/(?:(?:mnt/[a-z]/|var/)?(?:home|Users)|root)|\b[a-z]:\\+Users)[/\\]+\w", re.I
+    ),
 }
 # Files without words. Every other file has to be written in UTF-8, or this script could not see what it says.
 WORDLESS = {".glb", ".ico", ".jpg", ".pdf", ".png", ".wasm", ".webp", ".woff2", ".xlsx"}
@@ -79,7 +82,7 @@ def links(name: str, text: str) -> list[str]:
     """Links and file names that lead nowhere."""
     found = []
     here = (ROOT / name).parent
-    for target in LINK.findall(FENCE.sub("", text)):
+    for target in map("".join, LINK.findall(FENCE.sub("", text))):
         if re.match(r"[a-z]+:", target):
             continue  # a web address; checking those needs the network
         path, _, part = target.partition("#")

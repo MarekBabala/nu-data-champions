@@ -1,11 +1,11 @@
 /**
  * Makes the page answer: every move of a fader, and every choice of a school, is judged again at once.
  *
- * - Version: 1.3.0 (5 edits)
+ * - Version: 1.3.1 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:15 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (a tap moves a fader, and two schools can change places)
+ * - Last edited: 2026-12-24 12:04 CST by Marek Babala (a school that was picked stands, whatever key comes next)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
  *
  * Purpose: connects the two schools and the ten faders to the referee, and the referee's answers to the words, the
@@ -285,23 +285,26 @@ async function start() {
   let show = null;
   for (const control of findAll('input, button, select')) control.disabled = control === play;
 
-  // The menu somebody is at, and the two schools that met when they came to it. The arrow keys choose every school on
-  // the way, so each choice starts from those two again, and a school that was only passed leaves no trace.
-  let visit = null;
+  // The two schools that met before somebody began to walk through a menu with the keys. The arrow keys choose every
+  // school on the way, so each step starts from those two again, and a school that was only passed leaves no trace.
+  let before = null;
   sides.forEach(({ menu }, i) => {
+    menu.addEventListener('keydown', () => {
+      before ??= match.pair;
+    });
     menu.addEventListener('change', () => {
-      if (visit?.side !== i) visit = { side: i, pair: match.pair };
-      const pair = visit.pair.with(i, Number(menu.value));
+      const from = before ?? match.pair;
+      const pair = from.with(i, Number(menu.value));
       // Nobody plays against themselves. Whoever chooses the school of the other side lets the two change places.
-      if (pair[0] === pair[1]) pair[1 - i] = visit.pair[i];
+      if (pair[0] === pair[1]) pair[1 - i] = from[i];
       match = pickMatch(league, pair);
       introduce(referee);
       now = judge(referee);
       show?.meet(match, now);
     });
-    for (const start of ['pointerdown', 'blur']) {
-      menu.addEventListener(start, () => {
-        visit = null;
+    for (const end of ['pointerdown', 'blur']) {
+      menu.addEventListener(end, () => {
+        before = null;
       });
     }
   });

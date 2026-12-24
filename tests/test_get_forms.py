@@ -1,10 +1,10 @@
 """Tests for scripts/get_forms.py: it takes the right files, and only if they are what they should be.
 
-Version:          1.0.0 (0 edits)
+Version:          1.1.0 (1 edit)
 Created by:       Marek Babala
 Created:          2026-12-24 11:12 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:12 CST by Marek Babala (created)
+Last edited:      2026-12-24 12:03 CST by Marek Babala (a full disk leaves no half form behind)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
 
 Purpose:  our numbers are only as good as the forms they are read from. So a damaged or changed form must never slip
@@ -19,6 +19,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import get_forms  # noqa: E402
@@ -70,6 +71,19 @@ class GetForms(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "damaged"):
                 get_forms.get(HELLO, Path(folder), lambda _: b"half a fi")
             self.assertFalse((Path(folder) / HELLO.path).exists())
+
+    def test_a_full_disk_leaves_no_half_form_in_the_place_of_a_whole_one(self) -> None:
+        def full(place: Path, content: bytes) -> int:
+            with place.open("wb") as file:
+                file.write(content[:3])
+            raise OSError("No space left on device")
+
+        with TemporaryDirectory() as folder:
+            with patch.object(Path, "write_bytes", full), self.assertRaises(OSError):
+                get_forms.get(HELLO, Path(folder), lambda _: b"hello\n")
+            self.assertFalse((Path(folder) / HELLO.path).exists())
+            self.assertTrue(get_forms.get(HELLO, Path(folder), lambda _: b"hello\n"))
+            self.assertEqual([file.name for file in (Path(folder) / HELLO.path).parent.iterdir()], ["a form.pdf"])
 
 
 if __name__ == "__main__":

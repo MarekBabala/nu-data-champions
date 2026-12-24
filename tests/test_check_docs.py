@@ -1,10 +1,10 @@
 """Tests for scripts/check_docs.py: every kind of mistake it promises to find is really found.
 
-Version:          1.5.0 (5 edits)
+Version:          1.6.0 (6 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:54 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:38 CST by Marek Babala (addresses, folders and links to what stays back are found)
+Last edited:      2026-12-24 12:03 CST by Marek Babala (more ways to write a link or somebody's folder)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
 
 Purpose:  a checker that silently passes everything looks just like a clean project. So each test
@@ -48,8 +48,15 @@ class CheckDocs(unittest.TestCase):
 
     def test_every_way_to_write_a_link_is_understood(self) -> None:
         good = '[a line](scripts/files.py#L10), [a folder](scripts/#top), [a title](AGENTS.md "Read me")'
+        good += '\n[1]: AGENTS.md\n[2]: https://example.org/x\n<a href="LICENSE">the licence</a>'
         self.assertEqual(check_docs.links("README.md", good), [])
-        for bad in ('[a title](docs/NO-SUCH-FILE.md "Read me")', "![a picture](docs/no-such-picture.png)"):
+        for bad in (
+            '[a title](docs/NO-SUCH-FILE.md "Read me")',
+            "![a picture](docs/no-such-picture.png)",
+            "See [the file][1].\n\n[1]: docs/NO-SUCH-FILE.md",
+            '<a href="docs/NO-SUCH-FILE.md">the file</a>',
+            '<img src="docs/no-such-picture.png" alt="">',
+        ):
             with self.subTest(bad):
                 self.assertEqual(len(check_docs.links("README.md", bad)), 1)
 
@@ -65,8 +72,15 @@ class CheckDocs(unittest.TestCase):
         self.assertIn("LICENSE leads to something that Git leaves out", found)
 
     def test_addresses_and_folders_of_people_are_found_and_not_repeated(self) -> None:
-        at, home = "@", "/" + "home"  # Written apart, or this very file would be reported.
-        for secret in (f"some.body{at}northwestern.edu", f"a+b{at}mail.example.co.uk", f"{home}/somebody/notes"):
+        at, top = "@", "/"  # Written apart, or this very file would be reported.
+        for secret in (
+            f"some.body{at}northwestern.edu",
+            f"a+b{at}mail.example.co.uk",
+            f"{top}home/somebody/notes",
+            f"{top}mnt/c/Users/somebody/notes",
+            f"{top}var/home/somebody/notes",
+            f"{top}root/notes",
+        ):
             with self.subTest(secret):
                 (found,) = check_docs.personal("a.md", f"one line\nsee {secret}, please")
                 self.assertTrue(found.startswith("a.md:2: holds "))
