@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-24 11:19 CST (public now: where the page is, the licence, and how to get the forms)
+> **Document Edited:** 2026-12-24 12:03 CST (what GitHub can check, and what it cannot)
 
 **There is no best Big Ten school. There is only the best one for what you value.**
 
@@ -78,7 +78,7 @@ There is no server. The page brings all the numbers along, and Rust, built as We
 1. `main` always works.
 2. A change starts on its own short branch, named after what it does.
 3. `scripts/check.sh` runs every check that needs no internet: files and headers, documents, tables, Python, Rust and the website. If Google Chrome is installed, it also visits the page the way a person would: by keyboard, on a phone, on a slow line, without a network, without JavaScript. `uv run scripts/check_versions.py` asks the internet whether anything we use is out of date or has a known security hole.
-4. GitHub runs the same checks again, on a computer that starts empty.
+4. GitHub runs these checks again, on a computer of its own. Two things it cannot see: the forms are not there to be read again, and whether somebody forgot to count an edit shows only before a commit.
 5. Marek reviews the change and merges it into `main`. If all checks pass there too, GitHub [puts the page online](.github/workflows/site.yml).
 6. A finished version gets a number (`v1.0.0`) and a note that says what is new, in words a visitor understands.
 

@@ -1,11 +1,11 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.3.0 (5 edits)
+ * - Version: 1.3.1 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (less motion during a match, an early dial, wrong addresses)
+ * - Last edited: 2026-12-24 12:03 CST by Marek Babala (counts pictures, not seconds, so a slow computer passes)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
@@ -140,13 +140,24 @@ describe.skipIf(!chrome)('the picture', () => {
     'and gets it at once while the pictures run by themselves',
     async () => {
       const { context, page } = await open({ calm: false, size: [360, 640] });
-      const button = (says, timeout = LIMIT) =>
-        page.waitForFunction((words) => document.querySelector('#play').textContent === words, says, { timeout });
       await picture(page);
-      await button('Skip');
+      await page.waitForFunction(() => document.querySelector('#play').textContent === 'Skip');
       await page.waitForTimeout(500);
+      // Counts the pictures in which the match goes on although the wish is known. No matter how slow the computer is,
+      // the flight alone takes fifty.
+      const late = page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            let pictures = 0;
+            requestAnimationFrame(function look() {
+              if (document.querySelector('#play').textContent !== 'Skip') return resolve(pictures);
+              if (matchMedia('(prefers-reduced-motion: reduce)').matches) pictures += 1;
+              requestAnimationFrame(look);
+            });
+          }),
+      );
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await button('Play the match', 4000); // The flight alone would take longer than that.
+      expect(await late).toBeLessThan(5);
       await context.close();
     },
     LIMIT,
@@ -204,10 +215,11 @@ describe.skipIf(!chrome)('the picture', () => {
       await page.evaluate(() => {
         const canvas = document.querySelector('#stage');
         globalThis.card = canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
+        canvas.addEventListener('webglcontextlost', () => canvas.setAttribute('data-lost', ''));
         canvas.addEventListener('webglcontextrestored', () => canvas.setAttribute('data-back', ''));
         globalThis.card.loseContext();
       });
-      await page.waitForTimeout(100); // The page has to hear of the loss before the card can come back.
+      await page.waitForSelector('#stage[data-lost]'); // The page has to hear of the loss before the card can come back.
       await page.evaluate(() => globalThis.card.restoreContext());
       await page.waitForSelector('#stage[data-back]');
       await turnToRest(page);

@@ -1,17 +1,19 @@
 # Checks every change, and puts the page online when the change is on main.
 #
-# Version:          1.0.0 (0 edits)
+# Version:          1.1.0 (1 edit)
 # Created by:       Marek Babala
 # Created:          2026-12-24 11:12 CST
 # Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-# Last edited:      2026-12-24 11:12 CST by Marek Babala (created)
+# Last edited:      2026-12-24 12:03 CST by Marek Babala (keeps what Rust compiled, also when the page fails)
 # Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
 #
 # Purpose:  nobody has to remember the checks, and what visitors see is always built from a commit on main, by a
 #           computer that starts empty (rule GIT-4 in AGENTS.md).
 # Inputs:   a push to main, a pull request, or the button "Run workflow" on GitHub. The files that pin our versions.
 # Outputs:  the page at https://marekbabala.github.io/nu-data-champions/. If a check fails, the page stays as it was.
-#           For a pull request, or while the repository is private, only the checks run.
+#           For a pull request, or while the repository is private, only the checks run. Two things cannot be
+#           checked here, only before a commit: whether the readings still say what the universities' forms say
+#           (the forms are not here), and whether somebody counted their edits (here everything is in a commit).
 # Run:      GitHub runs it by itself
 #
 # Each action is pinned to one commit by its full number, because a name like v7 can be moved to other code.
@@ -49,7 +51,8 @@ jobs:
           bun-version-file: apps/web/package.json
 
       - name: Bring back what Rust compiled the last time
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: compiled
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cargo/bin/wasm-bindgen
@@ -71,6 +74,17 @@ jobs:
 
       - name: Check files, documents, numbers, Python and Rust
         run: scripts/check.sh files docs data python rust
+
+      # Before the page is checked, so that a mistake there does not cost all of it.
+      - name: Keep what Rust compiled for the next time
+        if: steps.compiled.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/wasm-bindgen
+            ~/.cargo/registry
+            target
+          key: ${{ steps.compiled.outputs.cache-primary-key }}
 
       # On its own, because it measures how soon the words are there.
       - name: Check the page in a real browser

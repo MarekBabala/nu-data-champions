@@ -1,11 +1,11 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.2.1 (3 edits)
+ * - Version: 1.3.0 (4 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (chooses two schools without a detour)
+ * - Last edited: 2026-12-24 12:03 CST by Marek Babala (a small computer gets more time)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
  *
  * Purpose: what the four browser tests share: a small web server, Google Chrome, a clock that we turn ourselves,
@@ -20,10 +20,16 @@
  * Chrome draws without a graphics card here, so this says nothing about speed on a real screen.
  */
 import { afterAll } from 'bun:test';
+import { availableParallelism } from 'node:os';
 import { chromium } from 'playwright-core';
 
 const HERE = import.meta.dir;
-export const LIMIT = 60_000;
+/**
+ * How long one test may take, in milliseconds. Without a graphics card the processor draws every picture, so a small
+ * computer, like the ones that GitHub lends us, needs several times as long. Only the waiting depends on this, never
+ * what the tests expect.
+ */
+export const LIMIT = 60_000 * Math.max(1, 20 / availableParallelism());
 
 /** Pictures and fonts are packed already. Everything else travels packed with gzip. */
 export const PACKED = /\.(webp|woff2)$/;
@@ -58,7 +64,7 @@ export async function openBrowser() {
   afterAll(async () => {
     await Promise.all(chromes.map((one) => one.close()));
     await site.stop(true);
-  });
+  }, LIMIT);
   let opened = 0;
 
   /**
@@ -75,6 +81,7 @@ export async function openBrowser() {
       hasTouch: phone,
       isMobile: phone,
     });
+    context.setDefaultTimeout(LIMIT / 2);
     const page = await context.newPage();
     const [problems, loaded] = [[], []];
     page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));

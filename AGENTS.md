@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:53 CST
 >
-> **Document Edited:** 2026-12-24 11:38 CST (the repository is public, and what stays back is in private/)
+> **Document Edited:** 2026-12-24 12:03 CST (a trap: GitHub's computer is small)
 
 This is the only instruction file in the project. Claude Code, Codex, GitHub Copilot and Google Antigravity read it by themselves. Give it to any other tool, such as ChatGPT in a browser, before it starts.
 
@@ -118,6 +118,7 @@ Python never runs in the browser. The page never calculates a winner. The tumble
 - The `wasm-bindgen` tool and the library must be the same version. The build stops if they are not.
 - GitHub Pages cannot send special headers, so nothing here may need threads or shared memory.
 - Frame rates measured in an automated browser say nothing about a real screen.
+- GitHub's computer has four cores and no graphics card, so the browser tests take several times as long there. `taskset -c 0-3 bun run test`, in `apps/web`, imitates it. A test that measures seconds breaks there first: count pictures instead.
 - A tab that nobody looks at draws no pictures, but its timers run on. So the story of a match waits by the picture's own clock (`apps/web/src/stage/clock.js`), never by `setTimeout`.
 - A phone's browser moves a fader as soon as a finger lands on it, before it knows that the finger only wants to scroll. So only the knob takes the finger (`apps/web/src/styles/page.css`), a tap beside it brings the knob there, and a fader goes back when the page scrolls (both in `apps/web/src/main.js`).
 - In a shader, a root or a power of a number below zero is undefined: fine on one computer, black dots on the next. Keep it at zero or above first.
