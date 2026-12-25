@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 02:35 CST (the globe by day, and how to try Firefox and Safari)
+> **Document Edited:** 2026-12-25 03:54 CST (the knockout of all 18)
 
 **The best Big Ten school depends on who’s asking.**
 
@@ -10,7 +10,7 @@
 
 Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities and hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
 
-It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Today any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. A knockout with all 18 comes next. [All the numbers](docs/THE-NUMBERS.md) stand on one page.
+It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. And all 18 play a knockout with the same faders: draw the lots anew, and see whether that changes the champion. [All the numbers](docs/THE-NUMBERS.md) stand on one page.
 
 ## Run it yourself
 

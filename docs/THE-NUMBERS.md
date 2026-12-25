@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 08:45 CST
 >
-> **Document Edited:** 2026-12-24 11:22 CST (built by scripts/build_measures.py; do not edit by hand)
+> **Document Edited:** 2026-12-25 03:46 CST (built by scripts/build_measures.py; do not edit by hand)
 
 Ten numbers for each of the 18 Big Ten universities, one for each fader. The site reads the same numbers from [data/ten-measures.csv](../data/ten-measures.csv), which also says for each one where it stands at the source. A script builds both from the [readings](../data/readings/); nobody types a number in.
 
@@ -24,7 +24,7 @@ Ten numbers for each of the 18 Big Ten universities, one for each fader. The sit
 | Ohio State | 49.2 | 45,433 | 2,242,028 | 1.9 | 30 | 33 | 54,760 | 42 | 39.4 | 86.6 |
 | Oregon | 87.4 | 20,605 | 381,584 | 1.5 | 52 | 27 | 61,209 | 40 | 30.3 | 70.8 |
 | Penn State | 55.3 | 42,479 | 157,393 | 1.9 | 43 | 35 | 56,264 | 53 | 32.0 | 85.4 |
-| Purdue | 43.4 | 43,356 | 228,468 | 2.0 | 53 | 40 | 41,614 | 34 | 39.7 | 83.9 |
+| Purdue | 43.4 | 43,356\* | 228,468 | 2.0 | 53 | 40 | 41,614 | 34 | 39.7 | 83.9 |
 | Rutgers | 58.6 | 39,272 | 20,112,448 | 2.1 | 15 | 38 | 53,155 | 47 | 34.7 | 84.0 |
 | UCLA | 9.4 | 33,534 | 12,844,441 | 3.4 | 13 | 42 | 67,772 | 27 | 46.2 | 92.8 |
 | USC | 11.2 | 20,609 | 12,844,441 | 3.4 | 48 | 36 | 92,028 | 34 | 60.4 | 90.3 |
@@ -64,7 +64,7 @@ The program and the reader by eye both read 522 numbers in the forms, and disagr
 | Nebraska | Borrowing | By the form's own counts (1,885 of 3,206) it would be 59%. One of them must be wrong. We show what the form prints as for every school. |
 | Oregon | Classmates from afar | The school's own form says 48.9% for the same fall. We do not know why. We use the federal number as for every school. With 49% Oregon would be behind Wisconsin instead of ahead. |
 | Penn State | Campus size | Only the campus at University Park. |
-| Purdue | Campus size | Besides West Lafayette the form counts Indianapolis and the smaller Polytechnic sites since fall 2024. So say the notes of the person who gathered the forms. The form itself does not say it. |
+| Purdue | Campus size | * Besides West Lafayette this number counts Indianapolis and the smaller Polytechnic sites. The other schools count one campus. We know it from the notes that came with the collected forms. Purdue's own form does not say it. |
 | Rutgers | Campus size | Only the campus in New Brunswick. |
 | UCLA | Price | Three official papers give three amounts for the fees. They lie at most $109 apart. We use the federal number as for every school. |
 | UCLA | Campus size | Another table of the same form says 26,983 because it leaves out the first-years. |

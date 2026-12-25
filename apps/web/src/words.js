@@ -1,17 +1,17 @@
 /**
  * Every sentence the page says about a result.
  *
- * - Version: 4.0.0 (6 edits)
+ * - Version: 4.1.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:07 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (plain words, written anew)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the words of the knockout, and a tie is called a tie)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: one place for the wording. The page is written once while the site is built and again in the
  * browser after every move, and both must say the same.
  *
- * Inputs: the match (schools and measures), a mix of ten faders, and the referee's answers.
+ * Inputs: the match (schools and measures) or the whole league, a mix of ten faders, and the referee's answers.
  *
  * Outputs: plain sentences. Who wins, and by how much, is never worked out here.
  *
@@ -28,6 +28,9 @@ export const PRESETS = [
   { name: 'Big and sunny', mix: [0, 9, 0, 7, 0, 0, 0, 0, 0, 0] },
   { name: 'All at zero', mix: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
 ];
+
+/** Wishes with which no school beats all the others. So here the draw of the knockout has a say. */
+export const CLOSE_RACE = [0, 0, 6, 5, 0, 0, 8, 0, 0, 7];
 
 /** A fader position as people say it: +8, -3, 0. */
 export const position = (fader) => (fader > 0 ? `+${fader}` : `${fader}`.replace('-', '−'));
@@ -106,14 +109,14 @@ export function verdict(match, score, mix) {
   const [a, b] = score;
   if (mix.every((fader) => fader === 0)) return 'Nobody wins yet: every fader is at 0. Move one.';
   if (a === 0 && b === 0) return 'Nobody takes a point: on what you asked for, the numbers are equal or missing.';
-  if (a === b) return `A draw, ${points(a)} each.`;
+  if (a === b) return `A tie, ${points(a)} each.`;
   const [winner, more, less] = a > b ? [match.schools[0], a, b] : [match.schools[1], b, a];
   return `${winner} wins, ${points(more)} to ${less}.`;
 }
 
 /**
  * How firm the result is, told by the smallest move of a single fader that makes the other school win. It says no more
- * than that: a firm result may still become a draw, and two faders together can do more than one. So it never says that
+ * than that: a firm result may still become a tie, and two faders together can do more than one. So it never says that
  * there is no other way.
  */
 export function tippingPoint(match, mix, tip, score) {
@@ -163,21 +166,145 @@ export function proud(match, gains, score) {
   });
   const [best] = leads.sort((a, b) => a.last - b.last || b.lead - a.lead);
   if (!best) return '';
-  const { id, printed } = best.measure;
+  const { id, starred } = best.measure;
+  const printed = best.measure.printed.map((number, i) => number + (starred[i] ? '*' : ''));
   return PRIDE[id](match.schools[school], printed[school], printed[other]);
 }
 
-/** How many of every 100 matches each side won. What is left over were draws. */
+/** How many of every 100 matches each side won. What is left over were ties. */
 export const outOf100 = (wins, count) => wins.slice(0, 2).map((n) => Math.round((100 * n) / count));
 
 /** What came out of many matches with random faders. */
 export function crowd(match, wins, count, seconds) {
   const [first, second] = outOf100(wins, count);
-  const draws = 100 - first - second;
+  const ties = 100 - first - second;
   return (
     `Your computer played ${count.toLocaleString('en-US')} random matches in ${seconds} seconds. ` +
     `Of every 100, ${match.schools[0]} won ${first} and ${match.schools[1]} won ${second}` +
-    (draws > 0 ? `, and ${draws} ${draws === 1 ? 'was a draw' : 'were draws'}.` : '.') +
+    (ties > 0 ? `, and ${ties} ${ties === 1 ? 'was a tie' : 'were ties'}.` : '.') +
     ' Random faders are not real people, so this is no poll.'
   );
+}
+
+const footnotes = (measures, schools) =>
+  measures
+    .flatMap(({ label, starred, sources }) =>
+      schools.flatMap((school, i) =>
+        starred[i] ? [`${school}, ${label}: ${sources[i].note.replace(/^\*\s*/, '')}`] : [],
+      ),
+    )
+    .join(' ');
+
+/** What the asterisk behind a number means: the note about it, after the name of its school. Empty without one. */
+export const footnote = (match) => footnotes(match.measures, match.schools);
+
+/** The same for the knockout, where all schools play: the notes about the measures that count there, and the schools that
+ * they are about. */
+export function sheetNote({ schools, measures }, mix) {
+  const counting = measures.filter((_, band) => mix[band] !== 0);
+  return {
+    about: schools.map((_, school) => counting.some(({ starred }) => starred[school])),
+    note: footnotes(
+      counting,
+      schools.map(({ name }) => name),
+    ),
+  };
+}
+
+/** The rounds of the knockout, and how many games each of them has. */
+export const ROUNDS = [
+  { name: 'First games', games: 2 },
+  { name: 'Round of 16', games: 8 },
+  { name: 'Quarter-finals', games: 4 },
+  { name: 'Semi-finals', games: 2 },
+  { name: 'Final', games: 1 },
+];
+
+/** The names of the schools where there is no room for the whole word: on the sheet, on a small phone. */
+export const SHORT = {
+  Illinois: 'ILL',
+  Indiana: 'IND',
+  Iowa: 'IOWA',
+  Maryland: 'MD',
+  Michigan: 'MICH',
+  'Michigan State': 'MSU',
+  Minnesota: 'MINN',
+  Nebraska: 'NEB',
+  Northwestern: 'NU',
+  'Ohio State': 'OSU',
+  Oregon: 'ORE',
+  'Penn State': 'PSU',
+  Purdue: 'PUR',
+  Rutgers: 'RUT',
+  UCLA: 'UCLA',
+  USC: 'USC',
+  Washington: 'WASH',
+  Wisconsin: 'WIS',
+};
+
+/** The faders that count, the strongest first: "Price +8, Finishing +7". The faders are out of sight at the knockout. */
+export function wishes(measures, mix) {
+  const set = measures.map(({ label }, band) => ({ label, fader: mix[band] })).filter(({ fader }) => fader !== 0);
+  if (set.length === 0) return 'every fader is at 0';
+  return set
+    .sort((a, b) => Math.abs(b.fader) - Math.abs(a.fader))
+    .map(({ label, fader }) => `${label} ${position(fader)}`)
+    .join(', ');
+}
+
+/** One game of the knockout as it stands on the sheet: who goes on, the points with its own first, and the other school. */
+export function goesOn(schools, { pair, winner, score }) {
+  const upper = winner === pair[0];
+  return {
+    winner: schools[winner].name,
+    score: (upper ? score : score.toReversed()).join('–'),
+    other: schools[pair[upper ? 1 : 0]].name,
+  };
+}
+
+/** Who wins the title, and how the final went. */
+export function champion(schools, { champion: school, games }) {
+  if (school === null) return ['Nobody wins yet: every fader is at 0.', 'Move one, or try a close race.'];
+  const last = games.at(-1);
+  const { winner, other } = goesOn(schools, last);
+  const [most, least] = last.score.toSorted((a, b) => b - a);
+  const tied = `The final against ${other} is tied, ${points(most)} each`;
+  const final = {
+    points: `It beats ${other} in the final, ${points(most)} to ${least}.`,
+    record: `${tied}, and ${winner} has the better record against all others.`,
+    lot: `${tied}, and their records are the same too. So the luck of the draw decides.`,
+  };
+  return [`${winner} wins the title.`, final[last.reason]];
+}
+
+/** How many draws there are. The key "Randomize" picks one of them. */
+export const DRAWS = 10_000;
+
+/** What the draw has to do with it. `titles` says how many of all draws each school wins. */
+export function luck(schools, titles, wins) {
+  const total = DRAWS.toLocaleString('en-US');
+  const winners = titles.filter((won) => won > 0).length;
+  if (winners !== 1) return `Here the draw has a say. The share of all ${total} draws that each school wins:`;
+  const best = titles.findIndex((won) => won > 0);
+  const why = wins[best] === 17 ? ' It beats each of the other 17 schools.' : '';
+  return `Here the draw changes nothing: ${schools[best].name} wins all ${total} draws.${why} Only other wishes can change that.`;
+}
+
+/** The schools with the most titles, and all others in one line, out of 100. */
+export function shares(schools, titles) {
+  const share = (won) => {
+    const part = (100 * won) / DRAWS;
+    return part >= 1 ? `${Math.round(part)}%` : 'under 1%';
+  };
+  const won = titles
+    .map((count, i) => ({ name: schools[i].name, count }))
+    .filter(({ count }) => count > 0)
+    .sort((a, b) => b.count - a.count);
+  if (won.length < 2) return [];
+  const named = won.length > 5 ? 4 : 5;
+  const rest = won.slice(named);
+  const lines = won.slice(0, named);
+  if (rest.length > 0)
+    lines.push({ name: `${rest.length} others`, count: rest.reduce((sum, { count }) => sum + count, 0) });
+  return lines.map(({ name, count }) => ({ name, part: count / DRAWS, says: share(count) }));
 }

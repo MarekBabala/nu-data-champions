@@ -1,16 +1,16 @@
 //! The doorway to JavaScript. Every function here is one the web page can call.
 //!
-//! - Version: 1.4.1 (5 edits)
+//! - Version: 2.0.0 (6 edits)
 //! - Created by: Marek Babala
 //! - Created: 2026-12-24 02:20 CST
 //! - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-//! - Last edited: 2026-12-24 07:02 CST by Marek Babala (says how long the search for a mix takes)
-//! - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+//! - Last edited: 2026-12-25 03:54 CST by Marek Babala (a tournament takes the number of a draw; all draws at once)
+//! - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 //!
 //! Purpose: the only door between the web page and the referee.
 //!
-//! Inputs: from JavaScript: the table of numbers, the one-way flags and a seed, then mixes and school
-//! numbers.
+//! Inputs: from JavaScript: the table of numbers, the one-way flags and a seed, then mixes, school numbers
+//! and the numbers of draws.
 //!
 //! Outputs: a lead or a champion as one number. Longer results stay in memory, at the addresses that the
 //! `..._ptr` functions give.
@@ -24,12 +24,15 @@
 //! An address is good until the next call. `landscape` makes a new list when the map grows, and any call
 //! may need more memory, which can move all of it. So the page asks for the address again each time.
 
-use crate::{BANDS, Dice, GAMES, Landscape, League, Mix, NOBODY, SCHOOLS, STOPS, Titles, stake};
+use crate::{
+    BANDS, Dice, GAMES, Landscape, League, Mix, NOBODY, SCHOOLS, STOPS, Titles, draw, stake,
+};
 use wasm_bindgen::prelude::*;
 
-/// The numbers in the score sheet: wins, points and seeds of 18 schools, then 17 games of
-/// (better seed, other school, winner, lead).
-const SHEET: usize = 3 * SCHOOLS + 4 * GAMES;
+/// The numbers in the score sheet: who stands on each of the 18 lines, how many of its 17 matches each school
+/// wins, then 17 games of (upper school, lower school, winner, what decided it, points of the upper, points of the
+/// lower). What decided it: 0 the points, 1 the better season, 2 the lot.
+const SHEET: usize = 2 * SCHOOLS + 6 * GAMES;
 
 /// The referee, as JavaScript sees it: one league, its dice, and room for the longer answers.
 #[wasm_bindgen]
@@ -104,26 +107,51 @@ impl Referee {
         tip.is_some()
     }
 
-    /// A full season and bracket. Fills the score sheet and returns the champion (255: nobody).
-    pub fn tournament(&mut self, mix: &[f32]) -> u8 {
+    /// The knockout with the draw of this number. Fills the score sheet and returns the champion (255:
+    /// nobody, because every fader is at zero).
+    pub fn tournament(&mut self, mix: &[f32], number: u32) -> u8 {
         let mix = read(mix);
         let differences = self.league.differences(&mix);
         let season = self.league.season(&differences);
-        let games = self.league.bracket(&differences, &season);
-        for school in 0..SCHOOLS {
-            self.sheet[school] = season.wins[school];
-            self.sheet[SCHOOLS + school] = season.points[school];
-            self.sheet[2 * SCHOOLS + school] = season.seeds[school] as f32;
+        let lines = draw(number);
+        let games = self.league.bracket(&differences, &season, &lines);
+        for i in 0..SCHOOLS {
+            self.sheet[i] = lines[i] as f32;
+            self.sheet[SCHOOLS + i] = season.wins[i];
         }
-        let (lines, _) = self.sheet[3 * SCHOOLS..].as_chunks_mut::<4>();
-        for (line, game) in lines.iter_mut().zip(&games) {
-            *line = [game.a as f32, game.b as f32, game.winner as f32, game.lead];
+        let (rows, _) = self.sheet[2 * SCHOOLS..].as_chunks_mut::<6>();
+        for (row, game) in rows.iter_mut().zip(&games) {
+            let duel = self
+                .league
+                .duel(game.upper as usize, game.lower as usize, &mix);
+            *row = [
+                game.upper as f32,
+                game.lower as f32,
+                game.winner as f32,
+                game.reason as u8 as f32,
+                duel.points_a,
+                duel.points_b,
+            ];
         }
         if stake(&mix) <= 0.0 {
             NOBODY
         } else {
             games[GAMES - 1].winner
         }
+    }
+
+    /// The same wishes with `count` draws, the first of them with the number `from`: how many titles each of
+    /// the 18 schools won. A long row of draws can be asked for piece by piece (rule WEB-3).
+    pub fn draws(&self, mix: &[f32], from: u32, count: u32) -> Vec<u32> {
+        let mix = read(mix);
+        if stake(&mix) <= 0.0 {
+            return vec![0; SCHOOLS]; // Nobody has said what matters, so nobody wins.
+        }
+        let differences = self.league.differences(&mix);
+        let season = self.league.season(&differences);
+        self.league
+            .draws(&differences, &season, from..from.saturating_add(count))
+            .to_vec()
     }
 
     /// For every fader, the champion at each of its 23 positions.
@@ -169,8 +197,8 @@ impl Referee {
     pub fn rounds_ptr(&self) -> *const f32 {
         self.rounds.as_ptr()
     }
-    /// After `tournament`: 18 wins, 18 points, 18 seeds, then four numbers for each of the 17 games:
-    /// better seed, other school, winner, lead.
+    /// After `tournament`: the schools on the 18 lines, the wins of the 18 schools, then six numbers for each
+    /// of the 17 games: upper school, lower school, winner, what decided it, points of the upper, points of the lower.
     pub fn sheet_ptr(&self) -> *const f32 {
         self.sheet.as_ptr()
     }
@@ -217,15 +245,35 @@ mod tests {
     fn the_score_sheet_holds_what_the_page_expects() {
         let mut referee = referee();
         let mix = [3.0, -2.0, 5.0, 0.0, 1.0, -7.0, 11.0, 4.0, 0.0, 6.0];
-        let champion = referee.tournament(&mix);
-        let (table, games) = referee.sheet.split_at(3 * SCHOOLS);
-        assert_eq!(table[..SCHOOLS].iter().sum::<f32>(), 153.0);
-        let mut seeds = table[2 * SCHOOLS..].to_vec();
-        seeds.sort_by(f32::total_cmp);
-        assert!(seeds.iter().enumerate().all(|(i, seed)| *seed == i as f32));
-        assert_eq!(games.len(), 4 * GAMES);
-        assert_eq!(games[4 * (GAMES - 1) + 2], champion as f32);
-        assert_eq!(referee.tournament(&[0.0; BANDS]), NOBODY);
+        let champion = referee.tournament(&mix, 7);
+        let sheet = referee.sheet.clone();
+        let (table, games) = sheet.split_at(2 * SCHOOLS);
+        assert_eq!(table[..SCHOOLS], draw(7).map(f32::from));
+        assert_eq!(table[SCHOOLS..].iter().sum::<f32>(), 153.0);
+        let (games, rest) = games.as_chunks::<6>();
+        assert_eq!((games.len(), rest.len()), (GAMES, 0));
+        assert_eq!(games[GAMES - 1][2], champion as f32);
+        for [upper, lower, winner, reason, for_upper, for_lower] in games.iter().copied() {
+            let lead = referee.duel(upper as usize, lower as usize, &mix);
+            assert_eq!(for_upper - for_lower, lead);
+            assert_eq!(lead == 0.0, reason > 0.0);
+            assert!(lead == 0.0 || winner == if lead > 0.0 { upper } else { lower });
+        }
+        assert_eq!(referee.tournament(&[0.0; BANDS], 7), NOBODY);
+    }
+
+    #[test]
+    fn many_draws_are_the_single_ones_added_up() {
+        let mut referee = referee();
+        let mix = [4.0, 3.0, 0.0, 5.0, 0.0, 2.0, 0.0, 0.0, 6.0, 0.0];
+        let mut titles = vec![0; SCHOOLS];
+        for number in 1..=300 {
+            titles[referee.tournament(&mix, number) as usize] += 1;
+        }
+        let pieces = [referee.draws(&mix, 1, 100), referee.draws(&mix, 101, 200)];
+        let added: Vec<u32> = (0..SCHOOLS).map(|i| pieces[0][i] + pieces[1][i]).collect();
+        assert_eq!(added, titles);
+        assert_eq!(referee.draws(&[0.0; BANDS], 1, 100), [0; SCHOOLS]);
     }
 
     #[test]

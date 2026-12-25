@@ -1,11 +1,11 @@
 /**
  * One match, picked out of the 18 schools.
  *
- * - Version: 2.1.0 (7 edits)
+ * - Version: 2.2.0 (8 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:07 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (a source says when it is a zip file)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (says which numbers get an asterisk)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: puts two schools side by side: their numbers, how those are printed, and how tall their towers are.
@@ -13,8 +13,8 @@
  *
  * Inputs: the league of src/league.js, and the places of two schools in its list.
  *
- * Outputs: `pickMatch()`: the two schools, their towns, and the ten measures, each with two values. `allPairs()`:
- * every match there is. `lieDown()`: a height as a bar.
+ * Outputs: `pickMatch()`: the two schools, their towns, and the ten measures, each with two values, and which of
+ * them get an asterisk. `allPairs()`: every match there is. `lieDown()`: a height as a bar.
  *
  * Run: called by src/pages/index.astro and src/main.js
  */
@@ -41,6 +41,7 @@ export function pickMatch({ schools, measures }, pair) {
         share,
         values,
         printed: pick(measure.printed),
+        starred: pick(measure.starred),
         sources: pick(measure.sources),
         // A number that nobody published has no tower. That is not the same as a tower of height zero.
         heights: values.map((value) => (value === null ? null : value / full)),

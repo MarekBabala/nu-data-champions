@@ -1,28 +1,32 @@
 /**
  * Makes the page answer: every move of a fader, and every choice of a school, is judged again at once.
  *
- * - Version: 1.4.0 (7 edits)
+ * - Version: 1.5.0 (8 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:15 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (says what to do first, and Play waits for the towers)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the knockout, and the asterisk with its note)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: connects the two schools and the ten faders to the referee, and the referee's answers to the words, the
- * table and the 3D picture. It works in that order: words first, and the picture only if this browser can draw it.
+ * table, the knockout and the 3D picture. It works in that order: words first, and the picture only if this browser
+ * can draw it.
  *
  * Inputs: the HTML of src/pages/index.astro with the numbers of all 18 schools inside it, and what the visitor does.
  *
  * Outputs: changed words and numbers on the page, the stage of the 3D picture (src/stage/stage.js), and orders for
- * src/show.js, which plays on it.
+ * src/show.js, which plays on it, and for src/knockout.js, which fills in the sheet.
  *
  * Run: loaded by src/pages/index.astro
  */
 import { openReferee } from './engines/referee.js';
+import { openKnockout } from './knockout.js';
 import { allPairs, lieDown, pickMatch } from './match.js';
 import refereeUrl from './wasm/referee/referee_bg.wasm?url';
 import {
+  CLOSE_RACE,
   crowd,
+  footnote,
   home,
   outOf100,
   PRESETS,
@@ -64,6 +68,7 @@ const bands = league.measures.map((_, band) => {
     wish: box.querySelector('.wish span'),
     taker: box.querySelector('.taken'),
     taken: row.querySelector('[data-cell="taken"]'),
+    note: box.querySelector('.to-note'),
     bars: [...box.querySelectorAll('.bars rect')],
     values: SIDES.map((which) => [box, row].map((part) => part.querySelector(`[data-value="${which}"]`))),
     sources: SIDES.map((which) => row.querySelector(`[data-source="${which}"]`).children),
@@ -88,6 +93,9 @@ const chance = {
   parts: [...find('#crowd-bar').children],
   answer: find('#crowd'),
 };
+
+/** The knockout of all schools. It follows the same faders. */
+let knockout = null;
 
 /** Changes a text only when it is a new one, so that a screen reader does not repeat itself. */
 function say(element, text) {
@@ -135,10 +143,14 @@ function introduce(referee) {
     for (const name of texts.names) say(name, match.schools[i]);
     say(texts.home, home(match.towns[i]));
   });
-  match.measures.forEach(({ printed, heights, sources }, band) => {
+  match.measures.forEach(({ printed, starred, heights, sources }, band) => {
     const { bars, values, sources: lines } = bands[band];
     heights.forEach((height, i) => {
-      for (const text of values[i]) say(text, printed[i]);
+      for (const text of values[i]) {
+        say(text, printed[i]);
+        text.toggleAttribute('data-star', starred[i]);
+      }
+      bands[band].note.hidden = !starred.includes(true);
       const [link, more] = lines[i];
       link.href = sources[i].url;
       say(link, sourceName(match.schools[i], sources[i]));
@@ -155,15 +167,19 @@ function introduce(referee) {
     say(words, winner(match, score));
   });
   find('#silent').hidden = !match.measures.some(({ silent }) => silent);
+  const star = footnote(match);
+  find('#star').hidden = star === '';
+  say(find('#star span'), star);
+  knockout?.meet(match.pair);
   // What came out of the random matches was about two other schools.
   fillGroove('no');
 }
 
 /** Fills the groove with what the random matches say so far: the first school from the left, the second from the right,
- * and the draws in between. `asked` says whether the key still lies in it. Names and answer follow at the end. */
-function fillGroove(asked, [first, second, draws] = [0, 0, 0]) {
+ * and the ties in between. `asked` says whether the key still lies in it. Names and answer follow at the end. */
+function fillGroove(asked, [first, second, ties] = [0, 0, 0]) {
   chance.box.dataset.asked = asked;
-  [first, draws, second].forEach((count, i) => {
+  [first, ties, second].forEach((count, i) => {
     chance.parts[i].style.flexGrow = count;
   });
   for (const text of [chance.answer, ...chance.parts.flatMap((part) => [...part.children])]) say(text, '');
@@ -193,19 +209,23 @@ function judge(referee) {
   presets.forEach((button, i) => {
     button.setAttribute('aria-pressed', `${PRESETS[i].mix.every((fader, band) => fader === mix[band])}`);
   });
+  knockout?.judge(mix);
   return { mix, gains, score };
 }
 
 /**
- * Rule WEB-2: works the examples out again, for every two schools that can meet, and compares them with what was
- * worked out at build time. Says how many results were compared, or 0 if one of them is another one.
+ * Rule WEB-2: works the examples out again, for every two schools that can meet and as a knockout of all 18, and compares
+ * them with what was worked out at build time. Says how many results were compared, or 0 if one of them is another one.
  */
 function checkItself(referee) {
   const pairs = allPairs(league);
   const same = pairs.every((pair, i) =>
     PRESETS.every(({ mix }, k) => `${referee.play(pair, mix).score}` === `${league.expected[i][k]}`),
   );
-  return same ? pairs.length * PRESETS.length : 0;
+  const sheets = PRESETS.every(
+    ({ mix }, k) => JSON.stringify(referee.knockout(mix, 1)) === JSON.stringify(league.sheets[k]),
+  );
+  return same && sheets ? pairs.length * PRESETS.length + PRESETS.length : 0;
 }
 
 /** Sets all ten faders at random a million times, in slices so short that the page never stops. It gives up when
@@ -286,6 +306,7 @@ async function start() {
     for (const text of sides.flatMap(({ scores }) => scores)) say(text, '–');
     for (const text of [...sides.map((texts) => texts.sum), find('#tipping'), find('#proud')]) say(text, '');
     for (const text of bands.flatMap(({ taker, taken }) => [taker, taken])) say(text, '–');
+    find('#knockout').hidden = true;
     say(find('#verdict'), 'No result: this browser works out other results than we did when the page was built.');
     say(find('#self-check'), 'In your browser some of them ended in another way, so the page shows no result.');
     switchOff(
@@ -298,9 +319,39 @@ async function start() {
     `Your browser has just played them again, and all ${checked} results agree. Nothing you do here leaves your computer.`,
   );
 
-  let now = judge(referee);
   let show = null;
+  knockout = openKnockout({
+    box: find('#knockout'),
+    league,
+    referee,
+    calm: () => calm.matches,
+    onPick: (pair) => {
+      choose(pair);
+      find('.arena').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      // Whoever uses the keyboard goes on where the match is.
+      sides[0].menu.focus({ preventScroll: true });
+    },
+  });
+  knockout.meet(match.pair);
+  let now = judge(referee);
   for (const control of findAll('input, button, select')) control.disabled = control === play;
+
+  /** These two meet now. */
+  function choose(pair) {
+    match = pickMatch(league, pair);
+    introduce(referee);
+    now = judge(referee);
+    show?.meet(match, now);
+  }
+
+  /** All ten faders at once, and the match with them. */
+  function wishFor(mix) {
+    bands.forEach(({ fader }, band) => {
+      fader.value = mix[band];
+    });
+    now = judge(referee);
+    show?.play(now);
+  }
 
   // The two schools that met before somebody began to walk through a menu with the keys. The arrow keys choose every
   // school on the way, so each step starts from those two again, and a school that was only passed leaves no trace.
@@ -314,10 +365,7 @@ async function start() {
       const pair = from.with(i, Number(menu.value));
       // Nobody plays against themselves. Whoever chooses the school of the other side lets the two change places.
       if (pair[0] === pair[1]) pair[1 - i] = from[i];
-      match = pickMatch(league, pair);
-      introduce(referee);
-      now = judge(referee);
-      show?.meet(match, now);
+      choose(pair);
     });
     for (const end of ['pointerdown', 'blur']) {
       menu.addEventListener(end, () => {
@@ -333,13 +381,17 @@ async function start() {
     });
   });
   presets.forEach((button, i) => {
-    button.addEventListener('click', () => {
-      bands.forEach(({ fader }, band) => {
-        fader.value = PRESETS[i].mix[band];
-      });
-      now = judge(referee);
-      show?.play(now);
-    });
+    button.addEventListener('click', () => wishFor(PRESETS[i].mix));
+  });
+  find('#close-race').addEventListener('click', () => {
+    wishFor(CLOSE_RACE);
+    knockout.tell();
+  });
+  // Someone who asks for less motion in the middle of a match or a shuffle gets it at once. The picture asks `calm` before
+  // it draws, and Chrome then tells it nothing about a change any more. So this one only listens.
+  matchMedia(LESS_MOTION).addEventListener('change', () => {
+    show?.skip();
+    knockout.rest();
   });
   play.addEventListener('click', ({ detail }) => {
     // A double click counts once. Its second half would call off what the first one began.
@@ -378,9 +430,6 @@ async function start() {
     setGoat(); // Somebody may have turned it already.
     show.meet(match, now);
     play.disabled = false;
-    // Someone who asks for less motion in the middle of a match gets it at once. The picture asks `calm` before it
-    // draws, and Chrome then tells it nothing about a change any more. So this one only listens.
-    matchMedia(LESS_MOTION).addEventListener('change', () => show.skip());
   } catch (problem) {
     // No WebGL, or no memory for it. The page has said everything already.
     console.warn('The 3D picture stays off:', problem);

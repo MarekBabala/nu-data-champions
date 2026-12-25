@@ -3,20 +3,21 @@ import { Font } from 'astro:assets';
 /**
  * The page: a match between any two of the 18 schools.
  *
- * - Version: 2.0.0 (9 edits)
+ * - Version: 2.1.0 (10 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (every sentence new, and a stereo of silver metal)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the sheet of the knockout, and Purdue's asterisk)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: holds every word and number as real HTML, so the page makes sense before, and without, any
  * script or 3D (rule WEB-7).
  *
  * Inputs: the tables in data/, read by src/league.js, and the referee, which works out the example results of all
- * 153 matches while the site is built.
+ * 153 matches, and the first knockouts, while the site is built.
  *
- * Outputs: index.html. It shows the match of two schools, and carries the numbers of all 18 as JSON for src/main.js.
+ * Outputs: index.html. It shows the match of two schools and a knockout of all 18, and carries the numbers of all 18 as
+ * JSON for src/main.js.
  *
  * Run: `bun run dev` or `bun run build`, after `scripts/build-wasm.sh`
  */
@@ -26,11 +27,20 @@ import { openReferee } from '../engines/referee.js';
 import { readLeague } from '../league.js';
 import { allPairs, lieDown, pickMatch } from '../match.js';
 import {
+  champion,
   counted,
+  DRAWS,
+  footnote,
+  goesOn,
   home,
+  luck,
   PRESETS,
   position,
   proud,
+  ROUNDS,
+  SHORT,
+  shares,
+  sheetNote,
   side,
   sourceMore,
   sourceName,
@@ -43,6 +53,7 @@ import {
   verdict,
   winner,
   wish,
+  wishes,
 } from '../words.js';
 
 const league = readLeague();
@@ -51,6 +62,8 @@ const referee = await openReferee(league, { bytes: readFileSync('src/wasm/refere
 // The browser works these out again and compares (rule WEB-2).
 const expected = allPairs(league).map((pair) => PRESETS.map(({ mix }) => referee.play(pair, mix).score));
 
+const sheets = PRESETS.map((example) => referee.knockout(example.mix, 1));
+
 // The match that is on the page before anybody chooses another one.
 const pair = ['Northwestern', 'Illinois'].map((school) => league.schools.findIndex(({ name }) => name === school));
 const match = pickMatch(league, pair);
@@ -58,6 +71,29 @@ const { name: opening, mix } = PRESETS[0];
 const { gains, score } = referee.play(pair, mix);
 const tip = tippingPoint(match, mix, referee.tippingPoint(pair, mix), score);
 const SIDES = ['first', 'second'];
+/** An attribute that is there or not. Astro would write a `false` into the page, and the style sheet would find it. */
+const mark = (yes) => (yes ? '' : undefined);
+
+// The knockout with the same wishes and the first draw.
+const sheet = sheets[0];
+const titles = referee.draws(mix, 1, DRAWS);
+const [champ, final] = champion(league.schools, sheet);
+const { about, note } = sheetNote(league, mix);
+/** The games of each round, with their numbers on the sheet. */
+let before = 0;
+const rounds = ROUNDS.map(({ name, games }) => {
+  const list = sheet.games.slice(before, before + games).map((game, i) => ({ ...game, number: before + i }));
+  before += games;
+  return { name, list };
+});
+/** Does the winner of this game win the next one too? Then its line is a strong one. */
+const wonNext = ({ number, winner: school }) => {
+  const next = sheet.games.slice(number + 1).find((later) => later.pair.includes(school));
+  return !next || next.winner === school;
+};
+const wonFirst = (school) => sheet.games.find((game) => game.pair.includes(school)).winner === school;
+/** Room for five lines, however many schools win a title. */
+const titleRows = Array.from({ length: 5 }, (_, i) => shares(league.schools, titles)[i] ?? null);
 /** The faders that go only one way, by what they ask for. */
 const always = (better) =>
   match.measures.flatMap((measure) => (measure.better === better ? [measure.label] : [])).join(' and ');
@@ -206,11 +242,12 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
                         <span>
                           <i class={`mark ${which}`} aria-hidden="true" />
                           <span class="unseen"><span data-school={which}>{match.schools[i]}</span>: </span>
-                          <span data-value={which}>{measure.printed[i]}</span>
+                          <span data-value={which} data-star={mark(measure.starred[i])}>{measure.printed[i]}</span>
                         </span>
                       ))}
                       <small>{counted(measure)}</small>
                     </p>
+                    <p class="to-note" hidden={!measure.starred.includes(true)}><a href="#star">* What it counts</a></p>
                     <svg class="bars" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
                       {SIDES.map((which, i) =>
                         lieDown(measure.heights[i]).map((part, k) => (
@@ -276,10 +313,91 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
             <b>Globe.</b> The poles stand on the two campuses. A pole is as long as its school’s share of all points taken,
             or of 11 if fewer were taken. The white dots are all 18 campuses. UCLA and USC almost share one.
           </p>
+          <p id="star" hidden={footnote(match) === ''}><b>*</b> <span>{footnote(match)}</span></p>
           <p id="silent" hidden={!match.measures.some(({ silent }) => silent)}>
             <b>No signal.</b> The school has not published this number. That is not a zero, so nothing is drawn, and nobody
             gets points for it.
           </p>
+        </section>
+
+        <section class="knockout" id="knockout" aria-labelledby="knockout-title">
+          <div class="lead">
+            <h2 id="knockout-title">All 18 schools, one champion</h2>
+            <p>
+              Two neighbors meet, and the winner moves on to the right, with its points first. Your wishes decide every game: <b id="wishes"
+                >{wishes(league.measures, mix)}</b
+              >. Who stands where is drawn by lot.{' '}
+              <span class="needs-script">Press a result to see that match above.</span>
+            </p>
+            <div class="keys needs-script">
+              <button type="button" disabled id="randomize">Randomize</button>
+              <button type="button" disabled id="close-race">Try a close race</button>
+              <p>Draw <b id="draw">1</b> of {DRAWS.toLocaleString('en-US')}</p>
+            </div>
+            <p class="champion"><b id="champion">{champ}</b> <span id="final">{final}</span></p>
+            <p class="unseen" role="status" id="news"></p>
+          </div>
+
+          <div class="paper">
+          <ol class="sheet" data-rounds={ROUNDS.length} aria-label="The sheet of the knockout, round by round">
+            <li class="start">
+              <h3>The draw</h3>
+              <ol>
+                {sheet.lines.map((school, i) => (
+                  <li data-line={i} data-won={mark(wonFirst(school))}>
+                    <span class="card">
+                      <i class={`mark ${SIDES[pair.indexOf(school)] ?? ''}`} hidden={!pair.includes(school)} aria-hidden="true" />
+                      <span class="name" data-star={mark(about[school])}>{league.schools[school].name}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </li>
+            {rounds.map(({ name, list }, round) => (
+              <li data-round={round + 1}>
+                <h3>{name}</h3>
+                <ol>
+                  {list.map((game) => {
+                    const words = goesOn(league.schools, game);
+                    return (
+                      <li data-game={game.number} data-from={game.winner === game.pair[0] ? 'upper' : 'lower'} data-won={mark(wonNext(game))}>
+                        <span class="key">
+                          <b>
+                            <span class="long">{words.winner}</span>
+                            <span class="short" aria-hidden="true">{SHORT[words.winner]}</span>
+                          </b>
+                          <span class="points">{words.score}</span>
+                          <span class="unseen">{` against ${words.other}`}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </li>
+            ))}
+          </ol>
+          </div>
+
+          <div class="luck">
+            <p id="luck">{luck(league.schools, titles, sheet.wins)}</p>
+            <ol id="titles" aria-label="Share of all draws that each school wins" hidden={titleRows[0] === null}>
+              {titleRows.map((row) => (
+                <li hidden={row === null}>
+                  <span>{row?.name}</span>
+                  <i aria-hidden="true"><i /></i>
+                  <b>{row?.says}</b>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <p class="small">
+            Eighteen are two too many for a sheet of sixteen, so the first two games are for the last two places. If a game
+            is tied, the school with the better record against all 17 others goes on: more wins, or with as many wins more
+            points. If that is the same too, the luck of the draw decides. The blue circle and the orange diamond are the two schools of
+            the match above.
+          </p>
+          <p class="small" id="sheet-note" hidden={note === ''}><b>*</b> <span>{note}</span></p>
         </section>
 
         <section class="chance needs-script" id="chance" aria-labelledby="crowd-title">
@@ -329,7 +447,7 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
                       <th scope="row">
                         {measure.label} <small>{measure.unit}</small>
                       </th>
-                      {SIDES.map((which, i) => <td data-value={which}>{measure.printed[i]}</td>)}
+                      {SIDES.map((which, i) => <td data-value={which} data-star={mark(measure.starred[i])}>{measure.printed[i]}</td>)}
                       <td data-cell="fader">{position(mix[band])}</td>
                       <td data-cell="taken">{taken(match, measure, mix[band], gains[band])}</td>
                       <td class="sources">
@@ -370,7 +488,7 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
         </p>
         <p>
           <b>Check.</b> When this page was built, the program that works out who wins played the {PRESETS.length} examples for
-          all {expected.length} pairs of schools. <span id="self-check">A browser with JavaScript plays them again
+          all {expected.length} pairs of schools, and a knockout with each of them. <span id="self-check">A browser with JavaScript plays them again
           before it uses the program.</span>
         </p>
         <p>
@@ -393,7 +511,7 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
       </div>
     </footer>
 
-    <script is:inline type="application/json" id="league" set:html={JSON.stringify({ ...league, pair, expected }).replaceAll('<', '\\u003c')} />
+    <script is:inline type="application/json" id="league" set:html={JSON.stringify({ ...league, pair, expected, sheets }).replaceAll('<', '\\u003c')} />
     <script>
       import '../main.js';
     </script>

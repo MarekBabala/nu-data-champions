@@ -1,17 +1,17 @@
 //! 153 duels, and the seeds that come out of them.
 //!
-//! - Version: 1.0.1 (1 edit)
+//! - Version: 1.1.0 (2 edits)
 //! - Created by: Marek Babala
 //! - Created: 2026-12-24 02:19 CST
 //! - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-//! - Last edited: 2026-12-24 04:56 CST by Marek Babala (the standard library sorts the table now)
-//! - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+//! - Last edited: 2026-12-25 03:54 CST by Marek Babala (says which of two schools has the better record)
+//! - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 //!
-//! Purpose: gives the bracket fair seeds, by letting everyone play everyone first.
+//! Purpose: lets everyone play everyone. A tied game in the knockout goes to the better record in this table.
 //!
 //! Inputs: the 153 point differences from `League::differences`.
 //!
-//! Outputs: a `Season`: wins, points and the seeds, best school first.
+//! Outputs: a `Season`: wins, points and the seeds, best school first, and which of two schools did better.
 //!
 //! Run: `cargo test -p referee season`
 
@@ -25,6 +25,15 @@ pub struct Season {
     pub points: [f32; SCHOOLS],
     /// `seeds[0]` is the school with the best season, `seeds[17]` the one with the worst.
     pub seeds: [u8; SCHOOLS],
+}
+
+impl Season {
+    /// Did school `a` do better than school `b`? More wins count first, then more points.
+    #[inline]
+    pub fn better(&self, a: u8, b: u8) -> bool {
+        let record = |school: u8| (self.wins[school as usize], self.points[school as usize]);
+        record(a) > record(b)
+    }
 }
 
 impl League {

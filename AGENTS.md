@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:53 CST
 >
-> **Document Edited:** 2026-12-25 02:35 CST (rule VIZ-7, and a trap: a busy computer looks like a slow one)
+> **Document Edited:** 2026-12-25 03:54 CST (Rust 1.101.0, and the command that counts how often luck decides)
 
 This is the only instruction file in the project. Claude Code, Codex, GitHub Copilot and Google Antigravity read it by themselves. Give it to any other tool, such as ChatGPT in a browser, before it starts.
 
@@ -77,6 +77,7 @@ cd apps/web && bun run build && bun run test                     # visits the pa
 cd apps/web && bunx playwright-core install firefox webkit       # only after a yes: then the tests visit these two as well
 
 cargo run -p referee --example one_match     # a real match in the terminal, no browser
+cargo run --release -p referee --example luck    # how often does the draw decide the knockout?
 cargo run -p tumbler --example knock_over    # a tower falling, in numbers
 ```
 
@@ -105,7 +106,7 @@ Python never runs in the browser. The page never calculates a winner. The tumble
 | Licence | MIT ([LICENSE](LICENSE)) |
 | Data level | Public data only (Northwestern's Level 1) |
 | Money | 0 USD. Ask before anything that costs |
-| Versions | Python 3.15.3 (`.python-version`), Rust 1.100.1 (`rust-toolchain.toml`), the web side in `apps/web/package.json` |
+| Versions | Python 3.15.3 (`.python-version`), Rust 1.101.0 (`rust-toolchain.toml`), the web side in `apps/web/package.json` |
 | Every file, explained | [docs/FILES.md](docs/FILES.md), built by a script |
 
 ## Traps

@@ -1,11 +1,11 @@
 /**
  * All 18 schools and their ten measures, read from the tables.
  *
- * - Version: 1.1.0 (1 edit)
+ * - Version: 1.2.0 (2 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 10:20 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (each school has its state, and curly apostrophes)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (marks a number that is not counted like the others)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: turns data/ten-measures.csv into the numbers the referee compares and the words visitors read, once,
@@ -15,7 +15,8 @@
  * Inputs: data/ten-measures.csv and data/schools.csv.
  *
  * Outputs: `readLeague()`: the schools with their towns, and the ten measures, each with 18 values, how they are
- * printed, and where they come from. A number that nobody published is `null`, and "no signal" in print.
+ * printed, and where they come from. A number that nobody published is `null`, and "no signal" in print. One that is
+ * not counted like the others is marked as `starred`.
  *
  * Run: called by src/pages/index.astro. Never in the browser, which has no files to read.
  */
@@ -85,6 +86,8 @@ export function readLeague() {
       unit,
       values: line.map(({ value, school }) => readNumber(value, `${TABLE}: ${id} of ${school}`)),
       printed: line.map(({ value }) => print(value, unit)),
+      // A note that begins with an asterisk says that this number is not counted like the others.
+      starred: line.map(({ note }) => note.startsWith('*')),
       sources: line.map(({ as_of: asOf, source, where, url, note }) => ({
         asOf,
         source,

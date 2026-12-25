@@ -1,11 +1,11 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.4.0 (7 edits)
+ * - Version: 1.4.1 (8 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (slow computers, low windows, and double clicks)
+ * - Last edited: 2026-12-25 03:59 CST by Marek Babala (two photos may differ by one step, which nobody sees)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
@@ -21,6 +21,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   choose,
   colorsAlong,
+  inPhoto,
   LIMIT,
   lift,
   openBrowser,
@@ -53,12 +54,22 @@ async function resize(page, [width, height]) {
   while ((await wide()) === before) await page.waitForTimeout(20);
 }
 
-/** A part of the page as a text that can be compared: the towers, or the globe with its signs. */
-async function photo(page, part) {
-  const clip = await page.locator(part).boundingBox();
-  return (await page.screenshot({ clip })).toString('base64');
-}
+/** All colors in a part of the page, dot after dot: the towers, or the globe with its signs. */
+const photo = async (page, part) =>
+  inPhoto(
+    page,
+    (picture, { x, y, width, height }) => [...picture.getImageData(x, y, width, height).data],
+    await page.locator(part).boundingBox(),
+  );
 const towers = (page) => photo(page, '#view');
+
+/**
+ * How far two photos are apart, in steps of 255, at the dot where they differ most. A busy Chrome does not always draw
+ * the silver behind the towers in the same way: now and then a dot is one step brighter, which nobody can see. So two
+ * photos show the same if this is at most 1.
+ */
+const apart = (one, other) =>
+  one.length === other.length ? one.reduce((most, color, i) => Math.max(most, Math.abs(color - other[i])), 0) : 255;
 
 /** Sets a fader, and tells the page about it. */
 const setFader = (page, band, value) =>
@@ -111,11 +122,11 @@ describe.skipIf(!chrome)('the picture', () => {
       const before = await towers(page);
       await setFader(page, 6, 11);
       await turn(page, 1.6);
-      expect(await towers(page)).not.toBe(before);
+      expect(apart(await towers(page), before)).toBeGreaterThan(60);
       await page.waitForTimeout(300); // Fifteen seconds for every timer, and not one picture.
       await zero.click();
       await turnToRest(page);
-      expect(await towers(page)).toBe(before);
+      expect(apart(await towers(page), before)).toBeLessThan(2);
       expect(problems).toEqual([]);
       await context.close();
     },
@@ -272,7 +283,7 @@ describe.skipIf(!chrome)('the picture', () => {
       await turnToRest(page);
       await page.getByRole('button', { name: 'Money matters' }).click();
       await turnToRest(page);
-      expect(await towers(page)).toBe(before);
+      expect(apart(await towers(page), before)).toBeLessThan(2);
       expect(problems).toEqual([]);
       await context.close();
     },
@@ -365,7 +376,7 @@ describe.skipIf(!chrome)('the picture', () => {
       await resize(page, PHONE.size);
 
       await turnToRest(page);
-      const parts = () => Promise.all(['#globe', '#view'].map((part) => photo(page, part)));
+      const parts = async () => [await photo(page, '#globe'), await photo(page, '#view')].flat();
       const before = await parts();
       await page.evaluate(() => {
         const canvas = document.querySelector('#stage');
@@ -377,12 +388,12 @@ describe.skipIf(!chrome)('the picture', () => {
       await page.waitForSelector('#stage[data-lost]'); // The page has to hear of the loss before the card can come back.
       await page.evaluate(() => globalThis.card.restoreContext());
       await page.waitForSelector('#stage[data-back]');
-      expect(await parts()).toEqual(before);
+      expect(apart(await parts(), before)).toBeLessThan(2);
       // The next picture draws only what changes, and leaves the globe alone.
       await setFader(page, 6, 9);
       await setFader(page, 6, 10);
       await turnToRest(page);
-      expect(await parts()).toEqual(before);
+      expect(apart(await parts(), before)).toBeLessThan(2);
       await context.close();
     },
     LIMIT,

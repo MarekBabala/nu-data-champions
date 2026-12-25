@@ -1,11 +1,11 @@
 """Builds the table that the site reads: ten numbers for each of the 18 schools, every one of them read twice.
 
-Version:          1.2.0 (3 edits)
+Version:          1.3.0 (4 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 08:37 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:38 CST by Marek Babala (says who is counted among the students from another state)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 03:54 CST by Marek Babala (an asterisk at Purdue's campus size)
+Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  the tables in data/readings/ are raw. This script is the only place where two readings of the same number
           meet. It lets a number through if both agree, or if SETTLED says why they do not and which one counts (rule
@@ -99,6 +99,8 @@ SETTLED: dict[Key, Remark] = {
 }
 
 # What else a visitor should know about one number. A missing number has to stand here with its reason (rule SRC-3).
+# A text that begins with an asterisk belongs to a number that is not counted like the others (rule SRC-4). Then the
+# number gets an asterisk too, wherever it is shown.
 NOTES: dict[Key, Remark] = {
     ("Michigan State", "small-classes"): Remark(
         "", "The school has left this question empty since its form for 2023-24."
@@ -114,8 +116,9 @@ NOTES: dict[Key, Remark] = {
     ("Penn State", "campus-size"): Remark("42479", "Only the campus at University Park."),
     ("Purdue", "campus-size"): Remark(
         "43356",
-        "Besides West Lafayette the form counts Indianapolis and the smaller Polytechnic sites since fall 2024. So say "
-        "the notes of the person who gathered the forms. The form itself does not say it.",
+        "* Besides West Lafayette this number counts Indianapolis and the smaller Polytechnic sites. The other schools "
+        "count one campus. We know it from the notes that came with the collected forms. Purdue's own form does not "
+        "say it.",
     ),
     ("Rutgers", "campus-size"): Remark("39272", "Only the campus in New Brunswick."),
     ("UCLA", "campus-size"): Remark(
@@ -471,7 +474,8 @@ def as_page(rows: list[Row], readings: Readings) -> str:
     labels = {it.band: it.label for it in MEASURES}
 
     def shown(row: Row) -> str:
-        return f"{Decimal(row['value']):,}" if row["value"] else "no signal"
+        star = "\\*" if row["note"].startswith("*") else ""
+        return f"{Decimal(row['value']):,}{star}" if row["value"] else "no signal"
 
     def head(it: Measure) -> str:
         sign = next((sign for sign in ("%", "$", "kWh") if it.unit.startswith(sign)), "")

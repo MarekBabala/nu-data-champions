@@ -1,11 +1,11 @@
 /**
  * Checks the referee a second way: the rules of a match written out again, in another language.
  *
- * - Version: 1.5.0 (6 edits)
+ * - Version: 1.6.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:26 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (fair crowds, true praise, and memory that grows)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the knockout, all draws, and the asterisk)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the page believes everything the Rust program says. So does the Rust program, reached through
@@ -23,7 +23,28 @@ import { openReferee } from '../src/engines/referee.js';
 import { readLeague } from '../src/league.js';
 import { allPairs, pickMatch } from '../src/match.js';
 import { initSync } from '../src/wasm/referee/referee.js';
-import { crowd, PRESETS, proud, spoken, sum, taken, taker, tippingPoint, verdict, winner } from '../src/words.js';
+import {
+  CLOSE_RACE,
+  champion,
+  crowd,
+  DRAWS,
+  footnote,
+  goesOn,
+  luck,
+  PRESETS,
+  proud,
+  SHORT,
+  shares,
+  sheetNote,
+  spoken,
+  sum,
+  taken,
+  taker,
+  tippingPoint,
+  verdict,
+  winner,
+  wishes,
+} from '../src/words.js';
 
 // Through text and back, like on its way to the browser. There an unknown number is null, and must not become 0.
 const league = JSON.parse(JSON.stringify(readLeague()));
@@ -135,7 +156,7 @@ test('the sentences name the right school', () => {
   expect(verdict(match, [13, 11], mix)).toBe(`${first} wins, 13 points to 11.`);
   expect(verdict(match, [2, 20], mix)).toBe(`${second} wins, 20 points to 2.`);
   expect(verdict(match, [1, 0], mix)).toBe(`${first} wins, 1 point to 0.`);
-  expect(verdict(match, [5, 5], mix)).toBe('A draw, 5 points each.');
+  expect(verdict(match, [5, 5], mix)).toBe('A tie, 5 points each.');
   const [measure] = match.measures;
   expect(taken(match, measure, 4, 4)).toBe(`${first} +4`);
   expect(taken(match, measure, 4, -4)).toBe(`${second} +4`);
@@ -156,8 +177,8 @@ test('the sentences name the right school', () => {
   expect(proud(match, nothing, [11, 8])).toBe(`${second} ${price}.`);
   expect(proud(match, nothing, [5, 5])).toBe('');
   const says = (...wins) => crowd(match, wins, 1000, '0.01');
-  expect(says(600, 300, 100)).toContain(`Of every 100, ${first} won 60 and ${second} won 30, and 10 were draws. `);
-  expect(says(690, 300, 10)).toContain(`won 69 and ${second} won 30, and 1 was a draw. `);
+  expect(says(600, 300, 100)).toContain(`Of every 100, ${first} won 60 and ${second} won 30, and 10 were ties. `);
+  expect(says(690, 300, 10)).toContain(`won 69 and ${second} won 30, and 1 was a tie. `);
   expect(says(700, 300, 0)).toContain(`won 70 and ${second} won 30. `);
 });
 
@@ -239,7 +260,7 @@ test('nobody is praised for what the visitor does not want, and for a tiny or do
     }
   }
   expect(praised).toBeGreaterThan(2500);
-  expect(silent).toBeLessThan(200); // Most of these are draws.
+  expect(silent).toBeLessThan(200); // Most of these are ties.
   // Few classmates from other states are wanted here. So Indiana, which has many, is not praised for them.
   const afar = league.measures.findIndex(({ id }) => id === 'from-afar');
   const { text } = praise(meet('Illinois', 'Indiana'), Array(10).fill(0).with(afar, -5).with(9, 11));
@@ -278,12 +299,12 @@ test('the tipping point is told as one move of one fader, and the page says so w
   expect(says({ band: 7, fader: 5 })).toBe(`Move the Borrowing fader from +8 to +5 and ${second} wins.`);
   expect(says({ band: 1, fader: -4 })).toBe(`Move the Campus size fader from 0 to −4 and ${second} wins.`);
   expect(says({ band: 9, fader: 5 })).toBe(`Move the Finishing fader from 0 to +5 and ${second} wins.`);
-  // Not "it would have to": two smaller moves on two faders can do it as well. Nor "to change this": a draw may be nearer.
+  // Not "it would have to": two smaller moves on two faders can do it as well. Nor "to change this": a tie may be nearer.
   // And not "all the way" when it is far, because that sounds like the end of the fader.
   expect(says({ band: 7, fader: 0 })).toBe(`Move the Borrowing fader from +8 to 0 and ${second} wins.`);
-  // Not "nobody can take it away": one fader may still make it a draw.
+  // Not "nobody can take it away": one fader may still make it a tie.
   expect(says(null)).toBe(`No single fader can make ${second} win.`);
-  // Nobody is ahead in a draw, so nothing can tip.
+  // Nobody is ahead in a tie, so nothing can tip.
   expect(tippingPoint(match, mix, { band: 7, fader: 5 }, [11, 11])).toBe('');
 });
 
@@ -303,4 +324,135 @@ test('the points under a score add up to it, for the examples and 3000 other mix
       expect(parts.length).toBeLessThanOrEqual(4);
     }
   }
+});
+
+/** The knockout as the page explains it: neighbors meet until one school is left. A tied game goes to the better record
+ * against all 17 others: more wins, then more points. If even that is the same, the upper line goes through. */
+function knockOut(lines, mix) {
+  const all = league.schools.map((_, a) =>
+    league.schools.map((__, b) => (a === b ? null : play(pickMatch(league, [a, b]), mix).score)),
+  );
+  const record = all.map((row) => {
+    const played = row.filter((score) => score !== null);
+    return [
+      played.reduce((sum, [mine, other]) => sum + (mine > other ? 1 : mine === other ? 0.5 : 0), 0),
+      played.reduce((sum, [mine, other]) => sum + mine - other, 0),
+    ];
+  });
+  const meets = (upper, lower) => {
+    const score = all[upper][lower];
+    const [wins, points] = [0, 1].map((i) => record[upper][i] - record[lower][i]);
+    const [lead, reason] =
+      score[0] !== score[1]
+        ? [score[0] - score[1], 'points']
+        : wins || points
+          ? [wins || points, 'record']
+          : [1, 'lot'];
+    return { pair: [upper, lower], score, reason, winner: lead > 0 ? upper : lower };
+  };
+  const first = [meets(lines[0], lines[1]), meets(lines[16], lines[17])];
+  const games = [...first];
+  let left = [first[0].winner, ...lines.slice(2, 16), first[1].winner];
+  while (left.length > 1) {
+    const round = left.flatMap((school, i) => (i % 2 === 0 ? [meets(school, left[i + 1])] : []));
+    games.push(...round);
+    left = round.map((game) => game.winner);
+  }
+  return { games, wins: record.map(([wins]) => wins), champion: left[0] };
+}
+
+test('the knockout and the rules on the page agree, for 300 mixes and as many draws', () => {
+  const reasons = { points: 0, record: 0, lot: 0 };
+  // Ten of the mixes hold a single wish. There whole records can be the same, and then the lot decides.
+  const single = CLOSE_RACE.map((_, wish) => CLOSE_RACE.map((_, band) => (band === wish ? 11 : 0)));
+  for (const [i, mix] of [
+    ...PRESETS.slice(0, 3).map((one) => one.mix),
+    CLOSE_RACE,
+    ...single,
+    ...mixes.slice(0, 286),
+  ].entries()) {
+    if (mix.every((fader) => fader === 0)) continue;
+    const { lines, ...answer } = referee.knockout(mix, i + 1);
+    expect(lines.toSorted((a, b) => a - b)).toEqual(league.schools.map((_, school) => school));
+    expect(answer).toEqual(knockOut(lines, mix));
+    for (const { reason } of answer.games) reasons[reason] += 1;
+  }
+  expect(reasons.record).toBeGreaterThan(50); // Tied games are among them, of both kinds.
+  expect(reasons.lot).toBeGreaterThan(2);
+  expect(referee.knockout(PRESETS[3].mix, 1).champion).toBeNull();
+});
+
+test('the same number is always the same draw, and what is said about all draws is what they do', () => {
+  expect(referee.knockout(CLOSE_RACE, 4217)).toEqual(referee.knockout(CLOSE_RACE, 4217));
+  // Worked out by a second program, in Python: another way to shuffle would give old numbers a new meaning.
+  expect(referee.knockout(CLOSE_RACE, 1).lines).toEqual([1, 16, 0, 12, 15, 3, 7, 14, 2, 6, 5, 11, 9, 4, 17, 13, 10, 8]);
+  const titles = league.schools.map(() => 0);
+  for (let number = 1; number <= DRAWS; number += 1) titles[referee.knockout(CLOSE_RACE, number).champion] += 1;
+  expect(referee.draws(CLOSE_RACE, 1, DRAWS)).toEqual(titles);
+});
+
+test('in the close race the draw really has a say, and in the examples it has none', () => {
+  const titles = referee.draws(CLOSE_RACE, 1, DRAWS);
+  const { wins } = referee.knockout(CLOSE_RACE, 1);
+  expect(titles.filter((won) => won > 0).length).toBeGreaterThan(4);
+  expect(Math.max(...titles)).toBeLessThan(0.6 * DRAWS);
+  expect(luck(league.schools, titles, wins)).toStartWith('Here the draw has a say');
+  const rows = shares(league.schools, titles);
+  expect(rows).toHaveLength(5);
+  expect(rows.at(-1).name).toEndWith(' others');
+  expect(rows.reduce((all, { part }) => all + part, 0)).toBeCloseTo(1);
+  for (const { mix } of PRESETS.slice(0, 3)) {
+    const [all, one] = [referee.draws(mix, 1, DRAWS), referee.knockout(mix, 1)];
+    expect(all[one.champion]).toBe(DRAWS);
+    expect(shares(league.schools, all)).toEqual([]);
+    const said = luck(league.schools, all, one.wins);
+    expect(said).toContain(`${league.schools[one.champion].name} wins all 10,000 draws.`);
+    // This reason is given only where it is true.
+    expect(said.includes('beats each of the other 17')).toBe(one.wins[one.champion] === 17);
+  }
+});
+
+test('the sentences about the knockout name the right school', () => {
+  const schools = league.schools;
+  const game = (winner, score, reason = 'points') => ({ pair: [2, 5], winner, score, reason });
+  const [upper, lower] = [schools[2].name, schools[5].name];
+  expect(goesOn(schools, game(2, [18, 8]))).toEqual({ winner: upper, score: '18–8', other: lower });
+  expect(goesOn(schools, game(5, [8, 18]))).toEqual({ winner: lower, score: '18–8', other: upper });
+  /** The final is the last game, and here the one before it has other points. */
+  const final = (...last) => champion(schools, { champion: last[0], games: [game(2, [3, 1]), game(...last)] });
+  expect(final(5, [8, 18])).toEqual([`${lower} wins the title.`, `It beats ${upper} in the final, 18 points to 8.`]);
+  const tied = `The final against ${lower} is tied, 9 points each, and`;
+  expect(final(2, [9, 9], 'record')[1]).toBe(`${tied} ${upper} has the better record against all others.`);
+  expect(final(2, [9, 9], 'lot')[1]).toBe(`${tied} their records are the same too. So the luck of the draw decides.`);
+  // With winter sun alone two schools share the first place, and only the draw can choose between them.
+  const sun = CLOSE_RACE.map((_, band) => (band === 3 ? 11 : 0));
+  const finals = Array.from({ length: 200 }, (_, i) => referee.knockout(sun, i + 1)).map((one) => one.games.at(-1));
+  expect(finals.filter(({ reason }) => reason === 'lot').length).toBeGreaterThan(50);
+  expect(champion(schools, { champion: null, games: [] })[0]).toStartWith('Nobody wins yet');
+  expect(wishes(league.measures, CLOSE_RACE)).toBe('Price +8, Finishing +7, City size +6, Winter sun +5');
+  expect(wishes(league.measures, PRESETS[1].mix)).toBe('Small classes +11, Campus size −6');
+  expect(wishes(league.measures, PRESETS[3].mix)).toBe('every fader is at 0');
+  // Every school has a short name of its own.
+  expect(new Set(schools.map(({ name }) => SHORT[name])).size).toBe(18);
+  expect(Object.values(SHORT).every((name) => name.length < 5)).toBe(true);
+});
+
+test('a number that is not counted like the others has an asterisk everywhere, and a note that explains it', () => {
+  const starred = league.measures.flatMap(({ id, starred: stars }) =>
+    stars.flatMap((star, i) => (star ? [`${league.schools[i].name} ${id}`] : [])),
+  );
+  expect(starred).toEqual(['Purdue campus-size']);
+  expect(footnote(match)).toBe('');
+  for (const one of [meet('Purdue', 'Iowa'), meet('Iowa', 'Purdue')]) {
+    expect(footnote(one)).toStartWith('Purdue, Campus size: Besides West Lafayette this number counts Indianapolis');
+  }
+  // In the knockout it stands beside Purdue as soon as the size of the campus counts.
+  const about = (mix) => sheetNote(league, mix).about.flatMap((yes, i) => (yes ? [league.schools[i].name] : []));
+  expect(about(PRESETS[2].mix)).toEqual(['Purdue']);
+  expect(sheetNote(league, PRESETS[2].mix).note).toBe(footnote(meet('Purdue', 'Iowa')));
+  expect([about(CLOSE_RACE), sheetNote(league, CLOSE_RACE).note]).toEqual([[], '']);
+  // If Purdue is praised for it, because there is nothing better to say, the asterisk comes along.
+  const { measures, ...rest } = meet('Purdue', 'Iowa');
+  const onlySize = { ...rest, measures: measures.filter(({ id }) => id === 'campus-size') };
+  expect(proud(onlySize, [0], [0, 5])).toStartWith('Purdue has more undergraduates: 43,356* against ');
 });

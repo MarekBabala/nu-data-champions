@@ -1,11 +1,11 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.5.0 (6 edits)
+ * - Version: 1.6.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (the examples keep their word, and nothing jumps)
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (616 results, and a knockout that cannot be trusted)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
@@ -87,7 +87,7 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await axeFindings(page)).toEqual([]);
       expect(await page.locator('main').locator('h1, #faders, table').count()).toBe(3);
       expect(await page.locator('#play').textContent()).toBe('Play the match');
-      expect(await text(page, '#self-check')).toContain('all 612 results agree');
+      expect(await text(page, '#self-check')).toContain('all 616 results agree');
       expect(await examples(page)).toEqual([
         ['second', ', Illinois wins'],
         ['first', ', Northwestern wins'],
@@ -217,7 +217,8 @@ describe.skipIf(!chrome)('the page', () => {
       // Nothing is left of the two schools from before, except in the menus.
       const left = await page.evaluate(() => {
         const copy = document.querySelector('main').cloneNode(true);
-        for (const part of copy.querySelectorAll('select, script')) part.remove();
+        // The menus and the knockout name all 18 schools, whoever plays the match.
+        for (const part of copy.querySelectorAll('select, script, #knockout')) part.remove();
         return copy.textContent.match(/Northwestern|Illinois|Evanston|Champaign/g);
       });
       expect(left).toBeNull();
@@ -843,20 +844,21 @@ describe.skipIf(!chrome)('the page', () => {
   test.concurrent(
     'if the browser works out other results than the build did, the page shows none',
     async () => {
-      const prepare = (tab) =>
-        tab.route(site.url.href, async (route) => {
-          const html = await (await fetch(site.url)).text();
-          // One point more in one of the 612 results, and not in the match that is on the page.
-          const [, before, points] = html.match(/(.*"expected":.*\[)(\d+)(?=,\d+\]\]\])/s);
-          const body = `${before}${Number(points) + 1}${html.slice(before.length + points.length)}`;
-          await route.fulfill({ contentType: 'text/html', body });
-        });
-      const { context, page } = await open({ prepare });
-      await picture(page);
-      expect(await score(page)).toEqual(['–', '–']);
-      expect(await text(page, '#verdict')).toStartWith('No result');
-      expect(await text(page, '.arena')).not.toContain('wins');
-      await context.close();
+      const html = await (await fetch(site.url)).text();
+      // One point more in one of the 612 matches, and not in the one that is on the page. And then one point more in the
+      // final of one of the four knockouts.
+      for (const result of [/(.*"expected":.*\[)(\d+)(?=,\d+\]\]\])/s, /(.*"sheets":.*"score":\[)(\d+)/s]) {
+        const [, before, points] = html.match(result);
+        const body = `${before}${Number(points) + 1}${html.slice(before.length + points.length)}`;
+        const prepare = (tab) => tab.route(site.url.href, (route) => route.fulfill({ contentType: 'text/html', body }));
+        const { context, page } = await open({ prepare });
+        await picture(page);
+        expect(await score(page)).toEqual(['–', '–']);
+        expect(await text(page, '#verdict')).toStartWith('No result');
+        expect(await text(page, '.arena')).not.toContain('wins');
+        expect(await page.locator('#knockout').isVisible()).toBe(false);
+        await context.close();
+      }
     },
     LIMIT,
   );

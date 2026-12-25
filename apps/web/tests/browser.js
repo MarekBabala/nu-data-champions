@@ -1,11 +1,11 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.4.0 (5 edits)
+ * - Version: 1.5.0 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (steady: a busy computer does not count as slow)
+ * - Last edited: 2026-12-25 03:59 CST by Marek Babala (lets other tests read the dots of a photo too)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: what the five browser tests share: a small web server, a browser, a clock that we turn ourselves,
@@ -249,7 +249,7 @@ export const lift = (page) =>
   );
 
 /** Takes a photo of the window, one dot for each pixel on every screen, and lets `look` read it in an empty tab next door. */
-async function inPhoto(page, look, list) {
+export async function inPhoto(page, look, list) {
   const png = (await page.screenshot({ scale: 'css' })).toString('base64');
   const blank = await page.context().newPage();
   const answer = await blank.evaluate(

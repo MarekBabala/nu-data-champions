@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:57 CST
 >
-> **Document Edited:** 2026-12-25 02:35 CST (the new globe, and what a slow computer sees)
+> **Document Edited:** 2026-12-25 03:54 CST (does the draw decide who wins?)
 
 **In short: we build our own small engine from open-source parts, and it does what we need.** Unreal is a wonderful tool for the wrong job here. It is not open source, its version for web pages is two weeks old and experimental, and a visitor would download 75 MB or more before seeing one number. Our programs weigh less than 1 MB together.
 
@@ -35,10 +35,10 @@ Several small engines, each with one job:
 
 | Part | Made of | Its one job | Size to download |
 |---|---|---|---|
-| **Referee** | our Rust | decides every winner, from the data | 22 KB |
+| **Referee** | our Rust | decides every winner, from the data | 24 KB |
 | **Stage** | [three.js](https://threejs.org) and our own scene | draws the picture | 140 KB |
 | **Tumbler** | our Rust, with [Rapier](https://rapier.rs) for the physics | makes blocks fall | 0.7 MB, fetched once the words and the picture are there |
-| **Page** | [Astro](https://astro.build) | words, faders and tables | 27 KB |
+| **Page** | [Astro](https://astro.build) | words, faders, tables and the sheet of the knockout | 33 KB |
 
 With the typeface and NASA's two pictures of the Earth, a first visit comes to 1.4 MB, physics included. A test measures it on every check and fails above 3 MB. GitHub Pages packs files like these for the trip, which we checked, so the sizes hold there too.
 
@@ -46,11 +46,23 @@ The most important line in the project is the one between the first and the thir
 
 ## Your computer does the work
 
-There is no server. The page brings the whole table of numbers with it, and from then on everything happens on the visitor's own machine. Move a fader, and the referee has the new result before the next picture is drawn. Today that is any match between two of the 18 schools, 153 in all. The referee can already play the whole bracket too; the page does not show it yet.
+There is no server. The page brings the whole table of numbers with it, and from then on everything happens on the visitor's own machine. Move a fader, and the referee has the new result before the next picture is drawn. That is any match between two of the 18 schools, 153 in all, and a knockout of all 18.
 
 Rust makes this possible. It is a language for fast programs, and WebAssembly is the form in which a browser can run them. Measured on 24 December 2026, on a desktop computer from 2020 (Intel i7-10700K): one whole tournament takes about a millionth of a second, and one match with a million different sets of wishes takes 33 thousandths of a second. So the page can answer questions nobody would sit through otherwise: set the faders at random a million times, and count who wins.
 
 The page also checks itself. The same referee works out the examples twice, once when the site is built and once in the visitor's browser. If they differ, the page says so and shows no result. And a test tries 3,000 random settings of the faders against the same rules written a second time, in a few lines of JavaScript, to see that both always agree.
+
+## Does the draw decide who wins?
+
+In the knockout the 18 schools are put on the sheet by lot. That raises a fair question: is the champion the best school for these wishes, or was it lucky?
+
+**Often luck has no part in it.** If one school beats each of the other 17, it wins whatever the draw is. The program [luck.rs](../crates/referee/examples/luck.rs) tried 3,000 random sets of wishes with 1,000 draws each: for 63 of 100 sets, one school won every time. The three examples on the page are like that too.
+
+**Sometimes luck decides.** Then the schools beat each other in a circle: A beats B, B beats C, and C beats A. For the wishes behind "Try a close race" (price, finishing, city size and winter sun) Rutgers wins 47 of 100 draws and UCLA 40.
+
+So the page does not only shuffle. After every change of a fader it plays all 10,000 draws that the key "Randomize" can pick from, and says how many each school wins. That takes about 3 thousandths of a second, measured on 25 December 2026 in Chrome, on the same computer as above. Every draw has a number, and the same number always gives the same draw, so a test can play each of them again.
+
+If a game is tied, the school with the better record goes on: more wins in the matches against all 17 others, or with as many wins more points. If even that is the same, the luck of the draw decides. The page says so where it happens in the final.
 
 ## Is WebAssembly ready?
 
@@ -92,10 +104,11 @@ Then read in this order. Every file is short and starts by saying what it is for
 | Read | You will learn |
 |---|---|
 | [referee/src/lib.rs](../crates/referee/src/lib.rs) | the game in five steps, and how a Rust program is split into files (`mod`) |
-| [league.rs](../crates/referee/src/league.rs) | a `struct`, which is a thing with parts, and how a missing number is handled. What a `League` can do is spread over the next five files, one job in each |
+| [league.rs](../crates/referee/src/league.rs) | a `struct`, which is a thing with parts, and how a missing number is handled. What a `League` can do is spread over the next six files, one job in each |
 | [duel.rs](../crates/referee/src/duel.rs) | functions, `Option` ("maybe there is an answer"), and tests that sit next to the code |
-| [season.rs](../crates/referee/src/season.rs), [bracket.rs](../crates/referee/src/bracket.rs) | how 153 results become a bracket |
-| [dice.rs](../crates/referee/src/dice.rs) | how a computer throws dice, and why the same seed always gives the same throws |
+| [season.rs](../crates/referee/src/season.rs) | how 153 results become a table, and how two schools are compared with one `>` |
+| [dice.rs](../crates/referee/src/dice.rs), [draw.rs](../crates/referee/src/draw.rs) | how a computer throws dice, why the same seed always gives the same throws, and how to shuffle fairly |
+| [bracket.rs](../crates/referee/src/bracket.rs) | how 18 lines on a sheet become one champion, in a loop that halves a list |
 | [search.rs](../crates/referee/src/search.rs) | why it is so fast: do the slow comparison once, then only add |
 | [web.rs](../crates/referee/src/web.rs) | the door to JavaScript, and why only plain numbers go through |
 | [tumbler/src/dial.rs](../crates/tumbler/src/dial.rs) | the shortest file: one knob turned into gravity, bounce and shove |

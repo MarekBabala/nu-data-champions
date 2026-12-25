@@ -1,12 +1,12 @@
 /**
  * Tries the page in Firefox, and in the engine of Safari.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.0.1 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 01:02 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 01:02 CST by Marek Babala (created)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 03:54 CST by Marek Babala (616 results)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: all other tests visit the page in Chrome. But each family of browsers has its own way to run WebAssembly, to
  * draw in 3D and to lay out a fader. And on an iPhone even Chrome shows a page with the engine of Safari.
@@ -53,7 +53,7 @@ for (const { name, chrome: found, open } of opened) {
         const { context, page, problems } = await open({ size, phone });
         await picture(page);
         expect(await page.evaluate(() => document.documentElement.dataset.picture)).toBe('on');
-        expect(await text(page, '#self-check')).toContain('all 612 results agree');
+        expect(await text(page, '#self-check')).toContain('all 616 results agree');
         expect(await score(page)).toEqual(['8', '11']);
 
         const names = ['UCLA', 'Michigan State'];

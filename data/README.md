@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 02:35 CST (the Earth by day, and the state lines)
+> **Document Edited:** 2026-12-25 16:35 CST (the asterisk, for a number that is counted differently)
 
 This folder holds the checked tables that the site reads. **To see the numbers themselves, open [The numbers](../docs/THE-NUMBERS.md).** The files the universities published are not ours to give away. Northwestern IT Research Computing and Data Services shows [all of them](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS), and `uv run scripts/get_forms.py` fetches them into the folder `BigTen_CDS/`.
 
@@ -29,7 +29,7 @@ Ten measures for each of the 18 schools, 180 rows. 179 have a number. The missin
 | `as_of` | the time it describes |
 | `source`, `where`, `url` | the document, the place inside it with the counts behind the number, and the web address |
 | `checked` | how the number was read a second time |
-| `note` | what else a visitor should know about this one number. Usually empty |
+| `note` | what else a visitor should know about this one number. Usually empty. If it begins with an asterisk, the number is not counted like the others, and it gets an asterisk wherever it is shown |
 
 No cell holds a comma, because a comma starts a new cell. In texts a long number is written `52_676`, and the page shows 52,676.
 
