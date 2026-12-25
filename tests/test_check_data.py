@@ -1,15 +1,15 @@
 """Tests for scripts/check_data.py: every kind of mistake it promises to find is really found.
 
-Version:          1.3.0 (3 edits)
+Version:          1.4.0 (4 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 04:56 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 10:01 CST by Marek Babala (ten measures, and numbers that cannot be)
+Last edited:      2026-12-25 16:27 CST by Marek Babala (the two colors of each school)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  the page trusts the tables, so the check that guards them must not sleep. Each test hands it
           one mistake and expects exactly one complaint.
-Inputs:   four small made-up tables, held in this file.
+Inputs:   five small made-up tables, held in this file.
 Outputs:  a pass or a fail for each test; exit 1 if any fail.
 Run:      uv run python -m unittest discover -s tests
 """
@@ -27,6 +27,9 @@ GOOD = {
     "Northwestern,42.1,-87.7,IPEDS,https://example.org/a\n",
     "rivalries.csv": "school_a,school_b,name,sport,trophy_since,first_met,source,url\n"
     "Illinois,Northwestern,Trophy,football,2009,1892,A newspaper,https://example.org/b\n",
+    "school-colors.csv": "school,primary,secondary,source,url\n"
+    "Illinois,#FF5F05,#13294B,Its guide,https://example.org/f\n"
+    "Northwestern,#4E2A84,#FFFFFF,Its guide,https://example.org/g\n",
     "ten-measures.csv": "band,label,better,unit,school,value,as_of,source,url,note\n"
     "price,Price,less,$ a year,Illinois,53582,2025,Its form,https://example.org/c,\n"
     "price,Price,less,$ a year,Northwestern,,2025,Its form,https://example.org/d,Left empty by the school\n",
@@ -69,6 +72,13 @@ MISTAKES = {
     ),
     "a place that lost its minus sign": ("schools.csv", "-87.7", "87.7"),
     "a pair in the wrong order": ("rivalries.csv", "Illinois,Northwestern", "Northwestern,Illinois"),
+    "a color that is none": ("school-colors.csv", "#4E2A84", "purple"),
+    "a color with a letter missing": ("school-colors.csv", "#FF5F05", "#FF5F0"),
+    "a school without its colors": (
+        "school-colors.csv",
+        "Illinois,#FF5F05,#13294B,Its guide,https://example.org/f\n",
+        "",
+    ),
     "a year that is none": ("rivalries.csv", "1892", "92"),
     "a comma in a cell of a reading": ("readings/forms-by-eye.csv", "page 31", "page 31, on top"),
     "a reading from a school that nobody knows": ("readings/forms-by-eye.csv", "Northwestern,g1.fees", "NU,g1.fees"),

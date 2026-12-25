@@ -1,10 +1,10 @@
 """Look at every table in data/: complete, traceable, and fair to both schools.
 
-Version:          1.3.0 (3 edits)
+Version:          1.4.0 (4 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 04:56 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 10:00 CST by Marek Babala (ten measures, and no share above a hundred)
+Last edited:      2026-12-25 16:27 CST by Marek Babala (the two colors of each school)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  rules SRC-1, SRC-3 and SRC-4 in AGENTS.md. A number without a source cannot be checked. A
@@ -22,6 +22,7 @@ import sys
 from files import ROOT
 
 NUMBER = re.compile(r"-?[0-9]+(\.[0-9]+)?")
+HEX = re.compile(r"#[0-9A-F]{6}")
 YEAR = re.compile(r"1[89][0-9]{2}|20[0-9]{2}")
 # A reading keeps what is printed at the source: a number, maybe with its sign, or the school year of a price.
 AS_PRINTED = re.compile(r"\$?[0-9]+(\.[0-9]+)?%?|20[0-9]{2}-20[0-9]{2}")
@@ -75,6 +76,18 @@ def rivalries(rows: list[Row], known: set[str]) -> list[str]:
         for column in ("trophy_since", "first_met"):
             if row[column] and not YEAR.fullmatch(row[column]):
                 found.append(f'{pair}: {column} should be a year or empty, not "{row[column]}"')
+    return found
+
+
+def colors(rows: list[Row], known: set[str]) -> list[str]:
+    """Two colors for each school, written as the web wants them."""
+    found = [f"{school} is there twice" for school in twice(rows, "school")]
+    if {row["school"] for row in rows} != known:
+        found.append("it should have the same schools as schools.csv")
+    for row in rows:
+        for column in ("primary", "secondary"):
+            if not HEX.fullmatch(row[column]):
+                found.append(f'{row["school"]}: {column} should look like #4E2A84, not "{row[column]}"')
     return found
 
 
@@ -138,6 +151,8 @@ def problems(tables: dict[str, str]) -> list[str]:
             wrong = schools(table)
         elif name == "rivalries.csv":
             wrong = rivalries(table, known)
+        elif name == "school-colors.csv":
+            wrong = colors(table, known)
         elif name.startswith("readings/"):
             wrong = readings(table, known)
         else:

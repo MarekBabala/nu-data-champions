@@ -1,0 +1,19 @@
+school,primary_name,primary,primary_pantone,secondary_name,secondary,secondary_pantone,source,url,checked,note
+Illinois,Illini Orange,#FF5F05,1655,Illini Blue,#13294B,2767,Illinois brand guide,https://brand.illinois.edu/visual-identity/color,read by two AI agents who did not see each other's answer,
+Indiana,Crimson,#990000,201,Cream (printed as white),#FFFFFF,,Indiana brand guide,https://brand.iu.edu/iu-brand/visual-identity/color.html,read by two AI agents who did not see each other's answer,
+Iowa,Gold,#FFCD00,116,Black,#000000,,Iowa brand guide,https://brand.uiowa.edu/color,read by two AI agents who did not see each other's answer,The guide names both as primary
+Maryland,Maryland Red,#E21833,186,Maryland Gold,#FFD200,116,Maryland brand guide,https://brand.umd.edu/visual-identity/colors,read by two AI agents who did not see each other's answer,
+Michigan,Maize,#FFCB05,7406,Michigan Blue,#00274C,282,Michigan brand guide,https://brand.umich.edu/wp-content/uploads/2025/02/250027-U-M-Style-Guide-February2025.pdf,read by two AI agents who did not see each other's answer,The guide names both as primary. Blue covers the larger areas
+Michigan State,Spartan Green,#18453B,567,White,#FFFFFF,,Michigan State brand guide,https://brand.msu.edu/visual/color-palette,read by two AI agents who did not see each other's answer,
+Minnesota,UMN Maroon,#6D001F,195,UMN Gold,#FFCC33,136,Minnesota brand guide,https://brand.umn.edu/colors,read by two AI agents who did not see each other's answer,
+Nebraska,Scarlet,#D00000,186,Cream,#F5F1E7,4545,Nebraska brand guide,https://ucomm.unl.edu/brand/templates-assets/colors/,read by two AI agents who did not see each other's answer,
+Northwestern,Northwestern Purple,#4E2A84,,White,#FFFFFF,,Northwestern brand guide,https://www.northwestern.edu/brand/visual-identity/color-palettes/,read by two AI agents who did not see each other's answer,
+Ohio State,Scarlet,#BA0C2F,200,Gray,#A7B1B7,429,Ohio State brand guide,https://bux.osu.edu/color/primary-colors/,read by two AI agents who did not see each other's answer,
+Oregon,UO Green,#007030,356,UO Yellow,#FEE11A,107,Oregon brand guide,https://communications.uoregon.edu/uo-brand/visual-identity/colors,read by two AI agents who did not see each other's answer,
+Penn State,Beaver Blue,#1E407C,287,White,#FFFFFF,,Penn State brand guide,https://brand.psu.edu/design-toolkit/design-essentials,read by two AI agents who did not see each other's answer,The guide names two blues as primary: Nittany Navy #001E44 and Beaver Blue #1E407C. We take the one in the university mark
+Purdue,Boilermaker Gold,#CFB991,7502,Black,#000000,,Purdue brand guide,https://www.purdue.edu/brand-studio/wp-content/uploads/2026/05/508_MM-25-1248800-BrandGuidelines-June2025-V06-1.pdf,read by two AI agents who did not see each other's answer,
+Rutgers,Rutgers Red,#CC0033,186,Black,#000000,,Rutgers brand guide,https://communications.rutgers.edu/sites/default/files/rutgers_visual_identity_system_user_guide.pdf,read by two AI agents who did not see each other's answer,
+UCLA,UCLA Blue,#2774AE,2383,UCLA Gold,#FFD100,109,UCLA brand guide,https://brand.ucla.edu/identity/colors,read by two AI agents who did not see each other's answer,
+USC,USC Cardinal,#990000,201,USC Gold,#FFCC00,123,USC brand guide,https://identity.usc.edu/identity/color/,read by two AI agents who did not see each other's answer,The guide calls both colors equal
+Washington,Husky Purple,#32006E,2685,Husky Gold,#B7A57A,7502,Washington brand guide,https://www.washington.edu/brand/brand-elements/colors/,read by two AI agents who did not see each other's answer,Its web pages often use Spirit Purple #4B2E83
+Wisconsin,Badger Red,#C5050C,200,White,#FFFFFF,,Wisconsin brand guide,https://brand.wisc.edu/visual-identity/colors/,read by two AI agents who did not see each other's answer,

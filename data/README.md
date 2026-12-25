@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 16:35 CST (the asterisk, for a number that is counted differently)
+> **Document Edited:** 2026-12-25 16:36 CST (the colors of the 18 schools)
 
 This folder holds the checked tables that the site reads. **To see the numbers themselves, open [The numbers](../docs/THE-NUMBERS.md).** The files the universities published are not ours to give away. Northwestern IT Research Computing and Data Services shows [all of them](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS), and `uv run scripts/get_forms.py` fetches them into the folder `BigTen_CDS/`.
 
@@ -46,6 +46,12 @@ There are always ten measures, because there are ten faders, and the build stops
 ## schools.csv
 
 The 18 schools: official name, town and state, public or private, and the position of the campus. Written by [get_schools.py](../scripts/get_schools.py) from the government's directory of all US colleges (IPEDS, 2025 edition). The 18 white dots and the two poles on the globe stand on these positions.
+
+## school-colors.csv
+
+The two official colors of each of the 18 schools, as hex values for the web and with the Pantone number where the guide names one. They come from the brand guides of the universities themselves. **Read twice**, on 25 December 2026, by two AI agents who did not see each other's answer. They agreed on every value for 17 schools. Penn State's guide names two blues, and we take the one in the university's mark.
+
+Colors never stand alone (rule A11Y-2): Indiana and USC use the very same red, `#990000`, and seven of the 18 schools are red. We use the colors and no logos (rule WORDS-2).
 
 ## rivalries.csv
 
