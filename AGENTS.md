@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:53 CST
 >
-> **Document Edited:** 2026-12-24 12:03 CST (a trap: GitHub's computer is small)
+> **Document Edited:** 2026-12-25 02:35 CST (rule VIZ-7, and a trap: a busy computer looks like a slow one)
 
 This is the only instruction file in the project. Claude Code, Codex, GitHub Copilot and Google Antigravity read it by themselves. Give it to any other tool, such as ChatGPT in a browser, before it starts.
 
@@ -20,7 +20,7 @@ For a fact (a command, a version, a path), the code is right. If this file says 
 
 ## What we are building
 
-An entry for the Northwestern Data Viz Championship, faculty and staff category, due **15 January 2027** ([the contest](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html); its rules and how entries are judged: `private/CONTEST-INFO.md`). A visitor says what matters to them on ten faders, like those on a 1990s stereo. The 18 Big Ten universities then play it out in a knockout bracket, on a night-time Earth, with the numbers the universities published themselves.
+An entry for the Northwestern Data Viz Championship, faculty and staff category, due **15 January 2027** ([the contest](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html); its rules and how entries are judged: `private/CONTEST-INFO.md`). A visitor says what matters to them on ten faders, like those on a 1990s stereo. The 18 Big Ten universities then play it out in a knockout bracket, below a globe that shows where they are, with the numbers the universities published themselves.
 
 The one message: **there is no best Big Ten school, only the best one for what you value.**
 
@@ -74,6 +74,7 @@ uv run scripts/files.py edit FILE --raise minor --why "what changed" --with "YOU
 scripts/build-wasm.sh                   # Rust to WebAssembly: before the first run, and after every change in crates/
 cd apps/web && bun install --frozen-lockfile && bun run dev      # the site; it prints the address
 cd apps/web && bun run build && bun run test                     # visits the page, leaves pictures in screenshots/
+cd apps/web && bunx playwright-core install firefox webkit       # only after a yes: then the tests visit these two as well
 
 cargo run -p referee --example one_match     # a real match in the terminal, no browser
 cargo run -p tumbler --example knock_over    # a tower falling, in numbers
@@ -119,6 +120,7 @@ Python never runs in the browser. The page never calculates a winner. The tumble
 - GitHub Pages cannot send special headers, so nothing here may need threads or shared memory.
 - Frame rates measured in an automated browser say nothing about a real screen.
 - GitHub's computer has four cores and no graphics card, so the browser tests take several times as long there. `taskset -c 0-3 bun run test`, in `apps/web`, imitates it. A test that measures seconds breaks there first: count pictures instead.
+- To the page, a computer that is busy with other tests looks like a slow one, and it simplifies the picture. A test of the picture itself says `steady` first (`apps/web/tests/browser.js`).
 - A tab that nobody looks at draws no pictures, but its timers run on. So the story of a match waits by the picture's own clock (`apps/web/src/stage/clock.js`), never by `setTimeout`.
 - A phone's browser moves a fader as soon as a finger lands on it, before it knows that the finger only wants to scroll. So only the knob takes the finger (`apps/web/src/styles/page.css`), a tap beside it brings the knob there, and a fader goes back when the page scrolls (both in `apps/web/src/main.js`).
 - In a shader, a root or a power of a number below zero is undefined: fine on one computer, black dots on the next. Keep it at zero or above first.
@@ -203,6 +205,7 @@ A new file starts at `1.0.0 (0 edits)`, with the same time in both lines and the
 - **VIZ-4 MUST** make everything that looks like data be data, and label scenery as scenery. Nothing moves just to look alive.
 - **VIZ-5 MUST NOT** claim a cause. The files show what happened, not why.
 - **VIZ-6 MUST** be a good sport. The side that loses a match gets a true fact to be proud of. No "worst", "crushed" or "eliminated".
+- **VIZ-7 SHOULD** look as if a person with taste had made it, and not a machine: flat colors, plain light, words set like those of a good newspaper. No glow on anything that people read or use (the thin air around the planet is scenery), no neon on black, no glass, no boxes with thin round borders, no slogans. And on the globe everybody knows at first sight where they are: it is day, north is up, and coasts, Great Lakes and states can be seen.
 
 ### In the visitor's browser
 

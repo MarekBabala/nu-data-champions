@@ -1,21 +1,23 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.3.0 (4 edits)
+ * - Version: 1.4.0 (5 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 12:03 CST by Marek Babala (a small computer gets more time)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (steady: a busy computer does not count as slow)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
- * Purpose: what the four browser tests share: a small web server, Google Chrome, a clock that we turn ourselves,
+ * Purpose: what the five browser tests share: a small web server, a browser, a clock that we turn ourselves,
  * a finger that swipes, and ways to measure a photo of the page: its colors, and how well words can be read over it.
  *
- * Inputs: the built site in dist/, and Google Chrome on this computer. Without Chrome the tests are skipped.
+ * Inputs: the built site in dist/, and Google Chrome on this computer, or another browser that a test asks for. Without
+ * it the tests are skipped, and say so.
  *
  * Outputs: `openBrowser()`, and the helpers below it. Pictures go to screenshots/.
  *
- * Run: used by page.test.js, picture.test.js, picture-and-words.test.js and speed.test.js in tests/
+ * Run: used by page.test.js, picture.test.js, picture-and-words.test.js, speed.test.js and other-browsers.test.js in
+ * tests/
  *
  * Chrome draws without a graphics card here, so this says nothing about speed on a real screen.
  */
@@ -32,7 +34,7 @@ const HERE = import.meta.dir;
 export const LIMIT = 60_000 * Math.max(1, 20 / availableParallelism());
 
 /** Pictures and fonts are packed already. Everything else travels packed with gzip. */
-export const PACKED = /\.(webp|woff2)$/;
+export const PACKED = /\.(avif|woff2)$/;
 
 /** A web server as plain as GitHub Pages: files, packed for the trip, and nothing else. */
 export function serve(folder, base) {
@@ -50,36 +52,42 @@ export function serve(folder, base) {
   });
 }
 
+const CHROME = {
+  name: 'Google Chrome',
+  start: () => chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }),
+};
+
 /**
- * Starts the web server and Chrome for one test file, and puts both away at the end. Without a graphics card one
- * Chrome draws one page at a time, so two of them share the tests.
+ * Starts the web server and a browser for one test file, and puts both away at the end. Without a graphics card one
+ * browser draws one page at a time, so two of them share the tests. `mobile` says that it can also play a phone, with a
+ * page that has the width of the screen.
  */
-export async function openBrowser() {
+export async function openBrowser({ name, start, mobile = true } = CHROME) {
   const site = serve(`${HERE}/../dist`, '/');
-  const start = () =>
-    chromium.launch({ channel: 'chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const chromes = await Promise.all([start(), start()]).catch(() => []);
-  const [chrome] = chromes;
-  if (!chrome) console.warn('SKIPPED: Google Chrome is not installed here, so nobody has tried the page in a browser.');
+  const browsers = await Promise.all([start(), start()]).catch(() => []);
+  const [chrome] = browsers;
+  if (!chrome) console.warn(`SKIPPED: ${name} is not installed here, so nobody has tried the page in it.`);
   afterAll(async () => {
-    await Promise.all(chromes.map((one) => one.close()));
+    await Promise.all(browsers.map((one) => one.close()));
     await site.stop(true);
   }, LIMIT);
   let opened = 0;
 
   /**
-   * Opens the page as somebody with this window and these wishes. `phone` is a screen for fingers, `without` an
-   * address that does not answer, `prepare` gets the empty tab before the page is loaded, and `until` says how
-   * long to wait for it.
+   * Opens the page as somebody with this window and these wishes. `phone` is a screen for fingers, `dots` how many of
+   * them the screen has for each pixel, `without` an address that does not answer, `prepare` gets the empty tab before the
+   * page is loaded, and `until` says how long to wait for it.
    */
   async function open(wishes = {}) {
-    const { size = [1440, 900], calm = true, script = true, phone = false, address, without, prepare, until } = wishes;
-    const context = await chromes[opened++ % chromes.length].newContext({
+    const { size = [1440, 900], dots = 1, calm = true, script = true, phone = false } = wishes;
+    const { address, without, prepare, until } = wishes;
+    const context = await browsers[opened++ % browsers.length].newContext({
       viewport: { width: size[0], height: size[1] },
+      deviceScaleFactor: dots,
       reducedMotion: calm ? 'reduce' : 'no-preference',
       javaScriptEnabled: script,
       hasTouch: phone,
-      isMobile: phone,
+      isMobile: phone && mobile,
     });
     context.setDefaultTimeout(LIMIT / 2);
     const page = await context.newPage();
@@ -99,19 +107,50 @@ export async function openBrowser() {
   return { chrome, site, open };
 }
 
+/** The page does everything as always, but its picture stays empty. For tests that only ask where things are: without a
+ * graphics card drawing takes most of the time. */
+export const undrawn = (page) =>
+  page.addInitScript(() => {
+    for (const name of ['drawArrays', 'drawElements', 'drawElementsInstanced', 'clear'])
+      WebGL2RenderingContext.prototype[name] = () => {};
+  });
+
+/** The page believes that each picture comes a sixtieth of a second after the one before. Otherwise a computer that is
+ * busy with other tests looks like a slow one, and the page draws simpler pictures for it. */
+export const steady = (page) =>
+  page.addInitScript(() => {
+    const ask = globalThis.requestAnimationFrame.bind(globalThis);
+    let [last, now] = [null, 0];
+    globalThis.requestAnimationFrame = (draw) =>
+      ask((time) => {
+        if (time !== last) now += 1000 / 60;
+        last = time;
+        draw(now);
+      });
+  });
+
 /** Waits until the page has its picture, or knows that it will have none. */
 export const picture = (page) => page.waitForSelector('html[data-picture]');
 
 /**
  * Takes the clock of a page into our own hands: time passes in the picture only when we `turn` it. All other
  * timers run fifty times too fast, like in a browser that has stopped drawing a page. Without a graphics card
- * drawing takes long, so of all the pictures in one turn only the last is really drawn: the one at the end of the
- * turn, or the one with which the page comes to rest.
+ * drawing takes long, so the pictures in between are skipped, and only the one at the end of a turn is really drawn. The
+ * page does not know that some were skipped, and draws only what has changed since the last one. So at the end it is told
+ * that the graphics card was away for a while, and draws everything anew. A test that sets `globalThis.step`, the seconds
+ * from one picture to the next, plays a faster or a slower computer.
  */
 export const ownClock = (page) =>
   page.addInitScript(() => {
-    const [timer, step] = [globalThis.setTimeout.bind(globalThis), 0.1];
-    let [now, waiting, blind] = [0, [], false];
+    const timer = globalThis.setTimeout.bind(globalThis);
+    globalThis.step = 0.1;
+    let [now, waiting, blind, drawAnew] = [0, [], false, () => {}];
+    const listen = EventTarget.prototype.addEventListener;
+    HTMLCanvasElement.prototype.addEventListener = function (name, tell, ...more) {
+      listen.call(this, name, tell, ...more);
+      // Our own stage is the last one that listens. three.js was first, and would load everything again.
+      if (name === 'webglcontextrestored') drawAnew = tell;
+    };
     globalThis.requestAnimationFrame = (draw) => waiting.push(draw);
     globalThis.setTimeout = (run, time = 0) => timer(run, time / 50);
     const card = WebGL2RenderingContext.prototype;
@@ -123,17 +162,16 @@ export const ownClock = (page) =>
     }
     globalThis.resting = () => waiting.length === 0;
     globalThis.turn = async (seconds) => {
-      for (let left = Math.round(seconds / step); left > 0; left--) {
-        now += 1000 * step;
-        blind = left > 1;
+      blind = true;
+      for (let left = Math.round(seconds / globalThis.step); left > 0; left--) {
+        now += 1000 * globalThis.step;
         const drawing = waiting;
         waiting = [];
         for (const draw of drawing) draw(now);
         await new Promise((resolve) => timer(resolve, 0));
-        if (!blind || waiting.length > 0) continue;
-        blind = false;
-        for (const draw of drawing) draw(now);
       }
+      blind = false;
+      drawAnew();
     };
   });
 export const turn = (page, seconds) => page.evaluate((time) => globalThis.turn(time), seconds);
@@ -171,10 +209,19 @@ export async function choose(page, first, second) {
 export const text = (page, selector) => page.locator(selector).innerText();
 export const score = (page) => page.locator('.score [data-score]').allInnerTexts();
 
-/** Everything that is written over the picture. */
+/** Everything that is written over the picture, or over the front plate, which axe-core cannot judge either. */
 export const WORDS = [
-  ...['h1', '.desk h2', '.dial label', '.dial small', '.score b', '.score .side', '.score .to', '.score .sum'],
-  ...['#verdict', '#tipping', '#proud', '.town'],
+  ...['h1', '.score b', '.score [data-choose]', '.score .sum', '#verdict', '#tipping', '#proud', '.town .name'],
+  ...[
+    '.desk h2',
+    '.asking p',
+    '.dial label',
+    '.dial small',
+    '.band h3',
+    '.band .values',
+    '.band small',
+    '.band .wish > *',
+  ],
 ];
 
 /**
@@ -192,17 +239,18 @@ export const lift = (page) =>
           const { color, fontSize, fontWeight, visibility } = getComputedStyle(element);
           const large = Number.parseFloat(fontSize) >= (Number(fontWeight) >= 700 ? 18.66 : 24);
           element.style.webkitTextFillColor = 'transparent';
-          // The colored marks stand beside the words, not behind them.
+          // The colored marks stand beside the words, not behind them. The one below a fader is part of its number.
           for (const mark of element.querySelectorAll('.mark')) mark.style.visibility = 'hidden';
+          element.closest('.band')?.removeAttribute('data-winner');
           return { name, lines: visibility === 'hidden' ? [] : lines, color, least: large ? 3 : 4.5 };
         }),
       ),
     WORDS,
   );
 
-/** Takes a photo of the window and lets `look` read its dots, in an empty tab next door. */
+/** Takes a photo of the window, one dot for each pixel on every screen, and lets `look` read it in an empty tab next door. */
 async function inPhoto(page, look, list) {
-  const png = (await page.screenshot()).toString('base64');
+  const png = (await page.screenshot({ scale: 'css' })).toString('base64');
   const blank = await page.context().newPage();
   const answer = await blank.evaluate(
     async ([code, data, given]) => {
@@ -217,7 +265,8 @@ async function inPhoto(page, look, list) {
   return answer;
 }
 
-/** Which of the lifted words are too hard to read now: too little contrast with the brightest spots behind them. */
+/** Which of the lifted words are too hard to read now: too little contrast with the brightest or the darkest spots behind
+ * them. */
 export const tooFaint = (page, words) =>
   inPhoto(
     page,
@@ -235,23 +284,29 @@ export const tooFaint = (page, words) =>
         }
         if (behind.length === 0) return [];
         behind.sort((a, b) => a - b);
-        const brightest = behind[Math.floor(behind.length * 0.98)];
-        const ratio = (light(color.match(/\d+/g).map(Number)) + 0.05) / (brightest + 0.05);
+        const letters = light(color.match(/\d+/g).map(Number)) + 0.05;
+        const ratio = Math.min(
+          ...[0.02, 0.98].map((part) => {
+            const ground = behind[Math.floor(behind.length * part)] + 0.05;
+            return Math.max(letters, ground) / Math.min(letters, ground);
+          }),
+        );
         return ratio < least ? [`${name} ${ratio.toFixed(1)}`] : [];
       });
     },
     words,
   );
 
-/** The colors along upright lines through the window, from `top` down to `bottom`. A line is five dots wide. */
+/** The colors along upright lines through the window, `wide` dots wide, from `top` down to `bottom`. */
 export const colorsAlong = (page, lines) =>
   inPhoto(
     page,
     (photo, list) =>
-      list.map(({ x, top, bottom }) => {
-        const { data: dots } = photo.getImageData(Math.round(x) - 2, top, 5, bottom - top);
+      list.map(({ x, top, bottom, wide }) => {
+        const { data: dots } = photo.getImageData(Math.round(x - wide / 2), top, wide, bottom - top);
+        const across = Array.from({ length: wide }, (_, dot) => 4 * dot);
         return Array.from({ length: bottom - top }, (_, row) =>
-          [0, 1, 2].map((i) => [0, 1, 2, 3, 4].reduce((sum, dot) => sum + dots[20 * row + 4 * dot + i] / 5, 0)),
+          [0, 1, 2].map((i) => across.reduce((sum, dot) => sum + dots[4 * wide * row + dot + i] / wide, 0)),
         );
       }),
     lines,

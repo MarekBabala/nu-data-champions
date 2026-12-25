@@ -2,15 +2,15 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-24 12:03 CST (what GitHub can check, and what it cannot)
+> **Document Edited:** 2026-12-25 02:35 CST (the globe by day, and how to try Firefox and Safari)
 
-**There is no best Big Ten school. There is only the best one for what you value.**
+**The best Big Ten school depends on who’s asking.**
 
 **See it here: <https://marekbabala.github.io/nu-data-champions/>**
 
 Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities and hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
 
-It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Today any two of the 18 universities can play a match, with ten faders, falling towers and the Earth at night. A knockout with all 18 comes next. [All the numbers](docs/THE-NUMBERS.md) stand on one page.
+It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Today any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. A knockout with all 18 comes next. [All the numbers](docs/THE-NUMBERS.md) stand on one page.
 
 ## Run it yourself
 
@@ -77,7 +77,7 @@ There is no server. The page brings all the numbers along, and Rust, built as We
 
 1. `main` always works.
 2. A change starts on its own short branch, named after what it does.
-3. `scripts/check.sh` runs every check that needs no internet: files and headers, documents, tables, Python, Rust and the website. If Google Chrome is installed, it also visits the page the way a person would: by keyboard, on a phone, on a slow line, without a network, without JavaScript. `uv run scripts/check_versions.py` asks the internet whether anything we use is out of date or has a known security hole.
+3. `scripts/check.sh` runs every check that needs no internet: files and headers, documents, tables, Python, Rust and the website. If Google Chrome is installed, it also visits the page the way a person would: by keyboard, on a phone, on a slow line, without a network, without JavaScript. The same goes for Firefox and the engine of Safari, if [Playwright's copies of them](apps/web/tests/other-browsers.test.js) are there. `uv run scripts/check_versions.py` asks the internet whether anything we use is out of date or has a known security hole.
 4. GitHub runs these checks again, on a computer of its own. Two things it cannot see: the forms are not there to be read again, and whether somebody forgot to count an edit shows only before a commit.
 5. Marek reviews the change and merges it into `main`. If all checks pass there too, GitHub [puts the page online](.github/workflows/site.yml).
 6. A finished version gets a number (`v1.0.0`) and a note that says what is new, in words a visitor understands.
@@ -99,8 +99,9 @@ Did you find a wrong number, or something that does not work for you? Please [op
 - **Marek Babala**, Northwestern University Libraries: idea, direction and decisions.
 - **Colby Witherup Wood**: found and collected the 335 Common Data Set files, in [nuitrcs/GenAICoP](https://github.com/nuitrcs/GenAICoP).
 - **The 18 universities**, which publish these answers every year, and the **[Internet Archive](https://web.archive.org)**, which kept 81 files that the schools no longer show.
-- **NASA**: "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." Also NASA POWER for sunshine, the **US Census Bureau** for city sizes, and the **US Department of Education** (IPEDS) for prices and home states.
-- **Open-source software**: [Astro](https://astro.build), [three.js](https://threejs.org), [Rapier](https://rapier.rs) and [wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen), and the typeface [Archivo](https://github.com/Omnibus-Type/Archivo). The licences of everything inside the site are in [third-party-notices.txt](apps/web/public/third-party-notices.txt). For reading the forms: PDFium through [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [openpyxl](https://openpyxl.readthedocs.io) and [Tesseract](https://github.com/tesseract-ocr/tesseract). For testing: [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core).
+- **NASA**: "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." The picture on the globe is [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/) by NASA Earth Observatory, made by Reto Stöckli. The numbers for winter sunshine come from NASA POWER.
+- **Two more US agencies**: the Census Bureau for city sizes and for the lines of the states on the globe, and the Department of Education (IPEDS) for prices and home states.
+- **Open-source software**: [Astro](https://astro.build), [three.js](https://threejs.org), [Rapier](https://rapier.rs) and [wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen), and the typeface [Archivo](https://github.com/Omnibus-Type/Archivo). The licences of everything inside the site are in [third-party-notices.txt](apps/web/public/third-party-notices.txt). For reading the forms: PDFium through [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [openpyxl](https://openpyxl.readthedocs.io) and [Tesseract](https://github.com/tesseract-ocr/tesseract). For the pictures of the Earth: [Pillow](https://python-pillow.github.io). For testing: [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core).
 - **AI help**: Claude, an AI agent by Anthropic, wrote most of the code and text under Marek's direction. The header of each file says which model.
 
 This is a personal contest entry. It is not affiliated with or endorsed by the Big Ten Conference, the NCAA or the Big Ten Academic Alliance.

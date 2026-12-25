@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-24 11:19 CST (the forms are fetched, no longer kept here)
+> **Document Edited:** 2026-12-25 02:35 CST (the Earth by day, and the state lines)
 
 This folder holds the checked tables that the site reads. **To see the numbers themselves, open [The numbers](../docs/THE-NUMBERS.md).** The files the universities published are not ours to give away. Northwestern IT Research Computing and Data Services shows [all of them](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS), and `uv run scripts/get_forms.py` fetches them into the folder `BigTen_CDS/`.
 
@@ -45,7 +45,7 @@ There are always ten measures, because there are ten faders, and the build stops
 
 ## schools.csv
 
-The 18 schools: official name, town, public or private, and the position of the campus. Written by [get_schools.py](../scripts/get_schools.py) from the government's directory of all US colleges (IPEDS, 2025 edition). The two beams of light on the page stand on these positions.
+The 18 schools: official name, town and state, public or private, and the position of the campus. Written by [get_schools.py](../scripts/get_schools.py) from the government's directory of all US colleges (IPEDS, 2025 edition). The 18 white dots and the two poles on the globe stand on these positions.
 
 ## rivalries.csv
 
@@ -59,12 +59,15 @@ The 18 schools: official name, town, public or private, and the position of the 
 | [IPEDS](https://nces.ed.gov/ipeds/), National Center for Education Statistics, US Department of Education | name, town and position of each campus; prices of 2024-25; home states of first-years in fall 2024 | US government work | `scripts/get_schools.py`, `scripts/get_federal_numbers.py` |
 | [US Census Bureau](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/), population estimates | people in each metro area, July 2025 | US government work | `scripts/get_federal_numbers.py` |
 | [NASA POWER](https://power.larc.nasa.gov/) | winter sunshine at each campus, 2001 to 2025 | NASA content is generally [not subject to copyright](https://www.nasa.gov/nasa-brand-center/images-and-media/); credit asked for | `scripts/get_federal_numbers.py` |
-| [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/), layer `VIIRS_Black_Marble` | the Earth at night, put together from pictures of 2012 and 2016, in `apps/web/public/earth/` | as above | `scripts/get_earth.py` |
+| [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/), layer `BlueMarble_ShadedRelief_Bathymetry` | the Earth by day and without clouds, put together from satellite pictures of August 2004, in `apps/web/public/earth/`. It is [Blue Marble: Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/) by NASA Earth Observatory. We made it brighter | as above | `scripts/get_earth.py` |
+| [US Census Bureau](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html), boundary file of the states, 2025, for maps of 1 : 20,000,000 | the lines between the 48 states, `state-lines.json` in the same folder | US government work; the Census Bureau asks to be [named as the source](https://www.census.gov/about/policies/citation.html). The lines are simplified on purpose. They help to find a place and are no exact borders | `scripts/get_earth.py` |
 
 NASA asks for these sentences, so they are on the site too:
 
-- **Night lights:** "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
+- **The globe:** "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)."
 - **Sunshine** ([how to refer to it](https://power.larc.nasa.gov/docs/referencing/)): "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division." We read POWER Climatology, version 2.10.2, on 24 December 2026.
+
+NASA also has [rules for AI](https://www.nasa.gov/nasa-brand-center/images-and-media/), which it calls "super intelligence": what such a program says must not be passed off as NASA's own words, and NASA's emblem must not stand beside a picture that such a program made. Here a script takes the numbers and the pictures straight from NASA, with no AI in between. The site shows no emblem, and says that an AI agent wrote most of its text and code.
 
 The software inside the site has authors too. Their licences are in [third-party-notices.txt](../apps/web/public/third-party-notices.txt), collected by [write_notices.py](../scripts/write_notices.py).
 

@@ -1,6 +1,8 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["**", "!dist", "!dist-folder", "!screenshots", "!.astro", "!src/wasm", "!bun.lock"] },
+  "files": {
+    "includes": ["**", "!dist", "!dist-folder", "!screenshots", "!.astro", "!src/wasm", "!public/earth", "!bun.lock"]
+  },
   "formatter": { "indentStyle": "space", "lineWidth": 120 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
   "linter": { "rules": { "style": { "noDescendingSpecificity": "off" } } },

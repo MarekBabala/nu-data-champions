@@ -1,12 +1,12 @@
 /**
  * The settings of the website.
  *
- * - Version: 1.2.0 (4 edits)
+ * - Version: 1.3.0 (5 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:07 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (refuses an address without a slash at both ends)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (until the typeface is there, a stand-in of our own)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: tells Astro where the site will live, and tells browsers what the page may load.
  *
@@ -27,14 +27,15 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // No page here shows code, and the usual way to color it breaks the security rules below.
   markdown: { syntaxHighlight: false },
-  // The browser fetches our typeface early, and until it is there Astro gives the stand-in the same size.
-  // Otherwise lines would break differently for a moment, and the page would jump (rule WEB-6).
+  // The browser fetches our typeface early. Until it is there a stand-in takes its place, one of our own making (see
+  // src/styles/page.css), because the one that Astro makes knows nothing of narrow letters.
   fonts: [
     {
       provider: fontProviders.local(),
       name: 'Archivo',
       cssVariable: '--typeface',
-      fallbacks: ['sans-serif'],
+      fallbacks: ['Stand-in', 'sans-serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           {

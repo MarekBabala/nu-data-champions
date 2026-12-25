@@ -1,11 +1,11 @@
 """Keep the documents honest.
 
-Version:          1.5.0 (7 edits)
+Version:          1.5.1 (8 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:54 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 12:03 CST by Marek Babala (more ways to write a link or somebody's folder)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 02:35 CST by Marek Babala (knows pictures that end in .avif)
+Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  a document that is wrong is worse than none, and AGENTS.md steers every AI agent. This
           script finds what a reader would only notice too late: dead links, files that are named but
@@ -63,7 +63,7 @@ PERSONAL = {
     ),
 }
 # Files without words. Every other file has to be written in UTF-8, or this script could not see what it says.
-WORDLESS = {".glb", ".ico", ".jpg", ".pdf", ".png", ".wasm", ".webp", ".woff2", ".xlsx"}
+WORDLESS = {".avif", ".glb", ".ico", ".jpg", ".pdf", ".png", ".wasm", ".webp", ".woff2", ".xlsx"}
 
 
 def anchor(heading: str) -> str:

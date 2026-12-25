@@ -1,12 +1,12 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.4.1 (5 edits)
+ * - Version: 1.5.0 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 12:04 CST by Marek Babala (a picked school stands, whatever key comes next)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (the examples keep their word, and nothing jumps)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
  * under a finger, and still useful without JavaScript, without the Rust or without a network (rules WEB-1, WEB-2
@@ -22,6 +22,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import axe from 'axe-core';
 import {
+  choose,
   LIMIT,
   lift,
   openBrowser,
@@ -34,16 +35,45 @@ import {
   tooFaint,
   turn,
   turnToPicture,
+  undrawn,
 } from './browser.js';
 
 const RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 const { chrome, site, open } = await openBrowser();
+/** What the page says only where there are faders, examples and a picture. */
+const NOT_WITHOUT = /Move the .+ fader|[Ss]et (the )?faders|Your fader|Plus asks|each example|Silliness|Towers\.|poles/;
+
+/** Whose color each example has, and who wins it as a screen reader says it. */
+const examples = (page) =>
+  page
+    .locator('[data-preset]')
+    .evaluateAll((keys) =>
+      keys.map((key) => [key.querySelector('.mark').className.split(' ')[1], key.querySelector('.unseen').textContent]),
+    );
 
 /** Everything axe-core has to say, as short lines. */
 async function axeFindings(page) {
   await page.evaluate(axe.source);
   const { violations } = await page.evaluate((tags) => globalThis.axe.run({ runOnly: tags }), RULES);
   return violations.map(({ id, nodes }) => `${id}: ${nodes[0].target}`);
+}
+
+/** Runs in the page. The groove below the picture: does the key lie in it, which share of it does each of its three parts
+ * fill, of a hundred, and what is written there? */
+function measureGroove() {
+  const [groove, key] = ['#crowd-bar', '#ask-crowd'].map((name) =>
+    document.querySelector(name).getBoundingClientRect(),
+  );
+  const parts = [...document.querySelector('#crowd-bar').children];
+  return {
+    keyInside: key.top > groove.top && key.bottom < groove.bottom,
+    shares: parts.map((part) => (100 * part.getBoundingClientRect().width) / groove.width),
+    words: parts
+      .flatMap((part) => [...part.children])
+      .map(({ textContent }) => textContent)
+      .filter(Boolean)
+      .join(' '),
+  };
 }
 
 describe.skipIf(!chrome)('the page', () => {
@@ -57,7 +87,13 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await axeFindings(page)).toEqual([]);
       expect(await page.locator('main').locator('h1, #faders, table').count()).toBe(3);
       expect(await page.locator('#play').textContent()).toBe('Play the match');
-      expect(await text(page, '#self-check')).toContain('All 612 results agree');
+      expect(await text(page, '#self-check')).toContain('all 612 results agree');
+      expect(await examples(page)).toEqual([
+        ['second', ', Illinois wins'],
+        ['first', ', Northwestern wins'],
+        ['second', ', Illinois wins'],
+        ['none', ''],
+      ]);
       const licences = await page.locator('footer a[href$="notices.txt"]').getAttribute('href');
       expect(await (await fetch(new URL(licences, site.url))).text()).toContain('rapier3d');
 
@@ -69,17 +105,40 @@ describe.skipIf(!chrome)('the page', () => {
       const spoken = (band) => page.locator(`.band[data-band="${band}"] input`).getAttribute('aria-valuetext');
       const sums = () => page.locator('[data-sum]').allInnerTexts();
       expect(await score(page)).toEqual(['8', '11']);
-      expect(await sums()).toEqual(['Borrowing 8', 'Price 11']);
+      expect(await sums()).toEqual(['points: Borrowing 8', 'points: Price 11']);
       expect(await spoken(6)).toBe('+11, less is better. Illinois takes 11 points');
       expect(await spoken(7)).toBe('+8, less is better. Northwestern takes 8 points');
       for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowUp');
       expect(await text(page, '.band[data-band="0"] .wish b')).toBe('+4');
       expect(await score(page)).toEqual(['8', '15']);
-      expect(await sums()).toEqual(['Borrowing 8', 'Price 11 + Getting in 4']);
+      expect(await sums()).toEqual(['points: Borrowing 8', 'points: Price 11 + Getting in 4']);
       expect(await spoken(0)).toBe('+4, more is better. Illinois takes 4 points');
-      expect(await text(page, 'tr[data-row="0"] [data-cell="taken"]')).toBe('Illinois +4');
-      await page.getByRole('button', { name: 'Play a million random matches' }).press('Enter');
-      await page.waitForFunction(() => document.querySelector('#crowd').textContent.includes('1,000,000 times'));
+      const row = page.locator('tr[data-row="0"]');
+      expect(await row.locator('[data-cell]').allInnerTexts()).toEqual(['+4', 'Illinois +4']);
+      // Below each fader that is not at zero stands who takes its points, and nothing below the others.
+      expect(await page.locator('.band .taken').filter({ visible: true }).allInnerTexts()).toEqual([
+        'Illinois',
+        'Illinois',
+        'Northwestern',
+      ]);
+
+      // A million random matches fill the groove. Its three parts are as wide as the answer says.
+      const key = page.getByRole('button', { name: 'Play a million random matches' });
+      const groove = () => page.evaluate(measureGroove);
+      expect(await groove()).toEqual({ keyInside: true, shares: [0, 0, 0], words: '' });
+      await key.press('Enter');
+      await page.waitForFunction(() => document.querySelector('#crowd').textContent.includes('random matches in'));
+      const answer = await text(page, '#crowd');
+      const [first, second, draws] = answer
+        .match(/Of every 100, Northwestern won (\d+) and Illinois won (\d+), and (\d+) w/)
+        .slice(1)
+        .map(Number);
+      expect(first + second + draws).toBe(100);
+      const { keyInside, shares, words } = await groove();
+      expect([keyInside, words]).toEqual([false, `${first} Northwestern Illinois ${second}`]);
+      [first, draws, second].forEach((count, i) => {
+        expect(Math.abs(shares[i] - count)).toBeLessThan(1);
+      });
       expect(problems).toEqual([]);
 
       await page.evaluate(() => scrollTo(0, 0));
@@ -97,6 +156,19 @@ describe.skipIf(!chrome)('the page', () => {
       await context.setOffline(true);
       await page.getByRole('button', { name: 'Play a million random matches' }).click();
       await page.waitForFunction(() => document.querySelector('#crowd').textContent.includes('Northwestern won'));
+
+      // Somebody chooses another school while the matches are still being played. Their answer would be about two others.
+      await page.evaluate(async () => {
+        document.querySelector('#ask-crowd').click();
+        await new Promise(requestAnimationFrame);
+        const menu = document.querySelector('[data-choose="second"]');
+        menu.value = menu.options.length - 1;
+        menu.dispatchEvent(new Event('change'));
+      });
+      await page.waitForTimeout(500);
+      expect(await text(page, '#crowd')).toBe('');
+      expect(await page.evaluate(measureGroove)).toEqual({ keyInside: true, shares: [0, 0, 0], words: '' });
+      await page.locator('[data-choose="second"]').selectOption({ label: 'Illinois' });
 
       const menu = (which) => page.getByRole('combobox', { name: `The ${which} school` });
       const chosen = (which) => menu(which).evaluate((list) => list.selectedOptions[0].text);
@@ -136,27 +208,148 @@ describe.skipIf(!chrome)('the page', () => {
           };
         }),
       );
+      // Where the two schools are stands on the globe. Whoever does not see it finds the same in the table.
+      expect((await page.locator('thead th').allInnerTexts()).slice(1, 3)).toEqual([
+        'Michigan State\nEast Lansing, MI',
+        'Wisconsin\nMadison, WI',
+      ]);
       expect(await page.title()).toStartWith('Michigan State meets Wisconsin');
       // Nothing is left of the two schools from before, except in the menus.
       const left = await page.evaluate(() => {
         const copy = document.querySelector('main').cloneNode(true);
         for (const part of copy.querySelectorAll('select, script')) part.remove();
-        return copy.textContent.match(/Northwestern|Illinois/g);
+        return copy.textContent.match(/Northwestern|Illinois|Evanston|Champaign/g);
       });
       expect(left).toBeNull();
-      expect(await page.locator('.crowd-bar:visible').count()).toBe(0);
+      expect(await page.evaluate(measureGroove)).toEqual({ keyInside: true, shares: [0, 0, 0], words: '' });
+      // Michigan State has not published its class sizes. The page explains that only where it happens.
+      expect(await page.locator('#silent:visible').count()).toBe(1);
+      await menu('first').focus();
+      await menu('first').selectOption({ label: 'Michigan' });
+      expect(await page.locator('#silent:visible').count()).toBe(0);
+      await menu('first').selectOption({ label: 'Michigan State' });
 
       await page.getByRole('button', { name: 'Know my teachers' }).click();
       expect(await score(page)).toEqual(['0', '6']);
       const silent = page.locator('.band[data-band="8"]');
       expect(await silent.locator('.values').innerText()).toContain('no signal');
-      expect(await silent.locator('.taken').innerText()).toBe('no signal');
-      expect(await page.getByRole('button', { name: /^Know my teachers/ }).textContent()).toContain('Wisconsin wins');
+      expect(await silent.locator('.taken').textContent()).toBe('no signal');
       expect(await axeFindings(page)).toEqual([]);
       expect(problems).toEqual([]);
       await shot(page, 'no-signal');
       await page.evaluate(() => scrollTo(0, 0));
       expect(await tooFaint(page, await lift(page))).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'the page keeps its word: whoever wins an example was named on it, and whoever follows the tipping point sees it tip',
+    async () => {
+      const { context, page } = await open({ size: [1200, 800], without: '**/stage*' });
+      await picture(page);
+      let tipped = 0;
+      for (const pair of [
+        ['Northwestern', 'Illinois'],
+        ['Michigan State', 'Wisconsin'],
+        ['UCLA', 'Rutgers'],
+        ['Purdue', 'Iowa'],
+      ]) {
+        await choose(page, ...pair);
+        const named = await examples(page);
+        for (const [i, example] of (await page.locator('[data-preset]').all()).entries()) {
+          await example.click();
+          const winner = (await text(page, '#verdict')).match(/^(.+) wins, /)?.[1];
+          const side = ['first', 'second'][pair.indexOf(winner)] ?? 'none';
+          expect([pair, i, ...named[i]]).toEqual([pair, i, side, winner ? `, ${winner} wins` : '']);
+
+          const said = await text(page, '#tipping');
+          const [, label, to, other] = said.match(/^Move the (.+) fader from \S+ to (\S+) and (.+) wins\.$/) ?? [];
+          if (!label) continue;
+          expect(pair.filter((school) => school !== winner)).toEqual([other]);
+          await page.getByRole('slider', { name: label, exact: true }).evaluate(
+            (fader, value) => {
+              fader.value = value;
+              fader.dispatchEvent(new Event('input'));
+            },
+            Number(to.replace('−', '-')),
+          );
+          expect([said, await text(page, '#verdict')]).toEqual([said, expect.stringMatching(`^${other} wins, `)]);
+          tipped += 1;
+        }
+      }
+      expect(tipped).toBeGreaterThan(5); // In the others no single fader can do it.
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'without the picture every bar is as long as its number says, and only the one that takes the points has the full color',
+    async () => {
+      const { context, page } = await open({ size: [390, 844], without: '**/stage*' });
+      await picture(page);
+      for (const pair of [null, ['Iowa', 'Purdue'], ['Michigan State', 'Michigan']]) {
+        if (pair) await choose(page, ...pair);
+        for (const example of ['Money matters', 'Know my teachers']) {
+          await page.getByRole('button', { name: example }).click();
+          const bands = await page.locator('.band').evaluateAll((all) =>
+            all.map((band) => ({
+              winner: band.dataset.winner,
+              bars: ['first', 'second'].map((side) => {
+                const [bar, end] = band.querySelectorAll(`.bars .${side}`);
+                return {
+                  number: band.querySelector(`[data-value="${side}"]`).textContent,
+                  long: Number(bar.getAttribute('width')),
+                  strong: [bar, end].map((part) => Number(getComputedStyle(part).opacity)),
+                };
+              }),
+            })),
+          );
+          expect(bands).toHaveLength(10);
+          for (const { winner, bars } of bands) {
+            const values = bars.map(({ number }) =>
+              number === 'no signal' ? 0 : Number(number.replace(/[$,%]/g, '')),
+            );
+            const full = bars.some(({ number }) => number.endsWith('%')) ? 100 : Math.max(...values);
+            bars.forEach(({ number, long, strong }, i) => {
+              expect([number, long]).toEqual([number, expect.closeTo((100 * values[i]) / full, 5)]);
+              const wins = winner === ['first', 'second'][i];
+              expect([number, strong[0] === 1, strong[1]]).toEqual([number, wins, 1]);
+            });
+          }
+        }
+      }
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'no paragraph below the match is cut in two between columns, and the page never becomes wider than its window',
+    async () => {
+      const { context, page } = await open({ size: [1440, 900], without: '**/stage*' });
+      await picture(page);
+      await page.evaluate(() => {
+        document.documentElement.dataset.picture = 'on'; // It is not drawn here, but it is spoken of.
+      });
+      for (const width of [1920, 1440, 1280, 1024, 768, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        const seen = await page.evaluate(() => {
+          const all = [...document.querySelectorAll('.caption p, .credits p')].filter(
+            (words) => words.offsetHeight > 0,
+          );
+          return {
+            all: all.length > 10,
+            cut: all
+              .filter((words) => words.getClientRects().length > 1)
+              .map((words) => words.textContent.slice(0, 30)),
+            wide: document.documentElement.scrollWidth,
+          };
+        });
+        expect({ width, ...seen }).toEqual({ width, all: true, cut: [], wide: width });
+      }
       await context.close();
     },
     LIMIT,
@@ -177,46 +370,115 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await tooFaint(page, await lift(page))).toEqual([]);
       await page.setViewportSize({ width: 320, height: 640 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+      // The bar with the score, which stays in sight, has room for the longest names and points.
+      const short = await page.evaluate(() => {
+        const [first, second] = document.querySelectorAll('[data-choose]');
+        const names = [...document.querySelectorAll('.score-bar span')];
+        const found = [];
+        for (const [a, b] of [...first.options].flatMap((_, i) =>
+          [...second.options].slice(i + 1).map((__, k) => [i, i + 1 + k]),
+        )) {
+          for (const [menu, place] of [
+            [second, b],
+            [first, a],
+          ]) {
+            menu.value = place;
+            menu.dispatchEvent(new Event('change'));
+          }
+          for (const points of document.querySelectorAll('.score-bar b')) points.textContent = '88';
+          for (const name of names) if (name.scrollWidth > name.clientWidth) found.push(name.textContent);
+        }
+        first.value = 9;
+        return [...new Set(found)];
+      });
+      expect(short).toEqual([]);
+      // With letters twice as large the points still stand beside the names, and inside the window. And no name is cut.
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+      for (const points of await page.locator('.score [data-score]').all()) {
+        const { x, width } = await points.boundingBox();
+        expect(x + width).toBeLessThanOrEqual(320);
+      }
+      const cut = await page.locator('.score select').evaluateAll((menus) =>
+        menus.flatMap((menu) => {
+          const style = getComputedStyle(menu);
+          const [left, right] = [style.paddingLeft, style.paddingRight].map(Number.parseFloat);
+          const free = menu.clientWidth - left - right;
+          return [...menu.options].flatMap(({ text }) => {
+            const name = document.body.appendChild(document.createElement('span'));
+            for (const what of ['fontFamily', 'fontSize', 'fontWeight', 'fontStretch', 'letterSpacing', 'wordSpacing'])
+              name.style[what] = style[what];
+            Object.assign(name.style, { position: 'absolute', whiteSpace: 'nowrap' });
+            name.textContent = text;
+            const { width } = name.getBoundingClientRect();
+            name.remove();
+            return width > free ? [`${text}: ${Math.round(width)} of ${Math.round(free)}`] : [];
+          });
+        }),
+      );
+      expect(cut).toEqual([]);
       await context.close();
     },
     LIMIT,
   );
 
   test.concurrent(
-    'no word runs into the next column, also for a reader who spreads the letters',
+    'no word runs into the next column or breaks in the middle, whichever school wins, and also with spread letters',
     async () => {
       const { context, page } = await open({ size: [1200, 800], without: '**/stage*' });
       await picture(page);
-      const widths = [320, 390, 768, 960, 1024, 1100, 1200];
-      const outside = async () => {
+      /** Lets every school play once on each side, with every example, and reads all words in the ten columns. */
+      const wrong = async (widths) => {
         const found = [];
         for (const width of widths) {
           await page.setViewportSize({ width, height: 800 });
-          const words = await page.evaluate(() =>
-            [...document.querySelectorAll('.band')].flatMap((band) => {
-              const [edge, reader] = [
-                band.getBoundingClientRect(),
-                document.createTreeWalker(band, NodeFilter.SHOW_TEXT),
-              ];
-              const wrong = [];
-              while (reader.nextNode()) {
-                const { currentNode: words } = reader;
-                if (words.parentElement.closest('.unseen')) continue;
-                const range = document.createRange();
-                range.selectNodeContents(words);
-                const boxes = [...range.getClientRects()];
-                if (boxes.some(({ left, right }) => left < edge.left - 0.5 || right > edge.right + 0.5))
-                  wrong.push(words.data);
+          const words = await page.evaluate(() => {
+            const range = document.createRange();
+            const seen = new Set();
+            const look = () => {
+              for (const band of document.querySelectorAll('.band')) {
+                const edge = band.getBoundingClientRect();
+                const reader = document.createTreeWalker(band, NodeFilter.SHOW_TEXT);
+                while (reader.nextNode()) {
+                  const { currentNode: words } = reader;
+                  if (words.parentElement.closest('.unseen')) continue;
+                  range.selectNodeContents(words);
+                  const boxes = [...range.getClientRects()];
+                  if (boxes.some(({ left, right }) => left < edge.left - 0.5 || right > edge.right + 0.5))
+                    seen.add(`outside: ${words.data}`);
+                  for (const { 0: word, index } of words.data.matchAll(/[^\s-]+/g)) {
+                    range.setStart(words, index);
+                    range.setEnd(words, index + word.length);
+                    if (new Set([...range.getClientRects()].map(({ top }) => top)).size > 1)
+                      seen.add(`broken: ${word}`);
+                  }
+                }
+                for (const number of band.querySelectorAll('.values > span'))
+                  if (number.getClientRects()[0].height > 30) seen.add(`below its mark: ${number.textContent}`);
               }
-              return wrong;
-            }),
-          );
+            };
+            const [first, second] = document.querySelectorAll('[data-choose]');
+            const choose = (menu, place) => {
+              menu.value = place;
+              menu.dispatchEvent(new Event('change'));
+            };
+            for (let place = 0; place < 18; place++) {
+              choose(second, (place + 1) % 18);
+              choose(first, place);
+              for (const example of document.querySelectorAll('[data-preset]')) {
+                example.click();
+                look();
+              }
+            }
+            return [...seen];
+          });
           if (words.length > 0) found.push([width, words]);
         }
         return found;
       };
-      expect(await outside()).toEqual([]);
-      // The spacing that WCAG 1.4.12 asks a page to bear.
+      expect(await wrong([320, 390, 768, 960, 1024, 1100, 1200, 1280, 1366])).toEqual([]);
+      // The spacing that WCAG 1.4.12 asks a page to bear. Then a long word may break, but it still keeps to its column.
       await page.evaluate(() => {
         const wider = new CSSStyleSheet();
         const spacing =
@@ -224,7 +486,8 @@ describe.skipIf(!chrome)('the page', () => {
         wider.replaceSync(`* { ${spacing} } p { margin-bottom: 2em !important }`);
         document.adoptedStyleSheets = [wider];
       });
-      expect(await outside()).toEqual([]);
+      const spread = await wrong([320, 768, 960, 1200, 1366]);
+      expect(spread.flatMap(([, words]) => words).filter((words) => words.startsWith('outside'))).toEqual([]);
       await context.close();
     },
     LIMIT,
@@ -266,6 +529,54 @@ describe.skipIf(!chrome)('the page', () => {
   );
 
   test.concurrent(
+    'where a part of the table lies beyond the edge, the page says so, and nowhere else',
+    async () => {
+      const { context, page } = await open({ size: [1440, 900], without: '**/stage*' });
+      await picture(page);
+      for (const width of [1920, 1440, 1024, 960, 959, 768, 390, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        const beyond = await page.locator('.scroll').evaluate((box) => box.scrollWidth > box.clientWidth);
+        const said = await page.getByText('Move the table sideways').isVisible();
+        expect({ width, beyond, said }).toEqual({ width, beyond: width < 960, said: width < 960 });
+      }
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'the link past everything leads to the faders, and the result above them stays in sight',
+    async () => {
+      for (const size of [
+        [1440, 900],
+        [1280, 720],
+        [390, 844],
+      ]) {
+        const { context, page } = await open({ size, prepare: undrawn });
+        await picture(page);
+        for (const key of ['Tab', 'Enter', 'Tab', 'ArrowUp']) await page.keyboard.press(key);
+        const seen = await page.evaluate(() => {
+          const inside = (box) => box.top >= 0 && box.bottom <= innerHeight;
+          const { activeElement: here } = document;
+          return {
+            fader: here.closest('.band')?.dataset.band,
+            value: here.value,
+            faderInside: inside(here.getBoundingClientRect()),
+            result: ['.score', '.verdict', '.score-bar'].filter((part) => {
+              const box = document.querySelector(part).getBoundingClientRect();
+              return box.height > 0 && inside(box);
+            }),
+          };
+        });
+        const result = size[0] > 960 ? ['.score', '.verdict'] : ['.score-bar'];
+        expect([size, seen]).toEqual([size, { fader: '0', value: '1', faderInside: true, result }]);
+        await context.close();
+      }
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
     'small laptop: the towers and all ten faders fit on one screen, and what only moves here is open to everyone too',
     async () => {
       const { context, page } = await open({ calm: false, size: [1366, 768], prepare: ownClock });
@@ -275,15 +586,49 @@ describe.skipIf(!chrome)('the page', () => {
       await shot(page, 'small-laptop');
       expect(await page.locator('#play, #goat').filter({ visible: true }).count()).toBe(2);
       expect(await axeFindings(page)).toEqual([]);
+      const dial = async (number) => {
+        await page.locator('#goat').fill(number);
+        return [await text(page, '#goat-now'), await text(page, '#goat-says')];
+      };
+      expect(await dial('0')).toEqual(['0', 'nothing falls at 0']);
+      expect(await dial('7')).toEqual(['7', 'changes the fall, not the winner']);
+      // The globe takes the height in which the whole country, a pole and a name on top of it can be seen. All of the
+      // room below it is for the towers, and it has at least this many pixels.
       const sizes = [
-        { width: 1366, height: 768, towers: 200 },
-        { width: 1280, height: 720, towers: 180 },
+        { width: 1366, height: 768, towers: 150 },
+        { width: 1280, height: 720, towers: 135 },
+        { width: 1263, height: 720, towers: 135 }, // The same screen, with a wide scroll bar at its edge.
       ];
       for (const { towers, ...size } of sizes) {
         await page.setViewportSize(size);
         const faders = await page.locator('#faders').boundingBox();
         expect(faders.y + faders.height).toBeLessThanOrEqual(size.height);
         expect((await page.locator('#view').boundingBox()).height).toBeGreaterThan(towers);
+      }
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'nothing moves away when a match begins or ends, although the key says something else then',
+    async () => {
+      const prepare = (tab) => Promise.all([undrawn(tab), ownClock(tab)]);
+      const { context, page } = await open({ calm: false, size: [390, 844], prepare });
+      await turnToPicture(page);
+      for (const width of [320, 360, 375, 390, 412, 768, 960, 1024, 1263, 1280, 1366, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 844 });
+        const places = await page.evaluate(() => {
+          const key = document.querySelector('#play');
+          return ['Play the match', 'Skip the match'].map((words) => {
+            key.textContent = words;
+            const [{ width: wide }, { top }] = [key, document.querySelector('#view')].map((box) =>
+              box.getBoundingClientRect(),
+            );
+            return `the key is ${Math.round(wide)} wide, and the towers begin at ${Math.round(top)}`;
+          });
+        });
+        expect([width, places[1]]).toEqual([width, places[0]]);
       }
       await context.close();
     },
@@ -408,15 +753,17 @@ describe.skipIf(!chrome)('the page', () => {
             const { x, y, width, height } = await fader.boundingBox();
             const spot = upright ? [x + width / 2, y + (1 - part) * height] : [x + part * width, y + height / 2];
             await page.touchscreen.tap(...spot);
-            return [Number(await fader.inputValue()), await text(page, '.band[data-band="1"] .wish b')];
+            // Only the knob takes a finger. So if this spot belongs to the fader now, the knob has come.
+            const came = await fader.evaluate((input, at) => document.elementFromPoint(...at) === input, spot);
+            return [Number(await fader.inputValue()), await text(page, '.band[data-band="1"] .wish b'), came];
           };
-          expect([size, await tap(0.99)]).toEqual([size, [11, '+11']]);
-          expect([size, await tap(0.01)]).toEqual([size, [-11, '−11']]);
-          expect([size, await tap(0.5)]).toEqual([size, [0, '0']]);
-          // Close to where the finger was, on both sides of the middle.
-          const [[above], [below]] = [await tap(0.75), await tap(0.25)];
-          expect([size, above, below]).toEqual([size, -below, below]);
-          expect(above).toBeWithin(6, 9);
+          expect([size, await tap(0.99)]).toEqual([size, [11, '+11', true]]);
+          expect([size, await tap(0.01)]).toEqual([size, [-11, '−11', true]]);
+          expect([size, await tap(0.5)]).toEqual([size, [0, '0', true]]);
+          // On both sides of the middle. In a short groove the same knob has a shorter way to its end.
+          const [[above, , up], [below, , down]] = [await tap(0.75), await tap(0.25)];
+          expect([size, above, up, down]).toEqual([size, -below, true, true]);
+          expect(above).toBeWithin(6, 10);
           await context.close();
         }),
       );
@@ -428,14 +775,17 @@ describe.skipIf(!chrome)('the page', () => {
     'without JavaScript the result and all numbers are there, and no control that would do nothing',
     async () => {
       const { context, page } = await open({ script: false });
-      expect(await text(page, '#verdict')).toBe('Illinois wins, 11 to 8.');
+      expect(await text(page, '#verdict')).toBe('Illinois wins, 11 points to 8.');
       expect(await page.locator('tbody tr').count()).toBe(10);
       expect(await page.locator('.bars:visible').count()).toBe(10);
-      expect(await page.locator('.score .side').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
+      expect(await page.locator('.score [data-school]').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
       expect(await page.locator('input:visible, button:visible, select:visible').count()).toBe(0);
+      // Nothing tells anybody to move a fader that is not there, or speaks of a picture that nobody sees.
+      expect(await page.locator('body').innerText()).not.toMatch(NOT_WITHOUT);
+      expect(await text(page, '#self-check')).toStartWith('A browser with JavaScript plays them again');
       // Playwright stops the scripts, but its Chrome still hides <noscript>. So this looks at the file.
       const html = await (await fetch(site.url)).text();
-      expect(html).toContain('Other schools and other wishes need JavaScript');
+      expect(html).toContain('Without JavaScript this page shows one match');
       // Astro drops a line break in front of a tag, and the space after a comma goes with it.
       const words = html.replaceAll(/<script.*?<\/script>/gs, '');
       expect(words.match(/[,;:.!?]<(?:a|b|i|small|span)\b.{0,50}/g)).toBeNull();
@@ -479,9 +829,11 @@ describe.skipIf(!chrome)('the page', () => {
       const { context, page } = await open({ without: '**/referee_bg*' });
       await picture(page);
       expect(await score(page)).toEqual(['8', '11']);
-      expect(await text(page, '#verdict')).toBe('Illinois wins, 11 to 8.');
+      expect(await text(page, '#verdict')).toBe('Illinois wins, 11 points to 8.');
       expect(await text(page, '#trouble')).toContain('could not load');
-      expect(await page.locator('.score .side').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
+      expect(await text(page, '#self-check')).toContain('could not play them again');
+      expect(await page.locator('body').innerText()).not.toMatch(NOT_WITHOUT);
+      expect(await page.locator('.score [data-school]').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
       expect(await page.locator('input:visible, button:visible, select:visible').count()).toBe(0);
       await context.close();
     },
@@ -526,7 +878,7 @@ describe.skipIf(!chrome)('the page', () => {
         const [first, second, desk, chosen] = [
           '.band .mark.first',
           '.band .mark.second',
-          '.bands',
+          '.plate',
           '[aria-pressed="true"]',
         ].map((name) => getComputedStyle(document.querySelector(name)));
         return {

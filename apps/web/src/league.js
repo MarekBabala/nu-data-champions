@@ -1,11 +1,11 @@
 /**
  * All 18 schools and their ten measures, read from the tables.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 10:20 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-24 10:20 CST by Marek Babala (created)
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (each school has its state, and curly apostrophes)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: turns data/ten-measures.csv into the numbers the referee compares and the words visitors read, once,
@@ -35,8 +35,9 @@ function print(text, unit) {
   return unit.startsWith('%') ? `${number}%` : number;
 }
 
-/** In the sentences of the table long numbers are written 52_676, because a comma would start a new cell. */
-export const readable = (text) => text.replace(/(?<=\d)_(?=\d{3}(?!\d))/g, ',');
+/** In the sentences of the table long numbers are written 52_676, because a comma would start a new cell. And its
+ * apostrophes are straight, while those of the page are curly. */
+export const readable = (text) => text.replace(/(?<=\d)_(?=\d{3}(?!\d))/g, ',').replaceAll("'", '’');
 
 /** Reads a table from data/. Its cells hold no commas, and a line that does stops the build. */
 function readTable(file) {
@@ -64,8 +65,9 @@ export function readNumber(text, what) {
 export function readLeague() {
   const schools = readTable('schools.csv').map((row) => {
     const [lat, lon] = ['lat', 'lon'].map((name) => readNumber(row[name], `schools.csv: ${name} of ${row.school}`));
-    if (lat === null || lon === null || !row.town) throw new Error(`schools.csv: where is ${row.school}?`);
-    return { name: row.school, town: row.town, lat, lon };
+    if (lat === null || lon === null || !row.town || !row.state)
+      throw new Error(`schools.csv: where is ${row.school}?`);
+    return { name: row.school, town: row.town, state: row.state, lat, lon };
   });
   if (schools.length !== SCHOOLS) throw new Error(`schools.csv: expected ${SCHOOLS} schools, found ${schools.length}`);
 

@@ -1,55 +1,44 @@
 /**
- * The 3D picture: the Earth far behind, the board and its towers in front.
+ * The 3D picture: the globe above, and the towers on their shelf below.
  *
- * - Version: 3.1.0 (5 edits)
+ * - Version: 4.0.0 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:20 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (a flight says how long it takes, so nothing starts too early)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (one globe, one shelf, and what rests is sharp)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
- * Purpose: puts the pieces together, points the cameras, and draws, but only while something moves. A
- * page that rests costs no battery.
+ * Purpose: puts the pieces together, points the cameras, and draws, but only while something moves. A page that rests
+ * costs no battery. On a slow computer what moves is drawn with fewer dots; what rests is always sharp.
  *
- * Inputs: the canvas, the HTML the lanes have to line up with, and orders from src/show.js. The first order is
- * `meet`: two schools, their towns, and the heights of their towers.
+ * Inputs: the canvas, the parts of the page it has to line up with, all 18 campuses, and orders from src/show.js. The
+ * first order is `meet`: two schools, their towns, and the heights of their towers.
  *
  * Outputs: the picture, and `openStage()`: the orders themselves. It watches the size of the page by itself.
  *
  * Run: loaded by src/main.js, which hands it to src/show.js
  */
-import { HalfFloatType, PerspectiveCamera, Scene, Vector2, WebGLRenderer, WebGLRenderTarget } from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { Matrix4, OrthographicCamera, Scene, WebGLRenderer } from 'three';
 import { BOARD, LANE, LANES, openBoard } from './board.js';
 import { openClock } from './clock.js';
 import { openEarth } from './earth.js';
+import { openSigns } from './signs.js';
 import { BLOCKS, openTowers, WIDE } from './towers.js';
 
-/** The same two colors as the marks on the page, so a lit tower is told apart the same way. */
-const COLORS = ['#7c6cff', '#f26b21'];
-/** The camera stands this many metres in front of the towers: far enough to keep all ten upright. */
-const AWAY = 36;
+/** The same two colors as the marks on the page, so a tower is told apart the same way. */
+const COLORS = ['#1b4fd8', '#d63d06'];
+/** We look down on the shelf a little: what lies one metre farther back is drawn this many metres higher. */
+const LEAN = 0.1;
 /** Full towers are never taller than this many metres, also when there is a lot of room. */
 const TALLEST = 8;
-/** From the middle of a beam to the name of its town, in pixels. The style sheet knows it too. */
-const BESIDE = 10;
-/** Room for two more digits: 110 points are the most a match can have. */
-const DIGITS = 16;
-/** The part of the room above the towers that belongs to the horizon and the two beams. */
-const SKY = 0.27;
-/** Dots drawn for each pixel, looks at each dot (more than one makes edges smooth), and whether light glows. A
- * slow computer moves down this list. Measured without a graphics card, in a window of 1280 by 720 pixels on a
- * sharp screen, the five steps took 429, 334, 84, 37 and 20 milliseconds for each picture. */
-const QUALITY = [
-  { sharpness: 1.5, looks: 4, glow: true },
-  { sharpness: 1, looks: 4, glow: true },
-  { sharpness: 1, looks: 0, glow: true },
-  { sharpness: 1, looks: 0, glow: false },
-  { sharpness: 0.7, looks: 0, glow: false },
-];
+/** The air above a full tower, in pixels. */
+const AIR = 8;
+/** How many dots are drawn for each pixel. While something moves, a slow computer draws half as many, and half as many
+ * again, down to this. What rests is always drawn with the most, because people look at it for longer. */
+const DOTS = { most: 2, least: 0.7 };
+/** So many seconds without any motion, and then a slow computer draws the sharp picture. Often the next motion begins at
+ * once, and that picture would have been for nothing. */
+const PAUSE = 0.3;
 
 /**
  * How long this screen shows one picture, in seconds: a sixtieth on most, a thirtieth on a phone that saves
@@ -61,139 +50,176 @@ async function measureBeat() {
   return Math.min(...times.slice(1).map((time, i) => time - times[i])) / 1000;
 }
 
-export async function openStage({ canvas, view, bands, calm }) {
-  const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  const [earth, beat] = await Promise.all([openEarth({ colors: COLORS }), measureBeat()]);
+/** Looks at the towers straight from the front, and at the shelf a little from above. Near and far things look equally
+ * large, so all towers have one scale, and the lanes run straight down into the columns of the page. */
+function openCamera() {
+  const camera = new OrthographicCamera();
+  camera.near = -50;
+  camera.far = 50;
+  return {
+    camera,
+    /** `metre` is its length in pixels. The point 0, 0, 0 comes to stand at `x` and `y`. */
+    aim({ width, height, metre, x, y }) {
+      Object.assign(camera, {
+        left: -x / metre,
+        right: (width - x) / metre,
+        top: y / metre,
+        bottom: (y - height) / metre,
+      });
+      camera.updateProjectionMatrix();
+      const leaning = new Matrix4().set(1, 0, 0, 0, 0, 1, -LEAN, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+      camera.projectionMatrix.multiply(leaning);
+    },
+  };
+}
+
+export async function openStage({ canvas, globe, view, bands, campuses, calm }) {
+  const renderer = new WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    stencil: true,
+    preserveDrawingBuffer: true, // What is not drawn anew stays as it is.
+    powerPreference: 'high-performance',
+  });
+  renderer.autoClear = false;
+  /** What the graphics card has to know before the first picture, and forgets when it is taken away from the page: each of
+   * the two scenes keeps to its own part of the picture, and where nothing is drawn the page itself is seen. */
+  function instruct() {
+    renderer.setScissorTest(true);
+    renderer.setClearColor(0x000000, 0);
+  }
+  instruct();
+  const [earth, beat] = await Promise.all([openEarth({ campuses }), measureBeat()]);
   const board = openBoard();
   const towers = openTowers({ colors: COLORS });
   const clock = openClock();
   const nearby = new Scene();
   nearby.add(board.mesh, towers.group);
-  const camera = new PerspectiveCamera(20, 1, 1, 200);
+  const front = openCamera();
+  const signs = openSigns(canvas);
 
-  // First the Earth, then the board over it, then the glow of everything bright.
-  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, { type: HalfFloatType }));
-  const behind = new RenderPass(earth.scene, earth.camera);
-  const before = new RenderPass(nearby, camera);
-  before.clear = false;
-  before.clearDepth = true;
-  const glow = new UnrealBloomPass(new Vector2(1, 1), 0.4, 0.5, 0.22);
-  for (const pass of [behind, before, glow, new OutputPass()]) composer.addPass(pass);
-
-  const signs = COLORS.map((_, side) => {
-    const sign = document.createElement('span');
-    sign.className = `town ${side === 0 ? 'left' : 'right'}`;
-    sign.setAttribute('aria-hidden', 'true');
-    sign.append('', document.createElement('b'));
-    canvas.after(sign);
-    return sign;
-  });
-
-  let quality = 0;
+  let dots = DOTS.most; // for each pixel now, if this screen has that many
+  let pace = DOTS.most; // and how many of them come quickly enough while something moves
   let met = false; // Two schools have met, so there is something to draw.
   let built = 0; // how tall a full tower is, or 0 when all of them have to be built anew
-  let rebuilt = () => {};
+  let breakOff = () => {}; // ends the story that is being told
+  let settled = false; // The globe is drawn as it is now,
+  let marked = false; // and its two signs say what they have to.
+  /** Where things are in the picture, in pixels from its upper left corner. */
+  let size = { width: 1, height: 1 };
+  let room = { left: 0, top: 0, width: 1, height: 1 };
+  let shelf = 0;
 
   /** Lines the lanes up with the columns of the mixer, whatever the size of the window. True if that took
    * new towers. */
   function layout() {
-    const [frame, room] = [canvas.parentElement.getBoundingClientRect(), view.getBoundingClientRect()];
+    const frame = canvas.parentElement.getBoundingClientRect();
+    const spot = (element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      return { left: left - frame.left, top: top - frame.top, width, height };
+    };
+    room = spot(globe);
+    const place = spot(view);
+    shelf = place.top;
     // Whole pixels only: a picture that is stretched by half a pixel looks soft. And at least one, for a page
     // that has no room yet.
-    const [width, height] = [frame.width, room.bottom - frame.top].map((size) => Math.max(1, Math.round(size)));
-    const middles = bands.map((band) => {
-      const { left, width: wide } = band.getBoundingClientRect();
-      return left + wide / 2 - frame.left;
-    });
+    const [width, height] = [frame.width, place.top + place.height].map((long) => Math.max(1, Math.round(long)));
+    size = { width, height };
+    const middles = bands.map(spot).map((band) => band.left + band.width / 2);
     // On a phone the faders are a list. Then the lanes simply share the width.
     const listed = middles.at(-1) - middles[0] < width / 2;
     const lane = listed ? (width * 0.96) / LANES : (middles.at(-1) - middles[0]) / (LANES - 1);
-    const middle = listed ? width / 2 : (middles[0] + middles.at(-1)) / 2;
-    const metre = lane / LANE; // in pixels, in the middle of a tower
+    const metre = lane / LANE; // in pixels
 
-    // All heights are measured at the front of the towers, which is a little nearer and so a little larger.
-    const metreInFront = (metre * AWAY) / (AWAY - WIDE / 2);
-    // The eye is 2.5 metres above a full tower, and the front of the board just touches the bottom.
-    const near = (AWAY - WIDE / 2) / (AWAY - BOARD.depth / 2) - 1;
-    const tallest = Math.min(TALLEST, ((room.height * (1 - SKY) - 6) / metreInFront - 2.5 * near) / (1 + near));
-    // A block and the gap below it take whole dots of the screen. Otherwise the thin gaps blur.
-    const dots = Math.min(devicePixelRatio, QUALITY[quality].sharpness); // for each pixel
-    const dot = 1 / (metreInFront * dots); // in metres
-    const step = Math.max(2, Math.floor(tallest / dot / BLOCKS)) * dot;
+    // A block and the gap below it take whole dots of the screen, and the towers stand on a whole one. Otherwise the
+    // thin gaps blur. This counts for the sharp picture, the one that rests.
+    const dot = 1 / sharpness(DOTS.most); // in pixels
+    const [before, lid] = [(BOARD.depth - WIDE) / 2, WIDE].map((deep) => deep * LEAN * metre);
+    const tallest = Math.min(TALLEST * metre, place.height - before - lid - AIR);
+    const step = Math.max(2, Math.floor(tallest / BLOCKS / dot)) * dot;
     const gap = Math.max(1, Math.round((step / dot) * 0.2)) * dot;
-    const full = step * BLOCKS;
-    const eye = full + 2.5;
-    const floor = Math.round((height - 6 - eye * metreInFront * near) * dots) / dots;
+    const foot = Math.floor((height - before) / dot) * dot;
+    front.aim({
+      width,
+      height,
+      metre,
+      x: listed ? width / 2 : (middles[0] + middles.at(-1)) / 2,
+      y: foot - (WIDE / 2) * LEAN * metre,
+    });
 
-    camera.position.set(0, eye, AWAY);
-    camera.fov = (2 * Math.atan(height / 2 / (AWAY * metre)) * 180) / Math.PI;
-    camera.aspect = width / height;
-    // Shifts the picture instead of tilting the camera, so that upright things stay upright.
-    camera.setViewOffset(width, height, width / 2 - middle, height / 2 + eye * metreInFront - floor, width, height);
-    camera.updateProjectionMatrix();
-
-    const ground = floor - full * metreInFront - 3;
-    // The names stand on the outer sides of the beams, so the beams make room for the longer name.
-    const name = Math.max(...signs.map((sign) => sign.offsetWidth));
-    const apart = Math.max(2 * BESIDE, width - 2 * (name + DIGITS + BESIDE + 4));
-    earth.frame({ width, height, ground, tall: ground - (room.top - frame.top) - 4, apart });
+    earth.frame({ width, height, room });
     renderer.setSize(width, height);
-    composer.setSize(width, height);
-    setQuality();
-    if (Math.abs(full - built) < 0.01) return false;
-    towers.build(step, gap);
+    sharpen();
+    const full = (step * BLOCKS) / metre;
+    if (Math.abs(full - built) < 0.001) return false;
+    towers.build(step / metre, gap / metre);
     built = full;
     return true;
   }
 
-  function setQuality() {
-    const { sharpness, looks, glow: glowing } = QUALITY[quality];
-    const dots = Math.min(devicePixelRatio, sharpness);
-    for (const sheet of [composer.renderTarget1, composer.renderTarget2]) {
-      if (sheet.samples === looks) continue;
-      sheet.samples = looks;
-      sheet.dispose(); // The next picture makes a new one.
-    }
-    renderer.setPixelRatio(dots);
-    composer.setPixelRatio(dots);
-    earth.setDots(dots);
-    glow.enabled = glowing;
-  }
+  const sharpness = (many = dots) => Math.min(devicePixelRatio, many);
 
-  function placeSigns() {
-    signs.forEach((sign, side) => {
-      const spot = earth.spot(side);
-      sign.hidden = !spot;
-      if (spot) {
-        sign.style.left = `${spot[0] * 100}%`;
-        sign.style.top = `${spot[1] * canvas.clientHeight}px`;
-      }
-    });
+  function sharpen() {
+    renderer.setPixelRatio(sharpness());
+    earth.setDots(sharpness());
+    settled = false;
   }
 
   let running = false;
+  let turned = false; // The globe turned in the last picture.
   let last = null; // when the last picture was drawn, or null after a rest
-  let slow = 0;
-  let tired = false;
+  let rested = 0; // for how many seconds nothing has moved
+  let [late, slow] = [0, 0]; // how many seconds went into slow pictures lately, and how many pictures that were
+  let grounded = false; // This computer is too slow for a flight. The globe jumps to its place.
+  let tired = false; // It is too slow for anything that moves.
 
   /** Too many slow pictures in a row? Then draw simpler ones, and in the end none that move. */
-  function watchSpeed(seconds) {
+  function watchSpeed(seconds, turning) {
     const limit = Math.max(1 / 40, 1.5 * beat);
-    slow = seconds > limit ? slow + 1 : Math.max(0, slow - 2);
-    if (slow < 40) return;
-    slow = 0;
-    if (quality < QUALITY.length - 1) {
-      quality += 1;
-      setQuality();
-    } else if (seconds > 2 * limit) {
+    if (seconds > limit) {
+      // One long pause says little about a computer, so it counts for a quarter of a second at most.
+      late += Math.min(seconds, 0.25);
+      slow += 1;
+    } else late = Math.max(0, late - 2 * seconds);
+    if (late === 0) slow = 0;
+    if (late < 1) return;
+    const each = late / slow;
+    [late, slow] = [0, 0];
+    const fewer = sharpness(pace) * Math.SQRT1_2;
+    if (fewer >= DOTS.least) pace = fewer;
+    else if (each > 2 * limit && turning) {
+      // The turning globe is most of the work. Towers may still be able to fall without it.
+      grounded = true;
+      earth.land();
+    } else if (each > 2 * limit && !tired) {
       tired = true;
       document.documentElement.dataset.picture = 'still';
+      queueMicrotask(breakOff); // After this picture. What it sets in motion needs the next one.
     }
   }
 
-  function paint(seconds) {
-    composer.render(seconds);
-    placeSigns();
+  /** Draws one of the two scenes into its own part of the picture, from `top` down to `bottom`, and nothing else. */
+  function paintPart(scene, camera, top, bottom) {
+    renderer.setScissor(0, size.height - bottom, size.width, bottom - top);
+    renderer.clear();
+    renderer.render(scene, camera);
+  }
+
+  /** The globe is in the upper part of the picture, the towers are in the lower one. What lies between them stays clear,
+   * and so does the ground behind the towers: there the page itself is seen. */
+  function paint() {
+    paintPart(nearby, front.camera, shelf, size.height);
+    // The globe is most of the work, and it rests while a fader moves or a tower falls. The signs ask the page how wide
+    // their names are. So neither is done for nothing.
+    if (!settled) paintPart(earth.scene, earth.camera, 0, room.top + room.height);
+    if (!settled || !marked) {
+      signs.place(
+        [0, 1].map((side) => earth.spot(side)),
+        { width: size.width, height: room.height },
+      );
+    }
+    [settled, marked] = [true, true];
   }
 
   function draw(now) {
@@ -202,11 +228,24 @@ export async function openStage({ canvas, view, bands, calm }) {
     // After a pause, for example in another tab, the story goes on where it was.
     const seconds = Math.min(passed, 0.1);
     clock.advance(seconds);
-    // For visitors who ask for less motion everything arrives at once.
-    const moves = [earth.advance(seconds, calm()), towers.advance(calm() ? 10 : seconds)];
-    paint(seconds);
-    watchSpeed(passed);
-    running = moves.includes(true) || clock.waiting;
+    // For visitors who ask for less motion everything arrives at once, and so it does on a computer that is too slow.
+    const still = calm() || tired;
+    const [turning, moving] = [earth, towers].map((part) => part.advance(still ? 10 : seconds));
+    if (turning) settled = false;
+    watchSpeed(passed, turning);
+    // Once the globe rests, a slow computer may try sharper pictures again, now of the towers alone.
+    if (turned && !turning) pace = DOTS.most;
+    turned = turning;
+    const busy = turning || moving || clock.waiting;
+    rested = busy ? 0 : rested + seconds;
+    const simple = pace < DOTS.most && rested < PAUSE && !still;
+    running = busy || simple;
+    const wanted = simple ? pace : DOTS.most;
+    if (dots !== wanted) {
+      dots = wanted;
+      sharpen(); // A picture of another sharpness begins empty, so this comes before the drawing.
+    }
+    paint();
     if (running) requestAnimationFrame(draw);
     else last = null;
   }
@@ -220,14 +259,21 @@ export async function openStage({ canvas, view, bands, calm }) {
   /** Fits the picture to the page again, and draws it at once, so that it is never empty in between. */
   function refit() {
     if (!met) return;
-    if (layout()) rebuilt();
-    paint(0);
-    wake();
+    if (layout()) breakOff();
+    paint();
   }
 
+  /** Are the towers in sight, nearly all of them, or as much of them as the window can hold? On a phone the bar with the
+   * score stays at the upper edge, and the page keeps that strip free when it scrolls to something. */
+  function inSight() {
+    const { top, bottom } = view.getBoundingClientRect();
+    const taken = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    return Math.min(bottom, innerHeight) - Math.max(top, taken) > 0.9 * Math.min(bottom - top, innerHeight - taken);
+  }
+
+  // Also the box around all of it: when something above the globe grows, the globe moves and keeps its own size.
   const watcher = new ResizeObserver(refit);
-  watcher.observe(view);
-  watcher.observe(bands[0]);
+  for (const part of [canvas.parentElement, globe, view, bands[0]]) watcher.observe(part);
   // On another screen a window can keep its size and still have other pixels.
   (function watchPixels() {
     const same = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
@@ -237,17 +283,17 @@ export async function openStage({ canvas, view, bands, calm }) {
     };
     same.addEventListener('change', changed, { once: true });
   })();
-  // The graphics card can be taken away from a page and given back. Then everything is drawn anew.
-  canvas.addEventListener('webglcontextrestored', refit);
+  // The graphics card can be taken away from a page and given back. Then everything has to be drawn anew.
+  canvas.addEventListener('webglcontextrestored', () => {
+    instruct();
+    settled = false;
+    if (met) paint();
+  });
 
   return {
     /** Two schools take the stage: their numbers become towers, and their towns the end of the next flight. */
     meet({ schools, towns, measures }) {
-      // Two schools of one city go by their own names.
-      const same = towns[0].town === towns[1].town;
-      signs.forEach((sign, side) => {
-        sign.firstChild.data = `${same ? schools[side] : towns[side].town} `;
-      });
+      signs.meet({ schools, towns });
       towers.meet(measures.map(({ heights }) => heights));
       earth.meet(towns);
       met = true;
@@ -256,14 +302,26 @@ export async function openStage({ canvas, view, bands, calm }) {
       wake();
     },
     prepare: towers.prepare,
-    /** Tells the show when all towers are new ones, because the page has another size. */
-    onRebuild(tell) {
-      rebuilt = tell;
+    /** Tells the show when its story has to end at once: all towers are new ones, because the page has another size, or
+     * this computer is too slow for it. */
+    onBreak(tell) {
+      breakOff = tell;
     },
     /** Waits in the time of the picture, not in the time on the wall. */
     wait(seconds, signal) {
       wake();
       return clock.wait(seconds, signal);
+    },
+    inSight,
+    /** Waits until somebody scrolls to the towers, but not for a match that was called off. */
+    comeInSight(signal) {
+      const seen = new AbortController();
+      const until = AbortSignal.any([signal, seen.signal]);
+      return new Promise((done) => {
+        until.addEventListener('abort', done, { once: true });
+        const look = () => inSight() && seen.abort();
+        for (const event of ['scroll', 'resize']) addEventListener(event, look, { passive: true, signal: until });
+      });
     },
     /** True once even the simplest picture was too slow. From then on nothing should fall or fly. */
     get tired() {
@@ -271,21 +329,22 @@ export async function openStage({ canvas, view, bands, calm }) {
     },
     /** Sets off to the two towns. Says after how many seconds the match may begin. */
     fly() {
-      const seconds = earth.fly();
+      settled = false;
       wake();
-      return seconds;
+      if (!grounded) return earth.fly();
+      earth.land();
+      return 0;
     },
     land() {
       earth.land();
+      settled = false;
       wake();
     },
     /** What the picture says without any story: which lanes are in play, and who has how many points. */
     show(mix, score) {
       board.play(mix);
-      earth.share(score);
-      signs.forEach((sign, side) => {
-        sign.lastChild.textContent = score[side];
-      });
+      signs.show(score);
+      marked = false;
       wake();
     },
     light(lane, levels) {

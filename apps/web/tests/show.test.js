@@ -1,11 +1,11 @@
 /**
  * Checks the order of events in a match, on a stage that only takes notes.
  *
- * - Version: 1.1.0 (2 edits)
+ * - Version: 1.2.0 (3 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 10:43 CST by Marek Babala (two other schools come in the middle of a match)
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (every fall is as silly as the dial says)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words (rules VIZ-1 and VIZ-3). So the right side falls, once,
@@ -33,17 +33,29 @@ const RESULT = {
 function open({ calm = false } = {}) {
   const clock = openClock();
   const wishes = { calm };
-  let rebuilt = () => {};
+  let breakOff = () => {};
   const stage = {
     falls: [], // everything that ever fell, in order
+    dials: [], // and how silly each of these falls was meant to be
     lying: new Set(), // the lanes in which something lies now
     lights: new Map(),
     tired: false,
     wait: clock.wait,
     prepare: async () => {},
+    seen: true, // The towers are in sight.
+    inSight: () => stage.seen,
+    comeInSight: (signal) =>
+      new Promise((done) => {
+        stage.scrollTo = () => {
+          stage.seen = true;
+          done();
+        };
+        signal.addEventListener('abort', done);
+      }),
     light: (lane, levels) => stage.lights.set(lane, levels),
-    knockOver(lane, side) {
+    knockOver(lane, side, goat) {
       stage.falls.push([lane, side]);
+      stage.dials.push(goat);
       stage.lying.add(lane);
     },
     standUp: (lane) => stage.lying.delete(lane),
@@ -51,8 +63,8 @@ function open({ calm = false } = {}) {
     meet: () => stage.lying.clear(), // All towers are new ones.
     fly: () => 4.2,
     land() {},
-    onRebuild(tell) {
-      rebuilt = tell;
+    onBreak(tell) {
+      breakOff = tell;
     },
   };
   const show = openShow({ stage, lanes: 10, calm: () => wishes.calm, onPlaying() {} });
@@ -63,7 +75,7 @@ function open({ calm = false } = {}) {
       await new Promise(setImmediate);
     }
   };
-  return { show, stage, wishes, pass, rebuild: () => rebuilt() };
+  return { show, stage, wishes, pass, breakOff: () => breakOff() };
 }
 
 /** Which side of a lane shines brighter: the first (0), the second (1), or neither (null). */
@@ -88,6 +100,55 @@ test('in a match the side that does not take a measure falls once, the small one
   expect([6, 7, 8, 9, 0].map((lane) => brighter(stage, lane))).toEqual([SECOND, FIRST, FIRST, FIRST, null]);
 });
 
+test('whoever takes the points of a measure has the full color, and nobody else', () => {
+  const { show, stage } = open({ calm: true });
+  // The fader of lane 5 is up, but nobody takes its points: the numbers are equal, or one of them is missing.
+  show.meet({}, { ...RESULT, mix: RESULT.mix.with(5, 9) });
+  const pale = stage.lights.get(0)[0];
+  expect(pale).toBeLessThan(0.5);
+  expect([0, 5, 6, 7].map((lane) => stage.lights.get(lane))).toEqual([
+    [pale, pale],
+    [pale, pale],
+    [pale, 1],
+    [1, pale],
+  ]);
+});
+
+test('nothing falls where nobody can see it: a match waits until the towers are in sight', async () => {
+  const { show, stage, pass } = open();
+  stage.seen = false;
+  show.meet({}, RESULT);
+  await pass(8);
+  expect([show.playing, stage.falls]).toEqual([false, []]); // There is nothing to skip either.
+  expect(brighter(stage, 6)).toBeNull(); // Who takes a lane is not told yet.
+  stage.scrollTo();
+  await pass(0.1);
+  expect(show.playing).toBe(true); // The flight is over, so it begins at once.
+  await pass(12);
+  expect(stage.falls).toHaveLength(4);
+  expect(show.playing).toBe(false);
+
+  // Whoever does something else in the meantime does not get the match from before.
+  for (const [name, doIt, lane] of [
+    ['a fader', () => show.move(7, RESULT), 7],
+    ['two other schools', () => show.meet({}, RESULT), null],
+    ['no motion', () => show.skip(), null],
+  ]) {
+    stage.seen = false;
+    show.play(RESULT);
+    const old = stage.scrollTo;
+    await pass(1);
+    const before = stage.falls.length;
+    doIt();
+    await pass(0.1);
+    old();
+    stage.seen = false;
+    await pass(12);
+    expect([name, stage.falls.slice(before).map(([at]) => at)]).toEqual([name, lane === null ? [] : [lane]]);
+    expect([name, show.playing, stage.lying.size]).toEqual([name, false, 0]);
+  }
+});
+
 test('while no picture is drawn, the story waits', async () => {
   const { show, stage, pass } = open();
   show.play(RESULT);
@@ -102,9 +163,13 @@ test('while no picture is drawn, the story waits', async () => {
 test('whatever calls a match off, nothing stays on the board and nothing falls afterwards', async () => {
   for (const callOff of [
     ({ show }) => show.skip(),
-    ({ rebuild, stage }) => {
+    ({ breakOff, stage }) => {
       stage.lying.clear(); // The window has a new size, and all towers are new.
-      rebuild();
+      breakOff();
+    },
+    ({ breakOff, stage }) => {
+      stage.tired = true; // This computer is too slow for a match.
+      breakOff();
     },
     ({ show, wishes }) => {
       wishes.calm = true; // Somebody asks for less motion in the middle of a match.
@@ -123,6 +188,17 @@ test('whatever calls a match off, nothing stays on the board and nothing falls a
     expect(all.show.playing).toBe(false);
     expect(brighter(all.stage, 6)).toBe(SECOND);
   }
+});
+
+test('every fall is as silly as the dial says at that moment', async () => {
+  const { show, stage, pass } = open();
+  show.setGoat(7);
+  show.play(RESULT);
+  await pass(12);
+  show.setGoat(11);
+  show.move(7, RESULT);
+  await pass(6);
+  expect(stage.dials).toEqual([7, 7, 7, 7, 11]);
 });
 
 test('nothing falls at goat 0, for those who ask for less motion, or on a tired computer, but the lights tell', async () => {

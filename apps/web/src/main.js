@@ -1,12 +1,12 @@
 /**
  * Makes the page answer: every move of a fader, and every choice of a school, is judged again at once.
  *
- * - Version: 1.3.1 (6 edits)
+ * - Version: 1.4.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:15 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 12:04 CST by Marek Babala (a school that was picked stands, whatever key comes next)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (says what to do first, and Play waits for the towers)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: connects the two schools and the ten faders to the referee, and the referee's answers to the words, the
  * table and the 3D picture. It works in that order: words first, and the picture only if this browser can draw it.
@@ -19,10 +19,12 @@
  * Run: loaded by src/pages/index.astro
  */
 import { openReferee } from './engines/referee.js';
-import { allPairs, pickMatch } from './match.js';
+import { allPairs, lieDown, pickMatch } from './match.js';
 import refereeUrl from './wasm/referee/referee_bg.wasm?url';
 import {
   crowd,
+  home,
+  outOf100,
   PRESETS,
   position,
   proud,
@@ -32,6 +34,7 @@ import {
   spoken,
   sum,
   taken,
+  taker,
   tippingPoint,
   title,
   verdict,
@@ -59,7 +62,8 @@ const bands = league.measures.map((_, band) => {
     fader: box.querySelector('input'),
     position: [box.querySelector('.wish b'), row.querySelector('[data-cell="fader"]')],
     wish: box.querySelector('.wish span'),
-    taken: [box.querySelector('.taken'), row.querySelector('[data-cell="taken"]')],
+    taker: box.querySelector('.taken'),
+    taken: row.querySelector('[data-cell="taken"]'),
     bars: [...box.querySelectorAll('.bars rect')],
     values: SIDES.map((which) => [box, row].map((part) => part.querySelector(`[data-value="${which}"]`))),
     sources: SIDES.map((which) => row.querySelector(`[data-source="${which}"]`).children),
@@ -68,6 +72,7 @@ const bands = league.measures.map((_, band) => {
 const sides = SIDES.map((which) => ({
   menu: find(`[data-choose="${which}"]`),
   names: findAll(`[data-school="${which}"]`),
+  home: find(`[data-home="${which}"]`),
   scores: findAll(`[data-score="${which}"]`),
   sum: find(`[data-sum="${which}"]`),
 }));
@@ -75,20 +80,18 @@ const presets = findAll('[data-preset]');
 const play = find('#play');
 const playWords = play.textContent;
 const goat = find('#goat');
+const goatWords = find('#goat-says').textContent;
+/** The million random matches: a groove with a key in it, and room for the answer. */
+const chance = {
+  box: find('#chance'),
+  key: find('#ask-crowd'),
+  parts: [...find('#crowd-bar').children],
+  answer: find('#crowd'),
+};
 
 /** Changes a text only when it is a new one, so that a screen reader does not repeat itself. */
 function say(element, text) {
   if (element.textContent !== text) element.textContent = text;
-}
-
-/** Fills the groove of a fader between its zero and where it stands. */
-function fillGroove(fader) {
-  const [low, high] = [Number(fader.min), Number(fader.max)];
-  const part = (value) => (value - low) / (high - low);
-  const [zero, now] = [part(0), part(Number(fader.value))];
-  // One that only goes up is filled from the very end of its groove: a start before 0 does that.
-  fader.style.setProperty('--low', zero === 0 && now > 0 ? -1 : Math.min(zero, now));
-  fader.style.setProperty('--high', Math.max(zero, now));
 }
 
 /**
@@ -127,9 +130,10 @@ function letFingersTap(fader) {
 /** Writes down everything that belongs to the two schools and not to the wishes: names, numbers and sources. */
 function introduce(referee) {
   document.title = title(match);
-  sides.forEach(({ menu, names }, i) => {
-    menu.value = match.pair[i];
-    for (const name of names) say(name, match.schools[i]);
+  sides.forEach((texts, i) => {
+    texts.menu.value = match.pair[i];
+    for (const name of texts.names) say(name, match.schools[i]);
+    say(texts.home, home(match.towns[i]));
   });
   match.measures.forEach(({ printed, heights, sources }, band) => {
     const { bars, values, sources: lines } = bands[band];
@@ -139,9 +143,9 @@ function introduce(referee) {
       link.href = sources[i].url;
       say(link, sourceName(match.schools[i], sources[i]));
       say(more, sourceMore(sources[i]));
-      // The groove of a bar, and then the bar. Without a number there is neither.
-      bars[2 * i].setAttribute('width', height === null ? 0 : 100);
-      bars[2 * i + 1].setAttribute('width', 100 * height);
+      lieDown(height).forEach((part, k) => {
+        for (const [name, value] of Object.entries(part)) bars[3 * i + k].setAttribute(name, value);
+      });
     });
   });
   presets.forEach((button, i) => {
@@ -150,9 +154,19 @@ function introduce(referee) {
     mark.className = `mark ${side(score[0] - score[1])}`;
     say(words, winner(match, score));
   });
-  // What the crowd said was about two other schools.
-  say(find('#crowd'), '');
-  find('#crowd-bar').hidden = true;
+  find('#silent').hidden = !match.measures.some(({ silent }) => silent);
+  // What came out of the random matches was about two other schools.
+  fillGroove('no');
+}
+
+/** Fills the groove with what the random matches say so far: the first school from the left, the second from the right,
+ * and the draws in between. `asked` says whether the key still lies in it. Names and answer follow at the end. */
+function fillGroove(asked, [first, second, draws] = [0, 0, 0]) {
+  chance.box.dataset.asked = asked;
+  [first, draws, second].forEach((count, i) => {
+    chance.parts[i].style.flexGrow = count;
+  });
+  for (const text of [chance.answer, ...chance.parts.flatMap((part) => [...part.children])]) say(text, '');
 }
 
 /** Asks the referee about the ten faders as they stand now, and writes down the answer. */
@@ -161,12 +175,13 @@ function judge(referee) {
   const { gains, score } = referee.play(match.pair, mix);
   bands.forEach(({ fader, ...texts }, band) => {
     const measure = match.measures[band];
-    fillGroove(fader);
     fader.setAttribute('aria-valuetext', spoken(match, measure, mix[band], gains[band]));
     for (const text of texts.position) say(text, position(mix[band]));
-    for (const text of texts.taken) say(text, taken(match, measure, mix[band], gains[band]));
+    say(texts.taker, taker(match, measure, mix[band], gains[band]));
+    say(texts.taken, taken(match, measure, mix[band], gains[band]));
     say(texts.wish, wish(measure, mix[band]));
     texts.box.dataset.winner = side(gains[band]);
+    texts.box.dataset.wish = mix[band] === 0 ? 'none' : 'some';
   });
   sides.forEach((texts, i) => {
     for (const text of texts.scores) say(text, `${score[i]}`);
@@ -174,7 +189,7 @@ function judge(referee) {
   });
   say(find('#verdict'), verdict(match, score, mix));
   say(find('#tipping'), tippingPoint(match, mix, referee.tippingPoint(match.pair, mix), score));
-  say(find('#proud'), proud(match, score));
+  say(find('#proud'), proud(match, gains, score));
   presets.forEach((button, i) => {
     button.setAttribute('aria-pressed', `${PRESETS[i].mix.every((fader, band) => fader === mix[band])}`);
   });
@@ -198,13 +213,9 @@ function checkItself(referee) {
 async function askTheCrowd(referee) {
   const mine = match;
   const wins = [0, 0, 0];
-  const bar = find('#crowd-bar');
-  const [first, draws, second] = bar.children;
+  const begun = performance.now();
   let asked = 0;
   let slice = 10_000;
-  let working = 0;
-  say(find('#crowd'), '');
-  bar.hidden = false;
   while (asked < CROWD) {
     const count = Math.min(slice, CROWD - asked);
     const start = performance.now();
@@ -212,17 +223,20 @@ async function askTheCrowd(referee) {
       wins[i] += won;
     });
     const took = performance.now() - start;
-    working += took;
     asked += count;
     // Rule WEB-3: half a frame at most, on a fast computer and on a slow phone.
     slice = Math.max(1000, Math.round((count * 6) / Math.max(took, 0.5)));
-    [first, second, draws].forEach((part, i) => {
-      part.style.flexGrow = wins[i];
-    });
+    fillGroove('yes', wins);
     await new Promise(requestAnimationFrame);
     if (match !== mine) return;
   }
-  say(find('#crowd'), crowd(mine, wins, CROWD, Math.max(working / 1000, 0.01).toFixed(2)));
+  const [first, , second] = chance.parts;
+  outOf100(wins, CROWD).forEach((won, i) => {
+    const part = [first, second][i];
+    say(part.querySelector('b'), `${won}`);
+    say(part.querySelector('span'), mine.schools[i]);
+  });
+  say(chance.answer, crowd(mine, wins, CROWD, ((performance.now() - begun) / 1000).toFixed(2)));
 }
 
 /** Loads the 3D picture once the words are there. Without it, everything else still works. */
@@ -230,15 +244,17 @@ async function openPicture() {
   const [{ openShow }, { openStage }] = await Promise.all([import('./show.js'), import('./stage/stage.js')]);
   const stage = await openStage({
     canvas: find('#stage'),
+    globe: find('#globe'),
     view: find('#view'),
     bands: bands.map(({ box }) => box),
+    campuses: league.schools,
     calm: () => calm.matches,
   });
   return openShow({
     stage,
     lanes: bands.length,
     calm: () => calm.matches,
-    onPlaying: (playing) => say(play, playing ? 'Skip' : playWords),
+    onPlaying: (playing) => say(play, playing ? 'Skip the match' : playWords),
   });
 }
 
@@ -258,8 +274,9 @@ async function start() {
   } catch (problem) {
     // What is on the page was worked out when it was built, so it stays true. Only nothing can be changed.
     console.error(problem);
+    say(find('#self-check'), 'This browser could not load that program, so it could not play them again.');
     switchOff(
-      `This is the match for a visitor whose wish is “${PRESETS[0].name}”. For other schools and other wishes this browser would need the program that decides who wins, and it could not load it.`,
+      `This is the match for the wish “${PRESETS[0].name}”. Other schools and other wishes need the program that works out who wins, and this browser could not load it.`,
     );
     return;
   }
@@ -268,17 +285,17 @@ async function start() {
     // Then no result can be trusted, the ones on the page included.
     for (const text of sides.flatMap(({ scores }) => scores)) say(text, '–');
     for (const text of [...sides.map((texts) => texts.sum), find('#tipping'), find('#proud')]) say(text, '');
-    for (const text of bands.flatMap((band) => band.taken)) say(text, '–');
-    say(find('#verdict'), 'No result: this browser works out other results than we did when we built the page.');
-    say(find('#self-check'), 'The check of the examples failed in this browser, so the page shows no result.');
+    for (const text of bands.flatMap(({ taker, taken }) => [taker, taken])) say(text, '–');
+    say(find('#verdict'), 'No result: this browser works out other results than we did when the page was built.');
+    say(find('#self-check'), 'In your browser some of them ended in another way, so the page shows no result.');
     switchOff(
-      'The faders are put away. The numbers of the two schools are not touched by this, and in the table below.',
+      'The faders are switched off. The numbers of the two schools are still right, here and in the table below.',
     );
     return;
   }
   say(
     find('#self-check'),
-    `The program that decides who wins worked out the ${PRESETS.length} examples for every two schools when this page was built, and again just now in your browser. All ${checked} results agree. Nothing you do here leaves your computer.`,
+    `Your browser has just played them again, and all ${checked} results agree. Nothing you do here leaves your computer.`,
   );
 
   let now = judge(referee);
@@ -324,10 +341,17 @@ async function start() {
       show?.play(now);
     });
   });
-  play.addEventListener('click', () => (show?.playing ? show.skip() : show?.play(now)));
+  play.addEventListener('click', ({ detail }) => {
+    // A double click counts once. Its second half would call off what the first one began.
+    if (detail > 1) return;
+    if (show.playing) return show.skip();
+    // On a phone the towers may still lie below the edge of the window.
+    find('#view').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    show.play(now);
+  });
   const setGoat = () => {
-    fillGroove(goat);
     say(find('#goat-now'), goat.value);
+    say(find('#goat-says'), goat.value === '0' ? 'nothing falls at 0' : goatWords);
     show?.setGoat(Number(goat.value));
   };
   goat.addEventListener('input', setGoat);
@@ -337,7 +361,7 @@ async function start() {
   }
 
   let busy = null; // the match the crowd is being asked about
-  find('#ask-crowd').addEventListener('click', async () => {
+  chance.key.addEventListener('click', async () => {
     const mine = match;
     if (busy === mine) return;
     busy = mine;

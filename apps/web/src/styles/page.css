@@ -1,40 +1,99 @@
 /**
- * How the page looks: a mixing desk at night.
+ * How the page looks: a silver stereo of the 1990s in front of the Earth by day.
  *
- * - Version: 1.4.0 (6 edits)
+ * - Version: 2.0.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 11:38 CST by Marek Babala (room for spread letters, and arrows that show in high contrast)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (silver metal, one narrow typeface, no glow)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
- * Purpose: colors, type and layout. The ten columns of the mixer decide where the ten lanes of the 3D
- * scene stand, not the other way round.
+ * Purpose: colors, type and layout. The ten columns of the mixer decide where the ten lanes of the 3D scene stand, not
+ * the other way round.
  *
- * Inputs: the HTML of src/pages/index.astro. main.js sets --low and --high on each fader, from 0 to 1.
+ * Inputs: the HTML of src/pages/index.astro. For each sign on the globe src/stage/signs.js sets --tall, the length of its
+ * pole, and --aside, how far its name is moved to the side.
  *
  * Outputs: the look of the page.
  *
  * Run: loaded by src/pages/index.astro
  */
-:root {
-  --night: #05060b;
-  --panel: rgb(10 13 24 / 0.86);
-  --line: rgb(150 170 210 / 0.22);
-  --ink: #eef2fa;
-  --ink-soft: #b3bdd1;
-  --ink-quiet: #93a0b8;
-  /* The two sides. Checked: far apart for every kind of color vision, and 3:1 or more on the night. */
-  --first: #7c6cff;
-  --second: #f26b21;
-  /* Everything that is the visitor's own doing. */
-  --you: #a5ecff;
+/* Until our typeface has come, one that the visitor has already stands in for it: Arial, or a twin of it. That one has no
+ * narrow letters. So where ours are narrow it is drawn smaller, by as much as it is too wide. Then every line breaks where
+ * it will break in the end, and nothing jumps when ours arrives (rule WEB-6). */
+@font-face {
+  font-family: "Stand-in";
+  font-weight: 100 500;
+  font-stretch: 100%;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Roboto");
+  size-adjust: 98%;
+}
 
-  color-scheme: dark;
+@font-face {
+  font-family: "Stand-in";
+  font-weight: 600 900;
+  font-stretch: 100%;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Roboto Bold");
+  size-adjust: 96%;
+}
+
+@font-face {
+  font-family: "Stand-in";
+  font-weight: 100 500;
+  font-stretch: 70% 85%;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"), local("Roboto");
+  size-adjust: 80%;
+}
+
+@font-face {
+  font-family: "Stand-in";
+  font-weight: 600 900;
+  font-stretch: 62%;
+  src:
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"), local("Roboto Bold");
+  size-adjust: 68%;
+}
+
+/* Half the length of a knob. As a real length, because main.js has to know it when somebody taps beside the knob. */
+@property --half {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root {
+  /* The front plate, what is printed on it, and the lines between its columns. */
+  --plate: linear-gradient(#e3e5e3, #d3d6d4);
+  --ink: #15181a;
+  --ink-soft: #474d50;
+  --line: #b4b9b6;
+  /* The two sides. Checked: far apart for every kind of color vision, and 3:1 or more everywhere on the plate. */
+  --first: #1b4fd8;
+  --second: #d63d06;
+  /* Everything on the page begins and ends this far from the sides of the window. */
+  --side: max(2.5rem, (100% - 110rem) / 2);
+
+  color-scheme: light;
   font-family: var(--typeface);
   font-size: 100%;
-  line-height: 1.45;
-  background: var(--night);
+  line-height: 1.4;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* On black the two colors have to be lighter to be seen as well. */
+.sky,
+.town,
+.score-bar,
+footer {
+  --ink: #fff;
+  --ink-soft: #c5cbcd;
+  --line: #5d6669;
+  --first: #4d86ff;
+  --second: #ff6a2b;
+
+  background: #000;
   color: var(--ink);
 }
 
@@ -44,44 +103,73 @@
 }
 
 body {
-  background: var(--night);
   overflow-x: hidden;
 }
 
+/* The narrow letters of labels on machines. For names and results, never for sentences. The typeface leaves too little
+ * room between words when it is this narrow. */
 h1,
 h2,
-h3 {
-  font-stretch: 112%;
+h3,
+.side,
+.score-bar,
+.wish b,
+.band .taken,
+.town {
+  font-stretch: 62%;
+  font-weight: 750;
+  line-height: 1.05;
+  word-spacing: 0.12em;
   text-wrap: balance;
 }
 
 a {
-  color: var(--you);
+  color: inherit;
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 button {
   font: inherit;
+  font-size: 0.94rem;
   font-weight: 600;
+  line-height: 1.1;
   color: var(--ink);
-  background: rgb(30 38 62 / 0.9);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 0.35rem 0.8rem;
+  background: #f4f5f4;
+  border: 1px solid #8a918e;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 #a5aba8;
+  padding: 0.35rem 0.75rem;
   min-height: 2rem;
   cursor: pointer;
 
   &:hover {
-    border-color: var(--you);
+    background: #fff;
+    border-color: var(--ink);
   }
 
+  /* A key that is pressed stays down. */
+  &[aria-pressed="true"],
+  &:active {
+    color: #fff;
+    background: #15181a;
+    border-color: #15181a;
+    box-shadow: none;
+    translate: 0 2px;
+  }
+
+  /* On the dark key the marks need their lighter colors. */
   &[aria-pressed="true"] {
-    background: rgb(165 236 255 / 0.16);
-    border-color: var(--you);
+    --first: #4d86ff;
+    --second: #ff6a2b;
   }
 }
 
 :focus-visible {
-  outline: 3px solid var(--you);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -100,7 +188,7 @@ button {
   left: 1rem;
   top: -4rem;
   padding: 0.5rem 1rem;
-  background: var(--night);
+  background: #fff;
 
   &:focus {
     top: 1rem;
@@ -110,6 +198,7 @@ button {
 /* A circle for the first school and a diamond for the second, so that color is never the only sign. */
 .mark {
   display: inline-block;
+  flex: none;
   width: 0.62em;
   height: 0.62em;
   margin-inline-end: 0.4em;
@@ -120,6 +209,7 @@ button {
     background: var(--second);
     border-radius: 1px;
     rotate: 45deg;
+    scale: 0.88;
   }
 
   /* A draw. */
@@ -128,203 +218,142 @@ button {
   }
 }
 
-/* The two schools. Each menu is as wide as its longest name, so nothing moves when another one is chosen. */
-select {
-  appearance: none;
-  min-height: 2rem;
-  padding: 0.1rem 1.7rem 0.1rem 0.55rem;
-  font: inherit;
-  color: var(--ink);
-  background:
-    rgb(30 38 62 / 0.9)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a5ecff' stroke-width='1.6'/%3E%3C/svg%3E")
-    right 0.55rem center / 0.7rem no-repeat;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  cursor: pointer;
-
-  &:hover {
-    border-color: var(--you);
-  }
-
-  & option {
-    background: var(--night);
-  }
-}
-
-/* ---- The arena: title, desk, result, towers, faders ---- */
+/* ---- The sky: headline and result beside the globe ---- */
 
 .arena {
   position: relative;
   isolation: isolate;
   display: grid;
   /* Never wider than the window, however long the name of a school is. */
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(9rem, 1fr) auto;
-  min-height: max(100svh, 41rem);
+  grid-template: 1fr auto / minmax(0, 1fr);
+  min-height: max(100svh, 38rem);
   /* Not "hidden": then the score could not stay on the screen of a phone while the page scrolls. */
   overflow: clip;
 }
 
-/* The picture lies behind everything above the faders, and ends where they begin. */
+.sky {
+  display: grid;
+  grid-template-columns: min(29.5rem, 40.6%) minmax(0, 1fr);
+  padding-inline-start: var(--side);
+}
+
+/* It has the globe in its upper part and the towers in its lower one. In between the keys lie on it, and in front of its
+ * dark left side the words. */
 #stage {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  grid-area: 1 / 1 / 5 / 2;
+  top: 0;
+  left: 0;
+  pointer-events: none;
 }
 
-/* A shade between the picture and the words, so that they stay readable when bright cities pass under them. */
-.arena::after {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  grid-area: 1 / 1 / 4 / 2;
-  background: linear-gradient(rgb(5 6 11 / 0.76) calc(100% - 1.2rem), transparent);
-  content: "";
+.story,
+.desk {
+  position: relative;
+  z-index: 1;
 }
 
-/* The names of the two towns and their points, put over the picture by src/stage/stage.js. Each stands on the outer
- * side of its beam, at its foot. That is above the tallest tower, so a name never hides a number, and the two never
- * lie on each other, however close the towns are. */
-.town {
-  display: block;
-  position: absolute;
-  z-index: -1;
-  translate: calc(-100% - 0.6rem) calc(-100% - 0.1rem);
-  padding: 0 0.45em;
-  border-radius: 4px;
-  background: rgb(5 6 11 / 0.82);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-
-  &.right {
-    translate: 0.6rem calc(-100% - 0.1rem);
-  }
-
-  /* It keeps its size while it is out of sight, because the stage has to know how much room it needs. */
-  &[hidden] {
-    visibility: hidden;
-  }
+.story {
+  padding-block: clamp(0.8rem, 2.6svh, 2.5rem) 0.6rem;
 }
 
-.opening {
-  padding: 0.8rem 1.5rem 0;
-  text-align: center;
+h1 {
+  font-size: clamp(2.1rem, min(3.5vw, 5.3svh), 4.6rem);
+  font-weight: 800;
+  line-height: 0.98;
 
-  & h1 {
-    font-size: clamp(1.25rem, 2.1vw, 2.1rem);
-    font-weight: 780;
-    font-stretch: 118%;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-
-  & span {
-    color: var(--you);
+  /* So wide that the first line ends after "school". In a large window it reaches a little over the dark sky. */
+  @media (width >= 60rem) {
+    width: 9em;
   }
 }
 
 noscript p,
 .trouble {
-  max-width: 48rem;
-  margin: 0.8rem auto;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--you);
-  border-radius: 6px;
-  background: var(--panel);
-}
-
-.desk {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-  padding: 0.6rem 1rem 0.3rem;
-
-  & h2 {
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-}
-
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-
-  & .mark {
-    margin-inline: 0.5em 0;
-  }
-}
-
-.play {
-  background: var(--you);
-  color: var(--night);
-  border-color: var(--you);
-  font-weight: 750;
-  /* Wide enough for both of its texts, so that nothing jumps when they change. */
-  min-width: 9.2rem;
+  max-width: 42rem;
+  margin-block: 0.8rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line);
 }
 
 .result {
-  padding: 0.2rem 1.5rem 0.9rem;
-  text-align: center;
+  margin-top: clamp(0.4rem, 1.5svh, 1.4rem);
   /* Its sentences grow and shrink while a fader moves. The page must not scroll along with them. */
   overflow-anchor: none;
 }
 
+/* Two lines with the same columns: the mark, the name, the points right beside it, and where they come from. For very
+ * large letters the menu gives way, and the points stay in sight. */
 .score {
   display: grid;
-  grid-template-columns: 1fr auto auto auto 1fr;
-  align-items: baseline;
-  gap: 0 0.8rem;
-  font-size: 1.15rem;
-  font-weight: 650;
+  grid-template-columns: auto minmax(0, max-content) auto minmax(0, 1fr);
+}
+
+.side {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  /* Room for three lines about where the points come from. */
+  min-height: calc(3 * 1.1 * 0.84rem);
+  font-size: clamp(1.3rem, min(1.95vw, 2.95svh), 2.2rem);
 
   & b {
-    min-width: 1.3em;
-    font-size: clamp(2.2rem, 4vw, 3.3rem);
-    font-weight: 860;
-    font-stretch: 125%;
+    min-width: 1.45em;
+    font-size: 1.9em;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    line-height: 1.05;
-  }
-
-  & .side {
+    line-height: 1;
     text-align: right;
-    white-space: nowrap;
-  }
-
-  & .to {
-    color: var(--ink-soft);
-  }
-
-  & .sum {
-    grid-area: 2 / 1 / 3 / 3;
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-align: right;
-    color: var(--ink-soft);
-  }
-
-  & .side.second,
-  & .sum.second {
-    text-align: left;
-  }
-
-  & .sum.second {
-    grid-area: 2 / 4 / 3 / 6;
   }
 }
 
-/* Each sentence keeps its line when it has nothing to say. The towers stand on what is left of the room, so
- * they would be built anew every time a line came or went. */
-.verdict,
-.proud {
-  min-height: 1lh;
+/* Where the points come from. */
+.sum {
+  padding-inline-start: 0.9rem;
+  font-size: 0.84rem;
+  font-stretch: 85%;
+  font-weight: 450;
+  line-height: 1.1;
+  word-spacing: normal;
+  color: var(--ink-soft);
+}
+
+/* The two schools. Each menu is as wide as its longest name, so nothing moves when another one is chosen. */
+select {
+  appearance: none;
+  width: 100%;
+  padding: 0.12em 1.1em 0.08em 0;
+  font: inherit;
+  color: inherit;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E")
+    right 0.1em center / 0.55em no-repeat;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #fff;
+  }
+
+  & option {
+    background: #000;
+    color: #fff;
+  }
+}
+
+/* The sentences keep their room when they have little to say. Otherwise the globe and the towers would move every time a
+ * line came or went. A hair more than whole lines, because lines of text can come out a tenth of a pixel taller. */
+.says {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  max-width: 28rem;
+  min-height: calc(4lh + 0.5rem);
+  margin-top: 0.45rem;
+  font-size: clamp(0.92rem, min(1.75vw, 1.95svh), 1.2rem);
+  line-height: 1.35;
 }
 
 .verdict span,
@@ -332,103 +361,309 @@ noscript p,
   color: var(--ink-soft);
 }
 
-.view {
-  position: relative;
+/* The sign of a town, put on the globe by src/stage/signs.js: a pole on its place, and its name and points on top. */
+.town {
+  position: absolute;
+  font-size: 1.06rem;
+  white-space: nowrap;
+  background: none;
+
+  /* A ring on the ground, and the pole that stands in it. */
+  &::before {
+    position: absolute;
+    bottom: -5px;
+    left: -10px;
+    box-sizing: border-box;
+    width: 20px;
+    height: 10px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55); /* Or it would hardly be seen on the bright land in the west. */
+    content: "";
+  }
+
+  & .pole {
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 8px;
+    height: var(--tall);
+    background: var(--first);
+    border: solid #fff;
+    border-width: 0 1px;
+  }
+
+  &.second .pole {
+    background: var(--second);
+  }
+
+  & .name {
+    position: absolute;
+    /* Without points there is no pole. Then the name stays clear of the ring. */
+    bottom: max(var(--tall), 9px);
+    left: var(--aside);
+    padding: 0.16em 0.4em 0.14em;
+    background: rgb(0 0 0 / 0.86);
+  }
 }
 
-.mixer {
-  width: min(100% - 1rem, 100rem);
-  margin: 0 auto;
-  padding-bottom: 0.6rem;
+/* ---- The front plate: keys, towers, faders ---- */
+
+.plate {
+  background: var(--plate);
+  border-block: 1px solid #fff;
+  border-block-end-color: #8a918e;
+}
+
+.desk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  padding: 0.35rem var(--side) 0.45rem;
+  border-bottom: 1px solid var(--line);
+
+  & h2 {
+    font-size: 1.35rem;
+  }
+}
+
+/* What to do here. The second line is as small as the one below the dial on the other side. */
+.asking p {
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+
+/* In a narrower window all of it would not fit into one line with the examples and the key that plays the match. */
+.tight {
+  display: none;
+}
+
+@media (60rem <= width < 80rem) {
+  .roomy {
+    display: none;
+  }
+
+  .tight {
+    display: inline;
+  }
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline-end: auto;
+
+  & .mark {
+    margin-inline: 0.5em 0;
+  }
+
+  /* The last one only clears the faders. It is no example, so until it is pressed it does not look like one. */
+  & button:last-child:not(:active, [aria-pressed="true"]) {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+/* Wide enough for both of its texts, so that nothing jumps when they change. */
+.play {
+  min-width: 8.6rem;
+}
+
+.dial {
+  --knob-width: 1rem;
+  --knob-height: 1.2rem;
+  --drop: 1px; /* The words below the knob must not lie in its shadow. */
+  --half: calc(var(--knob-width) / 2 + var(--edge-width, 0rem));
+
+  display: grid;
+  grid-template: "name dial number" auto "hint hint hint" auto / auto auto 1.2em;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+
+  & small {
+    grid-area: hint;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink-soft);
+  }
+
+  & b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  & input {
+    --knob-way: to right;
+
+    width: 7rem;
+    height: calc(var(--knob-height) + 2 * var(--edge-height, 0rem));
+    margin-block: calc(-1 * var(--edge-height, 0rem));
+    background: linear-gradient(#24282a, #24282a) center / 100% 4px no-repeat;
+  }
+
+  @media (pointer: coarse) {
+    --edge-width: 0.6rem;
+    --edge-height: 0.45rem;
+  }
+}
+
+.view,
+.bands {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  margin-inline: var(--side);
+}
+
+.view {
+  height: clamp(8.6rem, 20.5svh, 19rem);
+}
+
+/* The lines between the ten columns run on behind the towers. */
+.view i,
+.band {
+  border-inline-start: 1px solid var(--line);
+
+  &:first-child {
+    border-color: transparent;
+  }
 }
 
 .score-bar {
   display: none;
 }
 
-/* Everything that is the visitor's own doing has this color. */
-.you {
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--you);
+/* Ten columns that share their rows, so that names, numbers and faders line up across the plate. */
+.bands {
+  grid-template-rows: repeat(6, auto);
+
+  /* The skip link leads here, and the result above has to stay in sight. On a phone the score sticks to the top. */
+  @media (width >= 60rem) {
+    scroll-margin-top: 70svh;
+  }
 }
 
-/* Ten columns that share five rows, so that names, numbers and faders line up across the desk. */
-.bands {
-  display: grid;
-  grid-template: repeat(3, auto) 1fr auto / repeat(10, minmax(0, 1fr));
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+/* Who takes the points of a fader: the mark of that school in front of its name. */
+.band:is([data-winner="first"], [data-winner="second"]) .taken::before {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-inline-end: 0.35em;
+  background: var(--first);
+  border-radius: 50%;
+  content: "";
+}
+
+.band[data-winner="second"] .taken::before {
+  background: var(--second);
+  border-radius: 1px;
+  rotate: 45deg;
+  scale: 0.88;
 }
 
 .band {
   display: grid;
-  grid-row: span 5;
+  grid-row: span 6;
   grid-template-rows: subgrid;
   justify-items: center;
-  gap: 0.2rem;
-  padding: 0.5rem 0.3rem 0.45rem;
+  padding: 0.55rem 0.35rem 0.6rem;
   text-align: center;
   /* A reader may spread the letters (WCAG 1.4.12). Then a long word breaks and does not run into the next column. */
   overflow-wrap: anywhere;
-  border-inline-start: 1px solid var(--line);
 
-  &:first-child {
-    border-inline-start: 0;
+  /* The longest name and the longest words need their column to its very edges. */
+  & :is(h3, .wish, .taken) {
+    margin-inline: -0.3rem;
   }
 
   & h3 {
-    font-size: 0.88rem;
-    font-weight: 750;
-    line-height: 1.15;
+    align-self: center;
+    font-size: clamp(0.94rem, 1.12vw, 1.4rem);
   }
 
+  /* The two numbers end at the same place, digit below digit, and their marks stand below each other. */
   & .values {
     display: grid;
-    grid-template-rows: auto auto 1fr;
-    justify-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    align-content: start;
     width: 100%;
-    font-size: 0.95rem;
-    font-weight: 650;
+    margin-top: 0.25rem;
+    font-size: 0.94rem;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
 
-    /* A number never without its mark. */
     & > span {
-      white-space: nowrap;
+      display: flex;
+      grid-column: 2;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    & small {
+      grid-column: 1 / -1;
     }
   }
 
   & small {
-    font-weight: 450;
+    font-weight: 400;
     line-height: 1.2;
     text-wrap: balance;
     color: var(--ink-soft);
   }
 
-  & .wish,
-  & .taken {
-    font-size: 0.8rem;
+  & .wish {
+    font-size: 0.82rem;
     line-height: 1.2;
   }
 
+  & .wish b {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
   & .wish span {
-    display: block;
     color: var(--ink-soft);
   }
 
-  & .you {
-    font-size: 1.05rem;
+  & .taken {
+    font-size: 1rem;
   }
 
-  & .taken {
-    font-weight: 650;
+  /* A fader at zero has nothing to say. Its zero stands in the middle, and the numbers above it step back a little. */
+  &[data-wish="none"] {
+    & .wish span {
+      display: none;
+    }
+
+    & .taken {
+      visibility: hidden;
+    }
+
+    & :is(h3, .values) {
+      color: var(--ink-soft);
+    }
   }
 }
 
 small {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
 }
 
 /* The same heights as the towers, lying down. For phones, and for whoever sees no picture. */
@@ -436,10 +671,10 @@ small {
   display: block;
   width: 100%;
   height: 0.75rem;
-  margin-top: 0.3rem;
+  margin-top: 0.4rem;
 
   & .full {
-    fill: rgb(255 255 255 / 0.1);
+    fill: rgb(13 18 20 / 0.09);
   }
 
   & .first {
@@ -450,55 +685,79 @@ small {
     fill: var(--second);
   }
 
-  [data-winner="first"] & .second,
-  [data-winner="second"] & .first {
-    opacity: 0.5;
+  /* Like the towers: whoever takes the points has the full color, and nobody else. But the end of a bar, which is the
+   * number, always has it. */
+  & :is(.first, .second):not(.end) {
+    opacity: 0.4;
+  }
+
+  [data-winner="first"] & .first,
+  [data-winner="second"] & .second {
+    opacity: 1;
   }
 }
 
 /* The faders. Upright on a wide screen, lying down on a narrow one. */
 .fader {
+  --knob-width: 2.2rem;
+  --knob-height: 1.1rem;
+  /* The middle of the knob stays half a knob away from both ends of the groove. */
+  --half: calc(var(--knob-height) / 2 + var(--edge-height, 0rem));
+  /* From one line of the scale to the next. */
+  --each: calc((100% - 1px) / 11);
+
   position: relative;
-  width: 2.6rem;
-  height: clamp(5.2rem, 13svh, 9rem);
+  width: 2.75rem;
+  height: clamp(5rem, 12svh, 9.5rem);
+  margin-block: 0.4rem 0.3rem;
+
+  /* The scale: a line for each step, and a stronger one for zero. */
+  &::before {
+    position: absolute;
+    inset: calc(var(--half) - 0.5px) 0;
+    background:
+      linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat,
+      repeating-linear-gradient(to top, #7a8184 0 1px, transparent 1px var(--each)) left / 0.6rem 100% no-repeat,
+      repeating-linear-gradient(to top, #7a8184 0 1px, transparent 1px var(--each)) right / 0.6rem 100% no-repeat;
+    content: "";
+  }
+
+  /* From -11 to 11 there is a line for every second step, and zero is in the middle. */
+  &[data-ways="two"]::before {
+    --lines: repeating-linear-gradient(
+      to top,
+      transparent 0 calc(var(--each) / 2),
+      #7a8184 calc(var(--each) / 2) calc(var(--each) / 2 + 1px),
+      transparent calc(var(--each) / 2 + 1px) var(--each)
+    );
+
+    background:
+      linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat,
+      var(--lines) left / 0.6rem 100% no-repeat,
+      var(--lines) right / 0.6rem 100% no-repeat;
+  }
 
   & input {
+    position: relative;
     writing-mode: vertical-lr;
     direction: rtl;
     width: 100%;
     height: 100%;
+    background: linear-gradient(#24282a, #24282a) center / 5px 100% no-repeat;
+  }
+
+  /* The knob is easier to hit with a finger than it looks: a clear edge around it belongs to it. */
+  @media (pointer: coarse) {
+    --edge-width: 0.25rem;
+    --edge-height: 0.45rem;
   }
 }
 
-/* Half the length of a knob. As a real length, because main.js has to know it when somebody taps beside the knob. */
-@property --half {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 input[type="range"] {
-  --way: to top;
   --knob-way: to bottom;
-  --knob-width: 2.1rem;
-  --knob-height: 1.05rem;
-  /* A clear edge around the knob that belongs to it, for fingers. */
-  --edge-width: 0rem;
-  --edge-height: 0rem;
-  /* The middle of the knob stays half a knob away from both ends of the groove. */
-  --half: calc(var(--knob-height) / 2 + var(--edge-height));
-  --from: calc(var(--half) + (100% - 2 * var(--half)) * var(--low, 0));
-  --till: calc(var(--half) + (100% - 2 * var(--half)) * var(--high, 0));
-  --groove: linear-gradient(
-    var(--way),
-    rgb(255 255 255 / 0.14) var(--from),
-    var(--you) var(--from) var(--till),
-    rgb(255 255 255 / 0.14) var(--till)
-  );
-  --knob: linear-gradient(var(--knob-way), #5d6a86, #2b334a 44%, var(--you) 44% 56%, #232a3f 56%, #3a4562);
+  --knob: linear-gradient(var(--knob-way), #555b5e, #1d2022 44%, #fff 44% 56%, #16191a 56%, #33393b);
 
   appearance: none;
-  background: var(--groove) center / 0.3rem 100% no-repeat;
   cursor: grab;
 
   &:active {
@@ -509,40 +768,31 @@ input[type="range"] {
   &::-webkit-slider-thumb {
     appearance: none;
     box-sizing: border-box;
-    width: calc(var(--knob-width) + 2 * var(--edge-width));
-    height: calc(var(--knob-height) + 2 * var(--edge-height));
-    padding: 1px;
+    width: calc(var(--knob-width) + 2 * var(--edge-width, 0rem));
+    height: calc(var(--knob-height) + 2 * var(--edge-height, 0rem));
     border: solid transparent;
-    border-width: var(--edge-height) var(--edge-width);
-    border-radius: calc(var(--edge-width) + 3px) / calc(var(--edge-height) + 3px);
-    background:
-      var(--knob) content-box,
-      #000 padding-box;
-    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.7));
+    border-width: var(--edge-height, 0) var(--edge-width, 0);
+    border-radius: calc(var(--edge-width, 0rem) + 2px) / calc(var(--edge-height, 0rem) + 2px);
+    background: var(--knob) padding-box;
+    filter: drop-shadow(0 var(--drop, 3px) 2px rgb(0 0 0 / 0.4));
   }
 
   &::-moz-range-thumb {
     box-sizing: border-box;
-    width: calc(var(--knob-width) + 2 * var(--edge-width));
-    height: calc(var(--knob-height) + 2 * var(--edge-height));
-    padding: 1px;
+    width: calc(var(--knob-width) + 2 * var(--edge-width, 0rem));
+    height: calc(var(--knob-height) + 2 * var(--edge-height, 0rem));
     border: solid transparent;
-    border-width: var(--edge-height) var(--edge-width);
-    border-radius: calc(var(--edge-width) + 3px) / calc(var(--edge-height) + 3px);
-    background:
-      var(--knob) content-box,
-      #000 padding-box;
-    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.7));
+    border-width: var(--edge-height, 0) var(--edge-width, 0);
+    border-radius: calc(var(--edge-width, 0rem) + 2px) / calc(var(--edge-height, 0rem) + 2px);
+    background: var(--knob) padding-box;
+    filter: drop-shadow(0 var(--drop, 3px) 2px rgb(0 0 0 / 0.4));
   }
 
   /*
    * On a touch screen only the knob takes the finger. One that moves beside it wants to scroll the page, and
-   * changes nothing. A tap brings the knob there (src/main.js). And the knob is easier to hit than it looks.
+   * changes nothing. A tap brings the knob there (src/main.js).
    */
   @media (pointer: coarse) {
-    --edge-width: 0.25rem;
-    --edge-height: 0.45rem;
-
     pointer-events: none;
 
     &::-webkit-slider-thumb {
@@ -555,132 +805,182 @@ input[type="range"] {
   }
 }
 
-.dial {
-  display: grid;
-  grid-template: "name dial number" auto "hint hint hint" auto / auto auto 1.4em;
-  align-items: center;
-  gap: 0 0.6rem;
-  font-size: 0.86rem;
-
-  & small {
-    grid-area: hint;
-    line-height: 1.2;
-    color: var(--ink-soft);
-  }
-
-  & input {
-    --low: -1;
-    --high: 0.27;
-    --way: to right;
-    --knob-way: to right;
-    --knob-width: 1.05rem;
-    --knob-height: 1.5rem;
-    --half: calc(var(--knob-width) / 2 + var(--edge-width));
-
-    width: 7rem;
-    height: calc(var(--knob-height) + 2 * var(--edge-height));
-    margin-block: calc(-1 * var(--edge-height));
-    background: var(--groove) center / 100% 0.3rem no-repeat;
-
-    @media (pointer: coarse) {
-      --edge-width: 0.6rem;
-    }
-  }
+.trouble {
+  margin-inline: var(--side);
 }
 
-/* ---- Below the arena ---- */
+/* ---- Below: the paper that comes with the machine ---- */
 
 .more,
 footer {
-  width: min(100% - 2.5rem, 68rem);
-  margin-inline: auto;
+  padding-inline: var(--side);
 }
 
 .more {
   display: grid;
-  gap: 3.5rem;
-  padding-block: 3.5rem;
+  gap: 4rem;
+  padding-block: 1.1rem 5rem;
 
   & section {
-    display: grid;
-    gap: 0.9rem;
-    justify-items: start;
     /* Lets the table scroll inside its own box. */
     min-width: 0;
   }
 
   & h2 {
-    font-size: 1.6rem;
-    font-weight: 780;
-    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
   }
 
-  & p,
-  & ul {
+  & section > p {
     max-width: 44rem;
   }
 
-  & ul {
-    display: grid;
-    gap: 0.6rem;
-    padding-inline-start: 1.1rem;
-  }
-
-  /* In running text the corners of the diamond would touch the comma before it. */
-  & li .mark {
-    margin-inline-start: 0.2em;
+  & b {
+    font-weight: 650;
   }
 }
 
-/* The first school from the left, the second from the right, and the draws in between. */
-.crowd-bar {
-  display: flex;
-  gap: 2px;
-  width: min(100%, 44rem);
-  height: 1.1rem;
+/* Small print right below the picture, like the caption of one in a newspaper. */
+.caption {
+  columns: 17rem;
+  column-gap: 2.5rem;
+  font-size: 0.92rem;
 
-  &[hidden] {
-    display: none;
+  & p {
+    margin-bottom: 0.8rem;
+    break-inside: avoid;
+  }
+}
+
+/* A long groove with the key in it. When it is pressed, the groove fills: the first school from the left, the second from
+ * the right, and the draws in between. Then the key makes room and stands below. */
+.chance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem 2rem;
+  align-items: start;
+
+  & :is(h2, .crowd-bar) {
+    grid-column: 1 / -1;
   }
 
+  & button {
+    grid-area: 2 / 1;
+    place-self: center start;
+    margin-inline-start: 0.7rem;
+  }
+
+  &[data-asked="yes"] button {
+    grid-area: 3 / 2;
+    margin-inline-start: 0;
+  }
+}
+
+.crowd-bar {
+  display: flex;
+  grid-row: 2;
+  gap: 2px;
+  height: 3.6rem;
+  background: rgb(13 18 20 / 0.09);
+
+  /* As wide as its share, whatever is written in it. */
   & i {
-    background: var(--ink-quiet);
+    flex: 0 1 0;
+    min-width: 0;
+    container-type: inline-size;
+    align-content: center;
+    overflow: hidden;
+    font-stretch: 62%;
+    font-style: normal;
+    white-space: nowrap;
+    color: #fff;
+    background: #8a918e;
 
     &:first-child {
+      padding-inline-start: 0;
       background: var(--first);
-      border-radius: 4px 0 0 4px;
     }
 
     &:last-child {
+      text-align: end;
       background: var(--second);
-      border-radius: 0 4px 4px 0;
+    }
+  }
+
+  & :is(b, span) {
+    font-weight: 750;
+  }
+
+  & b {
+    padding-inline: 0.8rem 0.3rem;
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  & i:last-child b {
+    padding-inline: 0.3rem 0.8rem;
+  }
+
+  & span {
+    font-size: 1.35rem;
+
+    /* A name that does not fit stays away. The sentence below has it. */
+    @container (width < 11rem) {
+      display: none;
     }
   }
 }
 
+/* The answer needs two lines, and they are kept free for it. */
+#crowd {
+  grid-row: 3;
+  min-height: 2lh;
+}
+
+/* On a narrow screen the last columns lie beyond the edge, and nobody would look for them there. */
+.sideways {
+  display: none;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
 .scroll {
-  width: 100%;
+  margin-top: 1.6rem;
   overflow-x: auto;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-variant-numeric: tabular-nums;
 
   & th,
   & td {
-    padding: 0.5rem 0.7rem 0.5rem 0;
+    padding: 0.6rem 1rem 0.6rem 0;
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
+  }
+
+  & thead th {
+    font-weight: 600;
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--ink);
   }
 
   & small {
     display: block;
     font-weight: 400;
     color: var(--ink-soft);
+  }
+
+  /* Where the two schools are. */
+  & thead small {
+    white-space: nowrap;
   }
 
   & .sources {
@@ -691,137 +991,219 @@ table {
 }
 
 footer {
-  display: grid;
-  gap: 0.7rem;
-  padding-block: 1.6rem 3rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.86rem;
+  padding-block: 2.5rem 3.5rem;
+  font-size: 0.9rem;
+
+  & h2 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  & b {
+    font-weight: 650;
+    color: var(--ink);
+  }
+}
+
+/* One text that flows through three columns, so that they end at nearly the same height. No paragraph is cut in two. */
+.credits {
+  columns: 19rem 3;
+  column-gap: 3rem;
   color: var(--ink-soft);
 
   & p {
-    max-width: 58rem;
+    margin-bottom: 0.7rem;
+    break-inside: avoid;
+  }
+}
+
+/* ---- Low windows, like those of a small laptop: the faders have to fit on the first screen ---- */
+
+@media (height < 47rem) and (width >= 60rem), (height < 49rem) and (60rem <= width < 80rem) {
+  .story {
+    padding-block: 0.7rem 0.4rem;
+  }
+
+  .says {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+  }
+
+  .view {
+    height: 19.6svh;
+  }
+
+  .fader {
+    height: 11.6svh;
+  }
+}
+
+/* ---- Large windows have larger letters. So the sentences need one line more there, and there is room for it. ---- */
+
+@media (width >= 60rem) and (height >= 57rem) {
+  .says {
+    min-height: calc(5lh + 0.5rem);
   }
 }
 
 /* ---- Not so wide screens: some lines need a second one, and its room is kept free from the start ---- */
 
-@media (width < 84rem) {
-  .desk {
-    gap: 0.5rem 0.7rem;
-    padding-inline: 0.5rem;
+@media (width < 80rem) {
+  :root {
+    --side: 1.5rem;
+  }
 
-    & h2 {
-      font-size: 1rem;
-    }
+  .side {
+    min-height: calc(3 * 1.1 * 0.8rem);
+  }
+
+  .sum {
+    font-size: 0.8rem;
+  }
+
+  .desk {
+    gap: 0.5rem;
 
     & button {
-      padding-inline: 0.6rem;
-    }
-
-    & .play {
-      min-width: 8.4rem;
+      padding-inline: 0.55rem;
+      font-size: 0.88rem;
     }
   }
 
-  .taken {
-    min-height: 2lh;
+  .game {
+    gap: 0.9rem;
   }
-}
 
-@media (width < 75rem) {
-  /* A hair more than two lines, because two lines of text can come out a tenth of a pixel taller. */
-  .sum,
-  .verdict {
-    min-height: calc(2lh + 1px);
+  .play {
+    min-width: 7.4rem;
+  }
+
+  .dial input {
+    width: 5.4rem;
+  }
+
+  .view,
+  .bands {
+    margin-inline: 0.5rem;
   }
 
   /* The largest city has more than 20 million people, and that number has to fit into its column. */
   .band .values {
-    font-size: 0.8rem;
+    font-size: 0.82rem;
 
     & .mark {
       margin-inline-end: 0.25em;
     }
   }
 
-  /* The longest words need the column to its very edges. */
-  .band :is(h3, small) {
+  /* The small words get narrower letters, so that none of them breaks or runs into the next column. */
+  .band :is(small, .wish span) {
+    font-stretch: 70%;
+  }
+
+  .band small {
     margin-inline: -0.3rem;
+  }
+
+  .band .taken {
+    font-size: 0.9rem;
   }
 }
 
-/* ---- Narrow screens: the faders as a list, and the score stays in sight ---- */
+/* ---- Narrow screens: everything in one column, the faders as a list, and the score stays in sight ---- */
 
 @media (width < 60rem) {
-  html {
+  :root {
+    /* Larger letters need their room for the words, not for the margins. */
+    --side: min(1rem, 5vw);
+
     /* A fader that is reached with the keyboard must not hide under the score. */
     scroll-padding-top: 4rem;
   }
 
   .arena {
-    grid-template-rows: auto auto auto 13rem auto;
+    grid-template-rows: auto auto;
     min-height: 0;
   }
 
-  .desk h2 {
-    flex-basis: 100%;
-    text-align: center;
+  .sky {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
   }
 
-  .presets {
-    justify-content: center;
+  .story {
+    padding: 1.1rem var(--side) 0.6rem;
+  }
+
+  .globe {
+    height: 17rem;
+  }
+
+  .town {
+    font-size: 1rem;
+  }
+
+  .side {
+    /* Whoever has set very large letters still reads the whole name, and the points beside it. */
+    font-size: min(1.55rem, 7.75vw);
+
+    & select {
+      min-height: 2.75rem;
+    }
+  }
+
+  /* Each fader in the list below names the school that takes its points. */
+  .sum {
+    display: none;
+  }
+
+  /* Six lines are enough for every match on the smallest phone. Further down this page wider screens keep less free. */
+  .says {
+    max-width: none;
+    min-height: calc(6lh + 0.5rem);
+    font-size: 1rem;
+  }
+
+  .desk {
+    gap: 0.8rem;
+    padding-block: 0.8rem 0.9rem;
+
+    & .asking {
+      flex-basis: 100%;
+    }
+
+    & button {
+      padding-inline: 0.75rem;
+      font-size: 0.94rem;
+    }
+  }
+
+  .game {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  /* The dial and the key fit side by side from 375 pixels on. The key needs its room for both texts here too, because
+   * a row that breaks when a match begins would push the towers down. */
+  .play {
+    min-width: 8.2rem;
+  }
+
+  .dial input {
+    width: 6.2rem;
   }
 
   button {
-    min-height: 2.5rem;
+    min-height: 2.6rem;
   }
 
-  .result {
-    /* Room for the longest sentences, so that no fader moves away under a finger. */
-    min-height: 12.9rem;
-  }
+  .view {
+    margin-inline: 0;
+    height: 9.5rem;
 
-  /* One line for each school, like on a scoreboard. Where the points come from is said at each fader. */
-  .score {
-    grid-template: "first a" auto "second b" auto / auto auto;
-    justify-content: center;
-    align-items: center;
-    gap: 0.4rem 1.2rem;
-    margin-bottom: 0.4rem;
-
-    & select {
-      min-height: 2.5rem;
-    }
-
-    & .side,
-    & .side.second {
-      grid-area: first;
-      text-align: left;
-    }
-
-    & .side.second {
-      grid-area: second;
-    }
-
-    & b {
-      grid-area: a;
-      font-size: 2.2rem;
-    }
-
-    & b.second {
-      grid-area: b;
-    }
-
-    & .to,
-    & .sum {
+    & i {
       display: none;
     }
-  }
-
-  .verdict,
-  .proud,
-  .taken {
-    min-height: 0;
   }
 
   .score-bar {
@@ -830,23 +1212,19 @@ footer {
     z-index: 3;
     display: flex;
     justify-content: center;
-    align-items: baseline;
+    align-items: center;
     gap: 0.5rem;
-    padding: 0.4rem;
-    background: rgb(5 6 11 / 0.94);
-    font-weight: 600;
+    padding: 0.5rem;
+    font-size: 1.25rem;
 
     & b {
       min-width: 1.4em;
-      font-size: 1.4rem;
-      font-weight: 860;
+      font-size: 1.6rem;
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
       text-align: center;
     }
 
     & .mark {
-      flex: none;
       margin-inline: 0;
     }
 
@@ -858,31 +1236,28 @@ footer {
   }
 
   .bands {
-    grid-template: none / 1fr;
+    grid-template: none / minmax(0, 1fr);
+    margin-inline: 0;
   }
 
   .band {
     grid-row: auto;
     /* The right column has a fixed width, so that no word can push another one onto a new line. */
-    grid-template: "name wish" auto "values taken" auto "fader fader" auto / minmax(0, 1fr) 9.2rem;
+    grid-template: "name wish" auto "values taken" auto "bars bars" auto "fader fader" auto / minmax(0, 1fr) 9.2rem;
     justify-items: start;
     gap: 0.25rem 1rem;
-    padding: 0.8rem 0.9rem;
+    padding: 0.9rem var(--side) 0.6rem;
     text-align: start;
     border-inline-start: 0;
     border-top: 1px solid var(--line);
 
-    &:first-child {
-      border-top: 0;
-    }
-
-    & :is(h3, small) {
+    & :is(h3, small, .wish, .taken) {
       margin-inline: 0;
     }
 
     & h3 {
       grid-area: name;
-      font-size: 1.05rem;
+      font-size: 1.4rem;
     }
 
     /* Side by side where there is room. There is always enough for two lines, because some numbers are long. */
@@ -892,21 +1267,27 @@ footer {
       flex-wrap: wrap;
       align-content: start;
       gap: 0 0.75rem;
-      min-height: 4.7rem;
+      min-height: 3.6rem;
+      margin-top: 0;
       font-size: 0.95rem;
+
+      & > span {
+        justify-content: start;
+      }
 
       & .mark {
         margin-inline-end: 0.4em;
       }
 
-      & small,
-      & .bars {
-        flex-basis: 100%;
-      }
-
       & small {
-        font-size: 0.85rem;
+        flex-basis: 100%;
+        font-size: 0.86rem;
       }
+    }
+
+    & .bars {
+      grid-area: bars;
+      margin-top: 0;
     }
 
     & .wish {
@@ -915,7 +1296,6 @@ footer {
       font-size: 0.86rem;
 
       & span {
-        display: inline;
         margin-inline-start: 0.4em;
       }
     }
@@ -923,55 +1303,118 @@ footer {
     & .taken {
       grid-area: taken;
       justify-self: end;
-      font-size: 0.9rem;
+      font-size: 1.15rem;
     }
 
-    & .fader {
-      grid-area: fader;
-      width: 100%;
-      height: 2.75rem;
+    & :is(small, .wish span) {
+      font-stretch: 100%;
+    }
+  }
+
+  .fader {
+    --knob-width: 1.4rem;
+    --knob-height: 2.1rem;
+    --half: calc(var(--knob-width) / 2 + var(--edge-width, 0rem));
+
+    grid-area: fader;
+    width: 100%;
+    height: 2.75rem;
+    margin-block: 0;
+
+    &::before {
+      inset: 0 calc(var(--half) - 0.5px);
+      background:
+        linear-gradient(var(--ink), var(--ink)) left / 1px 100% no-repeat,
+        repeating-linear-gradient(to right, #7a8184 0 1px, transparent 1px var(--each)) top / 100% 0.5rem no-repeat,
+        repeating-linear-gradient(to right, #7a8184 0 1px, transparent 1px var(--each)) bottom / 100% 0.5rem no-repeat;
+    }
+
+    &[data-ways="two"]::before {
+      --lines: repeating-linear-gradient(
+        to right,
+        transparent 0 calc(var(--each) / 2),
+        #7a8184 calc(var(--each) / 2) calc(var(--each) / 2 + 1px),
+        transparent calc(var(--each) / 2 + 1px) var(--each)
+      );
+
+      background:
+        linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat,
+        var(--lines) top / 100% 0.5rem no-repeat,
+        var(--lines) bottom / 100% 0.5rem no-repeat;
     }
 
     & input {
-      --way: to right;
       --knob-way: to right;
-      --knob-width: 1.4rem;
-      --knob-height: 2.1rem;
-      --half: calc(var(--knob-width) / 2 + var(--edge-width));
 
       writing-mode: horizontal-tb;
       direction: ltr;
-      background: var(--groove) center / 100% 0.3rem no-repeat;
+      background: linear-gradient(#24282a, #24282a) center / 100% 5px no-repeat;
+    }
 
-      @media (pointer: coarse) {
-        --edge-width: 0.675rem;
-        --edge-height: 0.325rem;
-      }
+    @media (pointer: coarse) {
+      --edge-width: 0.675rem;
+      --edge-height: 0.325rem;
+    }
+  }
+
+  /* The table scrolls sideways here. With wide sources its rows stay low, and more of them are seen at once. */
+  .sideways {
+    display: block;
+  }
+
+  .scroll {
+    margin-top: 0.8rem;
+  }
+
+  table .sources {
+    min-width: 36rem;
+  }
+
+  .more {
+    gap: 3rem;
+    padding-block: 1rem 3rem;
+  }
+
+  .chance {
+    grid-template-columns: minmax(0, 1fr);
+
+    &[data-asked="yes"] button {
+      grid-area: 4 / 1;
     }
   }
 }
 
-@media (width < 32rem) {
-  .result {
-    min-height: 15.7rem;
+/* ---- In between the sentences need fewer lines, and then there is room for them beside the score ---- */
+
+@media (26.5rem <= width < 60rem) {
+  .says {
+    min-height: calc(5lh + 0.5rem);
   }
 }
 
-/* Two numbers side by side fit for some schools here, and for others not. So here they never do. */
+@media (48rem <= width < 60rem) {
+  .result {
+    display: grid;
+    grid-template-columns: 21rem minmax(0, 1fr);
+    column-gap: 2rem;
+  }
+}
+
+/* Two numbers side by side fit for some schools here, and for others not. So here they never do. And the names in the bar
+ * that stays in sight have to be a little smaller. */
 @media (width < 24.3rem) {
   .band .values > span {
     flex-basis: 100%;
   }
 
   .score-bar {
-    gap: 0.3rem;
-    font-size: 0.86rem;
-  }
-}
+    gap: 0.35rem;
+    font-size: 1.08rem;
 
-@media (width < 22.5rem) {
-  .result {
-    min-height: 17.1rem;
+    & b {
+      min-width: 1.2em;
+      font-size: 1.45rem;
+    }
   }
 }
 
@@ -984,8 +1427,11 @@ footer {
   }
 
   .arena {
-    display: block;
     min-height: 0;
+  }
+
+  .sky {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1001,8 +1447,11 @@ footer {
   }
 
   & .arena {
-    display: block;
     min-height: 0;
+  }
+
+  & .sky {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1037,13 +1486,18 @@ footer {
 
 /* High contrast: the visitor's own few colors. What color alone would say is said by shape and by frames. */
 @media (forced-colors: active) {
-  .opening,
-  .desk,
-  .result {
+  .story {
     background: Canvas;
   }
 
+  /* The picture brings its own colors. Without this the sky would end in the middle, where its glow does. */
+  .globe {
+    background: #000;
+    forced-color-adjust: none;
+  }
+
   .mark,
+  .band .taken::before,
   .bars,
   .crowd-bar i {
     forced-color-adjust: none;
@@ -1051,7 +1505,9 @@ footer {
 
   .mark,
   .mark.second,
+  .band[data-winner] .taken::before,
   .crowd-bar i:nth-child(n) {
+    color: Canvas;
     background: CanvasText;
   }
 

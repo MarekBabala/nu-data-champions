@@ -1,45 +1,48 @@
 /**
  * The order of events: what lights up, what falls, and when.
  *
- * - Version: 3.0.0 (3 edits)
+ * - Version: 4.0.0 (4 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:20 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 10:43 CST by Marek Babala (meet replaces open: two other schools can come any time)
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (poles instead of beams, and a match that can end early)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: turns a result that is already on the page in words into a short story in the picture
  * (rule VIZ-3). It never works out a result itself.
  *
- * Inputs: the match (two schools and their numbers), the referee's answers ({ mix, gains, score }), the goat dial,
- * the visitor's wish for calm, and a stage to play on.
+ * Inputs: the match (two schools and their numbers), the referee's answers ({ mix, gains, score }), the dial that the
+ * page calls Silliness (`goat` in here), the visitor's wish for calm, and a stage to play on.
  *
- * Outputs: orders to that stage (src/stage/stage.js), and word to the page when a match starts or ends.
+ * Outputs: orders to that stage (src/stage/stage.js), and word to the page when a match starts or ends. A match starts
+ * only once the towers are in sight.
  *
  * Run: loaded by src/main.js. Knows neither the page nor three.js, so tests/show.test.js can try it alone.
  */
 
-/** How brightly a tower shines. */
-const LIGHT = { calling: 1.4, winner: 1, even: 0.6, falling: 0.7, resting: 0.36, loser: 0.13 };
+/** How strong the color of a tower is, where 1 is the full color of its school. */
+const LIGHT = { calling: 1.3, winner: 1, falling: 0.8, waiting: 0.6, pale: 0.25 };
 /** Seconds. */
 const TIME = { settle: 0.25, call: 0.8, lie: 2.1, next: 0.9, rise: 1.3 };
 
 export function openShow({ stage, lanes, calm, onPlaying }) {
   let goat = 3;
   let now = null;
-  let game = null; // the match that is being played, if there is one
+  let game = null; // the match that is being played, or waits until somebody can see it
+  let playing = false; // There is something to skip.
   const stories = new Array(lanes).fill(null); // the running story of each lane
   const fallen = new Array(lanes).fill(null); // which side of each lane lies on the board
 
   /** Nothing falls for visitors who ask for less motion, on a computer that is too slow, or at goat 0. */
   const still = () => calm() || stage.tired || goat === 0;
 
-  /** How a lane looks when nothing happens in it. */
+  /** How a lane looks when nothing happens in it: whoever takes its points has the full color, and nobody else. */
   function rest(lane) {
     const gain = now.gains[lane];
-    if (now.mix[lane] === 0) return stage.light(lane, [LIGHT.resting, LIGHT.resting]);
-    if (gain === 0) return stage.light(lane, [LIGHT.even, LIGHT.even]);
-    stage.light(lane, gain > 0 ? [LIGHT.winner, LIGHT.loser] : [LIGHT.loser, LIGHT.winner]);
+    stage.light(
+      lane,
+      [gain > 0, gain < 0].map((takes) => (takes ? LIGHT.winner : LIGHT.pale)),
+    );
   }
 
   function pickUp(lane) {
@@ -74,12 +77,17 @@ export function openShow({ stage, lanes, calm, onPlaying }) {
     if (!signal.aborted) rest(lane);
   }
 
+  function announce(news) {
+    playing = news;
+    onPlaying(news);
+  }
+
   /** Calls everything off that is still being told. */
   function stop() {
     game?.abort();
     game = null;
     for (const story of stories) story?.abort();
-    onPlaying(false);
+    announce(false);
   }
 
   /** Everything stands, and the lights say who won. */
@@ -92,7 +100,7 @@ export function openShow({ stage, lanes, calm, onPlaying }) {
 
   const self = {
     get playing() {
-      return game !== null;
+      return playing;
     },
     setGoat(dial) {
       goat = dial;
@@ -116,7 +124,8 @@ export function openShow({ stage, lanes, calm, onPlaying }) {
       stage.show(now.mix, now.score);
       tell(lane, TIME.settle);
     },
-    /** The whole match: from the lane with the fewest points at stake to the one with the most. */
+    /** The whole match: from the lane with the fewest points at stake to the one with the most. `after` says how many
+     * seconds of a flight come first. */
     async play(result, after = 0) {
       stop();
       now = result;
@@ -128,11 +137,15 @@ export function openShow({ stage, lanes, calm, onPlaying }) {
         .sort((a, b) => a.stake - b.stake);
       if (still() || order.length === 0) return;
       // Until its turn comes, a lane keeps to itself who takes it.
-      for (const { lane } of order) stage.light(lane, [LIGHT.even, LIGHT.even]);
+      for (const { lane } of order) stage.light(lane, [LIGHT.waiting, LIGHT.waiting]);
       const mine = new AbortController();
       game = mine;
-      onPlaying(true);
-      await Promise.all([stage.wait(after, mine.signal), stage.prepare()]);
+      const flight = stage.wait(after, mine.signal);
+      // On a phone the towers may begin below the edge of the window. Nothing falls there while nobody can see it.
+      if (!stage.inSight()) await stage.comeInSight(mine.signal);
+      if (mine.signal.aborted) return;
+      announce(true);
+      await Promise.all([flight, stage.prepare()]);
       const told = [];
       for (const { lane } of order) {
         if (mine.signal.aborted) return;
@@ -150,10 +163,8 @@ export function openShow({ stage, lanes, calm, onPlaying }) {
     },
   };
 
-  // After a change of the window all towers are new ones, and none of them lies on the board.
-  stage.onRebuild(() => {
+  stage.onBreak(() => {
     stop();
-    fallen.fill(null);
     if (now) settle();
   });
   return self;

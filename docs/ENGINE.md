@@ -2,11 +2,11 @@
 
 > **Document Created:** 2026-12-24 02:57 CST
 >
-> **Document Edited:** 2026-12-24 12:03 CST (tried again in Firefox and in the engine of Safari)
+> **Document Edited:** 2026-12-25 02:35 CST (the new globe, and what a slow computer sees)
 
 **In short: we build our own small engine from open-source parts, and it does what we need.** Unreal is a wonderful tool for the wrong job here. It is not open source, its version for web pages is two weeks old and experimental, and a visitor would download 75 MB or more before seeing one number. Our programs weigh less than 1 MB together.
 
-The feeling of a big engine is still there. The glow of our light towers comes from an effect that three.js says is ["inspired by the bloom pass of Unreal Engine"](https://github.com/mrdoob/three.js/blob/r188/examples/jsm/postprocessing/UnrealBloomPass.js). And Goat Simulator was indeed made with Unreal, but what made it funny was its [physics](https://en.wikipedia.org/wiki/Goat_Simulator): things that fall over. We have real physics too, with a dial for how silly it gets.
+The feeling of a big engine is still there: a globe that turns in the light of the sun, and towers that really fall. Goat Simulator was indeed made with Unreal, but what made it funny was its [physics](https://en.wikipedia.org/wiki/Goat_Simulator): things that fall over. We have real physics too, with a dial for how silly it gets.
 
 ## What we compared
 
@@ -23,9 +23,9 @@ All sizes are what a visitor downloads, checked on 24 December 2026.
 
 Three things decided it:
 
-1. **The judges score accessibility and clarity.** A game engine paints everything, words too, onto one picture. Nobody can select that text, enlarge it or have it read aloud. In our site every word and number is normal text, and the 3D sits behind it.
+1. **Clarity and accessibility count.** The [guide for the judges](https://btaa.org/docs/default-source/research-data/btaa-ldw-2026-data-viz-scoring.pdf?sfvrsn=ca4bb12f_1) of the Big Ten round scores both. A game engine paints everything, words too, onto one picture. Nobody can select that text, enlarge it or have it read aloud. In our site every word and number is normal text, and the 3D sits behind it.
 2. **It has to be open source,** so that everybody can see how it works and use it again. Epic's own answer to "Can I release my fork under MIT, GPL, or another license?" is ["No."](https://www.unrealengine.com/news/whats-changing-in-the-unreal-engine-eula-with-5-9)
-3. **A judge will not wait.** Godot, the best of the open game engines here, is over ten times as heavy as our parts together.
+3. **Nobody waits long for a page.** Godot, the best of the open game engines here, is over ten times as heavy as our parts together.
 
 If three.js ever lets us down, Babylon.js is the one to switch to. And Unreal or Blender can still serve as a workshop for scenery, as long as we made the scenery ourselves and export it as `.glb` files.
 
@@ -36,11 +36,11 @@ Several small engines, each with one job:
 | Part | Made of | Its one job | Size to download |
 |---|---|---|---|
 | **Referee** | our Rust | decides every winner, from the data | 22 KB |
-| **Stage** | [three.js](https://threejs.org) and our own scene | draws the picture | 145 KB |
+| **Stage** | [three.js](https://threejs.org) and our own scene | draws the picture | 140 KB |
 | **Tumbler** | our Rust, with [Rapier](https://rapier.rs) for the physics | makes blocks fall | 0.7 MB, fetched once the words and the picture are there |
-| **Page** | [Astro](https://astro.build) | words, faders and tables | 16 KB |
+| **Page** | [Astro](https://astro.build) | words, faders and tables | 27 KB |
 
-With the typeface and NASA's two pictures of the Earth, a first visit comes to 1.5 MB, physics included. A test measures it on every check and fails above 3 MB. GitHub Pages packs files like these for the trip, which we checked, so the sizes hold there too.
+With the typeface and NASA's two pictures of the Earth, a first visit comes to 1.4 MB, physics included. A test measures it on every check and fails above 3 MB. GitHub Pages packs files like these for the trip, which we checked, so the sizes hold there too.
 
 The most important line in the project is the one between the first and the third: **the data decides who wins, physics only decides how they fall.** This is not a promise but a wall. The two Rust programs do not know about each other, and every check tries to get through from both sides. The tumbler is handed blocks and a push, never a school or a number, so it could not change a result if it wanted to.
 
@@ -69,14 +69,14 @@ The page is built in layers. Each one works without the ones above it.
 
 | Layer | If it is missing |
 |---|---|
-| 4. Falling blocks | the losing tower goes dark instead |
+| 4. Falling blocks | the losing tower turns pale instead |
 | 3. The 3D picture | the same numbers are in the faders and the table |
-| 2. Live results, in Rust | the page keeps the result it was built with, and says that the faders rest |
+| 2. Live results, in Rust | the page keeps the result it was built with, and says that the faders are switched off |
 | 1. Words and a table, plain HTML | this layer is always there |
 
 So we build from the bottom up, and there is something good to hand in at any time.
 
-The picture itself has steps too. When a computer is too slow for it, the page draws a simpler one: fewer dots, no smooth edges, no glow. There are five steps. On our computer, without the help of its graphics card, they took 429, 334, 84, 37 and 20 thousandths of a second for each picture. If even the last one is too slow, the picture stands still.
+The picture itself has steps too. The turning globe is most of the work. When a computer is too slow for it, the page draws what moves with fewer dots, in up to four steps. As soon as nothing moves, the picture is drawn once more, as sharp as the screen allows. If fewer dots are not enough, the globe no longer flies from town to town but jumps there. Only if even the falling towers are too much does the picture stand still. A match that is being played then ends at once, with its result. And while nothing moves, nothing is drawn, so a page that rests leaves the computer in peace.
 
 ## How to read the Rust
 
@@ -108,7 +108,7 @@ A good first change: in [dial.rs](../crates/tumbler/src/dial.rs), give the calm 
 | Risk | What we do about it |
 |---|---|
 | It is slow on an ordinary laptop | Not yet tried on one. The page steps down by itself, see above |
-| A browser other than Chrome shows something else | Tried on 24 December in Firefox 162 and in the engine of Safari 27.2, at laptop and phone size: same results, same picture, and the menus, the keyboard and a finger work. That was a single try. Our tests visit the page only in Chrome. A real iPhone is still to be tried |
+| A browser other than Chrome shows something else | Tried on 25 December in Firefox 162 and in the engine of Safari 27.2, at laptop and phone size: same results, same picture, and the menus, the keyboard, a mouse and a finger work. A match was played to its end in both. [A test](../apps/web/tests/other-browsers.test.js) repeats this wherever these two are installed. GitHub visits the page only in Chrome. A real iPhone is still to be tried |
 | 3D pieces made elsewhere are too heavy | None are in the site yet. Each will have a limit, and a script will check it before the piece gets in |
-| Somebody has an old browser | The page is made for Chrome 120, Firefox 117, Safari 17.2 and everything newer. All three are from 2023, and the limit is [how our style sheet is written](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Nesting_selector#browser_compatibility). In an older one the page may look untidy or stay at layer 1. Not tried |
+| Somebody has an old browser | The page is made for Chrome 124, Firefox 128, Safari 17.4 and everything newer. All three are from 2024. Older ones lack something that we use: Chrome [faders that stand upright](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range#browser_compatibility), Firefox [lengths with a name of their own](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@property#browser_compatibility), and Safari [a way to wait until one of two things happens](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/any_static#browser_compatibility). There the page may look untidy, or stay at layer 1. Not tried |
 | A new version of a library breaks something | Exact versions are fixed in the project. From 8 January until the contest we upgrade only to close a security hole |

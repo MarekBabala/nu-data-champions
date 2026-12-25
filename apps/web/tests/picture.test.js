@@ -1,12 +1,12 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.3.1 (6 edits)
+ * - Version: 1.4.0 (7 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 12:03 CST by Marek Babala (counts pictures, not seconds, so a slow computer passes)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 02:35 CST by Marek Babala (slow computers, low windows, and double clicks)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
  * WEB-4, WEB-5 and WEB-6).
@@ -20,6 +20,7 @@
 import { describe, expect, test } from 'bun:test';
 import {
   choose,
+  colorsAlong,
   LIMIT,
   lift,
   openBrowser,
@@ -28,7 +29,7 @@ import {
   picture,
   score,
   serve,
-  text,
+  steady,
   tooFaint,
   turn,
   turnToPicture,
@@ -37,7 +38,12 @@ import {
 
 const HERE = import.meta.dir;
 const { chrome, site, open } = await openBrowser();
-const PHONE = { calm: false, size: [360, 820], prepare: ownClock };
+/** The key that plays the match says one of these two. */
+const [PLAY, SKIP] = ['Play the match', 'Skip the match'];
+const button = (page) => page.evaluate(() => document.querySelector('#play').textContent);
+
+/** A phone that is so long that the towers are in sight from the start. */
+const PHONE = { calm: false, size: [360, 1100], prepare: ownClock };
 
 /** Gives the window another width, and waits until the picture has heard of it. */
 async function resize(page, [width, height]) {
@@ -47,11 +53,12 @@ async function resize(page, [width, height]) {
   while ((await wide()) === before) await page.waitForTimeout(20);
 }
 
-/** The part of the page with the towers in it, as a text that can be compared. */
-async function towers(page) {
-  const clip = await page.locator('#view').boundingBox();
+/** A part of the page as a text that can be compared: the towers, or the globe with its signs. */
+async function photo(page, part) {
+  const clip = await page.locator(part).boundingBox();
   return (await page.screenshot({ clip })).toString('base64');
 }
+const towers = (page) => photo(page, '#view');
 
 /** Sets a fader, and tells the page about it. */
 const setFader = (page, band, value) =>
@@ -71,7 +78,7 @@ describe.skipIf(!chrome)('the picture', () => {
         await turn(page, time);
         expect(await tooFaint(page, words)).toEqual([]);
       }
-      // From two schools in the middle of the country over New York to the lights of Los Angeles.
+      // From two schools in the middle of the country to the East Coast, and from there to Los Angeles.
       for (const schools of [
         ['Rutgers', 'Maryland'],
         ['UCLA', 'USC'],
@@ -84,7 +91,7 @@ describe.skipIf(!chrome)('the picture', () => {
           expect([schools, await tooFaint(page, words)]).toEqual([schools, []]);
         }
         // The names of the towns come back once the flight is over.
-        expect(await page.locator('.town:visible').count()).toBe(2);
+        expect(await page.locator('.town .name:visible').count()).toBe(2);
         expect([schools, await tooFaint(page, await lift(page))]).toEqual([schools, []]);
       }
       await context.close();
@@ -98,7 +105,7 @@ describe.skipIf(!chrome)('the picture', () => {
       const { context, page, problems } = await open(PHONE);
       const zero = page.getByRole('button', { name: 'All at zero' });
       await turnToPicture(page);
-      await page.locator('#play').click(); // It says "Skip" now, and ends the flight and the first match.
+      await page.locator('#play').click(); // It says SKIP now, and ends the flight and the first match.
       await zero.click();
       await turnToRest(page);
       const before = await towers(page);
@@ -116,18 +123,79 @@ describe.skipIf(!chrome)('the picture', () => {
   );
 
   test.concurrent(
+    'on a phone the match waits until the towers are in sight, and the key that plays it brings them there',
+    async () => {
+      const { context, page, problems, loaded } = await open({ calm: false, size: [390, 844], prepare: ownClock });
+      const below = () =>
+        page.evaluate(() => Math.round(document.querySelector('#view').getBoundingClientRect().bottom - innerHeight));
+      await turnToPicture(page);
+      await turn(page, 8); // The flight takes 4.5 seconds, and the match would be well under way.
+      expect(await below()).toBeGreaterThan(50);
+      expect(await button(page)).toBe(PLAY);
+      expect(loaded.filter((url) => url.includes('tumbler'))).toEqual([]); // Nothing falls yet, so nobody needs physics.
+      await page.evaluate(() => scrollBy(0, 200));
+      while ((await button(page)) !== SKIP) await page.waitForTimeout(20);
+      while ((await button(page)) === SKIP) await turn(page, 0.5);
+      expect(loaded.filter((url) => url.includes('tumbler'))).not.toEqual([]);
+
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.getByRole('button', { name: 'Know my teachers' }).click();
+      await turn(page, 2);
+      expect([await button(page), (await below()) > 50]).toEqual([PLAY, true]);
+      await page.locator('#play').click();
+      while ((await below()) > 0) await page.waitForTimeout(20);
+      while ((await button(page)) !== SKIP) await page.waitForTimeout(20);
+      expect(problems).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  // A window of 1280 by 720 at 400% zoom. The bar with the score takes a third of it, so the towers never fill it.
+  test.concurrent(
+    'the key plays the match also where the window is lower than the towers',
+    async () => {
+      const { context, page, problems } = await open({ calm: false, size: [320, 180], prepare: ownClock });
+      await turnToPicture(page);
+      await turn(page, 5);
+      expect(await button(page)).toBe(PLAY);
+      await page.locator('#play').click();
+      while ((await button(page)) !== SKIP) await page.waitForTimeout(20);
+      expect(problems).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'a window that gets another size ends the match, because its towers are new ones',
+    async () => {
+      const { context, page, problems } = await open(PHONE);
+      await turnToPicture(page);
+      await turn(page, 0.3);
+      expect(await button(page)).toBe(SKIP);
+      await resize(page, [844, 390]);
+      await turn(page, 0.2);
+      expect(await button(page)).toBe(PLAY);
+      expect(await score(page)).toEqual(['8', '11']);
+      expect(problems).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
     'somebody who asks for less motion in the middle of a match gets it at once',
     async () => {
       const { context, page, problems } = await open(PHONE);
       await turnToPicture(page);
-      const button = () => page.evaluate(() => document.querySelector('#play').textContent);
       await turn(page, 0.3);
-      expect(await button()).toBe('Skip');
+      expect(await button(page)).toBe(SKIP);
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      while ((await button()) === 'Skip') await page.waitForTimeout(20); // Until the page has heard of it.
+      while ((await button(page)) === SKIP) await page.waitForTimeout(20); // Until the page has heard of it.
       expect(await score(page)).toEqual(['8', '11']);
       await turn(page, 0.2);
-      expect(await page.locator('.town:visible').count()).toBe(2); // They show once the flight is over.
+      expect(await page.locator('.town .name:visible').count()).toBe(2); // They show once the flight is over.
       expect(problems).toEqual([]);
       await context.close();
     },
@@ -139,25 +207,111 @@ describe.skipIf(!chrome)('the picture', () => {
   test.concurrent(
     'and gets it at once while the pictures run by themselves',
     async () => {
-      const { context, page } = await open({ calm: false, size: [360, 640] });
+      const { context, page } = await open({ calm: false, size: PHONE.size });
       await picture(page);
-      await page.waitForFunction(() => document.querySelector('#play').textContent === 'Skip');
+      while ((await button(page)) !== SKIP) await page.waitForTimeout(20);
       await page.waitForTimeout(500);
       // Counts the pictures in which the match goes on although the wish is known. No matter how slow the computer is,
       // the flight alone takes fifty.
       const late = page.evaluate(
-        () =>
+        (skip) =>
           new Promise((resolve) => {
             let pictures = 0;
             requestAnimationFrame(function look() {
-              if (document.querySelector('#play').textContent !== 'Skip') return resolve(pictures);
+              if (document.querySelector('#play').textContent !== skip) return resolve(pictures);
               if (matchMedia('(prefers-reduced-motion: reduce)').matches) pictures += 1;
               requestAnimationFrame(look);
             });
           }),
+        SKIP,
       );
       await page.emulateMedia({ reducedMotion: 'reduce' });
       expect(await late).toBeLessThan(5);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'a slow computer draws fewer dots, then does without the flight, and only in the end without the falls',
+    async () => {
+      const { context, page, problems } = await open({ calm: false, size: [1200, 700], prepare: ownClock });
+      const pace = (seconds) =>
+        page.evaluate((time) => {
+          globalThis.step = time;
+        }, seconds);
+      const state = () =>
+        page.evaluate(() => ({
+          dots: Number((document.querySelector('#stage').width / innerWidth).toFixed(1)),
+          landed: document.querySelector('.town').hidden === false,
+          picture: document.documentElement.dataset.picture,
+          button: document.querySelector('#play').textContent,
+        }));
+      await pace(0.02); // Fifty pictures a second while the page looks how fast this screen is.
+      await turnToPicture(page);
+      await turn(page, 1);
+      expect(await state()).toEqual({ dots: 1, landed: false, picture: 'on', button: SKIP });
+      await pace(0.1); // Now it takes five times as long for each. A second later the page has noticed.
+      await turn(page, 1.1);
+      expect(await state()).toEqual({ dots: 0.7, landed: false, picture: 'on', button: SKIP });
+      await turn(page, 1.3); // The whole flight takes 4.5 seconds. This one ends here, and the globe is sharp again.
+      expect(await state()).toEqual({ dots: 1, landed: true, picture: 'on', button: SKIP });
+      await turn(page, 1.9);
+      // The falls begin now, once the physics is here. It comes in its own time, and until then no picture is drawn.
+      while (await page.evaluate(() => globalThis.resting())) await page.waitForTimeout(20);
+      await turn(page, 0.1);
+      expect(await state()).toEqual({ dots: 0.7, landed: true, picture: 'on', button: SKIP });
+      await turn(page, 0.6);
+      expect(await state()).toEqual({ dots: 1, landed: true, picture: 'still', button: PLAY });
+      // Everything stands, the words are the same, and nothing offers to play any more.
+      await turnToRest(page);
+      expect(await page.locator('#play:visible, #goat:visible').count()).toBe(0);
+      expect(await score(page)).toEqual(['8', '11']);
+      const before = await towers(page);
+      await page.getByRole('button', { name: 'All at zero' }).click();
+      await turnToRest(page);
+      await page.getByRole('button', { name: 'Money matters' }).click();
+      await turnToRest(page);
+      expect(await towers(page)).toBe(before);
+      expect(problems).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'a computer that is quick only with fewer dots plays the whole match with them, and what rests is sharp again',
+    async () => {
+      const { context, page, problems } = await open({ ...PHONE, dots: 2, prepare: ownClock });
+      const dots = () => page.evaluate(() => document.querySelector('#stage').width / innerWidth);
+      await page.evaluate(() => {
+        const picture = document.querySelector('#stage');
+        // Fifty pictures a second with one dot for each pixel, and ten with more than that.
+        Object.defineProperty(globalThis, 'step', { get: () => (picture.width > innerWidth ? 0.1 : 0.02) });
+      });
+      await turnToPicture(page);
+      const seen = new Set();
+      while ((await button(page)) === SKIP) {
+        await turn(page, 0.2);
+        seen.add((await dots()).toFixed(1));
+      }
+      expect(await page.evaluate(() => document.documentElement.dataset.picture)).toBe('on');
+      expect([...seen].sort()).toEqual(['1.0', '1.4', '2.0']);
+      await turnToRest(page);
+      expect(await dots()).toBe(2);
+      // It remembers what is quick enough, so the fall of a single tower is not slow at first. For that the picture changes
+      // its sharpness twice, and not whenever one motion ends and the next one begins.
+      await page.evaluate(() => {
+        globalThis.changes = [];
+        const picture = document.querySelector('#stage');
+        new MutationObserver(() => globalThis.changes.push(picture.width / innerWidth)).observe(picture, {
+          attributeFilter: ['width'],
+        });
+      });
+      await setFader(page, 6, 9);
+      await turnToRest(page);
+      expect(await page.evaluate(() => globalThis.changes)).toEqual([1, 2]);
+      expect(problems).toEqual([]);
       await context.close();
     },
     LIMIT,
@@ -178,7 +332,7 @@ describe.skipIf(!chrome)('the picture', () => {
       bring();
       await picture(page);
       await page.waitForSelector('#play:enabled');
-      expect(await text(page, '#play')).toBe('Play the match');
+      expect(await button(page)).toBe(PLAY);
       expect(problems).toEqual([]);
       await context.close();
     },
@@ -194,13 +348,13 @@ describe.skipIf(!chrome)('the picture', () => {
         if (request.url().includes('tumbler_bg')) asked += 1;
       });
       await turnToPicture(page);
-      await page.locator('#play').click(); // "Skip"
+      await page.locator('#play').click(); // SKIP
       await page.getByRole('button', { name: 'All at zero' }).click();
       await setFader(page, 6, 11); // A match of a single lane is a short one.
-      await page.locator('#play').click();
-      expect(await text(page, '#play')).toBe('Skip');
-      while ((await text(page, '#play')) === 'Skip') await turn(page, 0.5);
-      expect(await text(page, '#play')).toBe('Play the match');
+      await page.locator('#play').dblclick(); // The second half of a double click does not call off what the first began.
+      expect(await button(page)).toBe(SKIP);
+      while ((await button(page)) === SKIP) await turn(page, 0.5);
+      expect(await button(page)).toBe(PLAY);
       expect(await score(page)).toEqual(['0', '11']);
       expect(asked).toBe(1);
       // A file that does not come is not asked for again: not at every move, and not in a window of another size.
@@ -211,19 +365,60 @@ describe.skipIf(!chrome)('the picture', () => {
       await resize(page, PHONE.size);
 
       await turnToRest(page);
-      const before = await towers(page);
+      const parts = () => Promise.all(['#globe', '#view'].map((part) => photo(page, part)));
+      const before = await parts();
       await page.evaluate(() => {
         const canvas = document.querySelector('#stage');
         globalThis.card = canvas.getContext('webgl2').getExtension('WEBGL_lose_context');
-        canvas.addEventListener('webglcontextlost', () => canvas.setAttribute('data-lost', ''));
-        canvas.addEventListener('webglcontextrestored', () => canvas.setAttribute('data-back', ''));
+        document.addEventListener('webglcontextlost', () => canvas.setAttribute('data-lost', ''), true);
+        document.addEventListener('webglcontextrestored', () => canvas.setAttribute('data-back', ''), true);
         globalThis.card.loseContext();
       });
       await page.waitForSelector('#stage[data-lost]'); // The page has to hear of the loss before the card can come back.
       await page.evaluate(() => globalThis.card.restoreContext());
       await page.waitForSelector('#stage[data-back]');
+      expect(await parts()).toEqual(before);
+      // The next picture draws only what changes, and leaves the globe alone.
+      await setFader(page, 6, 9);
+      await setFader(page, 6, 10);
       await turnToRest(page);
-      expect(await towers(page)).toBe(before);
+      expect(await parts()).toEqual(before);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'when the words above it need more room, the globe moves down with everything that belongs to it',
+    async () => {
+      const { context, page, problems } = await open({ size: [390, 1040], prepare: steady });
+      await picture(page);
+      /** Where the globe, its two poles and the towers are, and the colors along three lines down through each of them. */
+      const see = async () => {
+        const boxes = await Promise.all(
+          ['#globe', '#view', '.town.first .pole', '.town.second .pole'].map((part) =>
+            page.locator(part).boundingBox(),
+          ),
+        );
+        const lines = boxes.slice(0, 2).flatMap(({ y, width, height }) =>
+          [0.2, 0.5, 0.8].map((part) => {
+            const top = Math.round(y);
+            return { x: part * width, top, bottom: top + Math.floor(height), wide: 2 };
+          }),
+        );
+        return { tops: boxes.map(({ y }) => Math.round(y)), colors: (await colorsAlong(page, lines)).flat(2) };
+      };
+      const before = await see();
+      await page.evaluate(() => {
+        const story = document.querySelector('.story');
+        story.style.paddingTop = `${Number.parseFloat(getComputedStyle(story).paddingTop) + 60}px`;
+        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const after = await see();
+      expect(after.tops).toEqual(before.tops.map((top) => top + 60));
+      expect(after.colors.length).toBe(before.colors.length);
+      expect(Math.max(...after.colors.map((color, i) => Math.abs(color - before.colors[i])))).toBeLessThan(12);
+      expect(problems).toEqual([]);
       await context.close();
     },
     LIMIT,
@@ -271,6 +466,8 @@ describe.skipIf(!chrome)('the picture', () => {
       await page.locator('.band[data-band="6"] input').press('ArrowDown');
       await page.waitForTimeout(1500);
       expect(loaded.filter((url) => url.includes('tumbler'))).toEqual([]);
+      const licences = await page.locator('footer a[href$="notices.txt"]').evaluate((link) => link.href);
+      expect([licences.startsWith(address), (await fetch(licences)).status]).toEqual([true, 200]);
       expect(problems).toEqual([]);
       await context.close();
       await other.stop(true);

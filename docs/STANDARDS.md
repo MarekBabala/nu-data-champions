@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 11:19 CST
 >
-> **Document Edited:** 2026-12-24 11:19 CST (taken from our list of decisions, for the public)
+> **Document Edited:** 2026-12-25 02:35 CST (the university's link for accessibility concerns)
 
 This is a personal project, made at Northwestern University Libraries, and it follows [Northwestern's coding standards](https://sdcc.entapp.northwestern.edu/llms.txt) as any project of the university would. Our own rules stand in [AGENTS.md](../AGENTS.md). A rule that is quietly broken is worth nothing, so this page says where we do something else, and why.
 
@@ -18,6 +18,7 @@ We read the [general coding standards](https://sdcc.entapp.northwestern.edu/codi
 | Teams SHOULD use the Northwestern GitHub enterprise instance | A personal GitHub account | It is a personal contest entry, and the page's address belongs to that account |
 | Applications SHOULD serve their files from a server or CDN that Northwestern controls | GitHub Pages | It needs no server of ours. The page gets everything from its own address and nothing from a third one |
 | Web applications SHOULD have error monitoring | None | It would send visitors' data somewhere. The page checks its own results instead, and says so if something is wrong |
+| Websites of the university should link to its form "Report a Digital Accessibility Concern" at the foot of each page ([Digital Accessibility Policy](https://www.northwestern.edu/accessibility/digital-accessibility/policies-standards/digital-accessibility-policy.pdf), section VII) | No such link. The page and the README ask people to tell us on GitHub what does not work for them | The policy speaks of websites made for the business of the university, and its office sends each report to the owner of such a site. This is a personal entry at a GitHub address. We keep the level that the policy asks for, WCAG 2.1 AA, all the same. The link comes in before the page moves to an address of the library |
 | Lockfiles SHOULD be watched for security updates | [check_versions.py](../scripts/check_versions.py) asks about every library, also those deep inside other ones. We run it by hand before each release | It also knows which holes cannot reach us (below), and stops at every new one |
 | Release notes SHOULD be created for each release | None yet | The page is still growing. The first finished version gets a number and a note |
 | Teams SHOULD choose packages that are actively maintained | `openpyxl` (last release June 2024) and its helper `et-xmlfile` | They read Excel files that never change, on our own computer. No security hole is known, and a reader of our own would be worse |

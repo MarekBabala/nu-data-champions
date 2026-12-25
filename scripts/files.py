@@ -1,11 +1,11 @@
 """Keep every file purposeful: in the right place, with a true header at the top.
 
-Version:          1.7.0 (11 edits)
+Version:          1.7.1 (12 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:46 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:38 CST by Marek Babala (headers for workflows, homes for the licence and private things)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 02:35 CST by Marek Babala (names for .avif pictures, and a truer line for the stage)
+Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  rules FILE-1, FILE-2, HDR-1 and HDR-2 in AGENTS.md. Every code file says why it exists, how
           many edits it has had, who made it, who edited it last, which AI agent helped, and what goes
@@ -54,7 +54,7 @@ HOMES = {
     "apps/web/public/": "Pictures, 3D pieces and licence texts that the browser loads as they are.",
     "apps/web/src/pages/": "One file for each page of the site.",
     "apps/web/src/engines/": "The two doors from the page to the Rust programs.",
-    "apps/web/src/stage/": "The 3D scene: camera, light, Earth, board and towers.",
+    "apps/web/src/stage/": "The picture: cameras, light, the globe and the signs on it, the shelf and its towers.",
     "apps/web/src/styles/": "How the page looks.",
     "apps/web/src/": "What the page does: faders, scores and the match itself.",
     "apps/web/tests/": "Tests for the page: its words, its numbers, its towers, and a visit with a real browser.",
@@ -75,7 +75,7 @@ HOMES = {
 SNAKE, KEBAB, UPPER = r"[a-z0-9_]+", r"[a-z0-9]+([.-][a-z0-9]+)*", r"[A-Z0-9]+(-[A-Z0-9]+)*"
 NAMES = {
     SNAKE: ("snake_case", {".py", ".rs"}),
-    KEBAB: ("kebab-case", CODE - {".py", ".rs"} | {".csv", ".json", ".webp", ".glb", ".txt"}),
+    KEBAB: ("kebab-case", CODE - {".py", ".rs"} | {".avif", ".csv", ".glb", ".json", ".txt"}),
     UPPER: ("UPPER-CASE", {".md"}),
 }
 
