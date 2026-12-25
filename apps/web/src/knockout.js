@@ -1,11 +1,11 @@
 /**
  * The knockout of all 18 schools on the page: its sheet, the key that draws the lots, and how much the draw matters.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.0.1 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 03:19 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 03:19 CST by Marek Babala (created)
+ * - Last edited: 2026-12-25 16:57 CST by Marek Babala (after a shuffle the key and the news stay right)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: writes what the referee says into the sheet that is on the page already, and shuffles the names when somebody
@@ -26,6 +26,8 @@ const TIME = { gather: 340, riffle: 380, card: 42, deal: 330, round: 270 };
 /** So many draws are played in one go, and so many milliseconds of a picture may go by with them (rule WEB-3). */
 const PIECE = 1000;
 const PATIENCE = 6;
+/** The room above the key that was pressed when the page moves down to the sheet, in pixels. */
+const AIR = 12;
 
 export function openKnockout({ box, league, referee, calm, onPick }) {
   const { schools, measures } = league;
@@ -239,6 +241,13 @@ export function openKnockout({ box, league, referee, calm, onPick }) {
     for (const one of [...gathered, ...dealt]) one.cancel();
   }
 
+  /** Brings the sheet into sight, but only as far as the key that was pressed stays there too. */
+  function showSheet() {
+    const key = find('#randomize').getBoundingClientRect().top;
+    const down = Math.min(sheet.getBoundingClientRect().bottom - innerHeight, key - AIR);
+    if (down > 0) scrollBy({ top: down, behavior: 'smooth' });
+  }
+
   /** Another draw. The names are shuffled in sight, and then the sheet fills round by round. */
   async function draw() {
     stop();
@@ -257,7 +266,7 @@ export function openKnockout({ box, league, referee, calm, onPick }) {
     say(texts.final, '');
     reveal(0);
     sheet.setAttribute('data-shuffling', '');
-    sheet.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    showSheet();
     try {
       await shuffle(mine.signal);
       sheet.removeAttribute('data-shuffling');
@@ -289,6 +298,7 @@ export function openKnockout({ box, league, referee, calm, onPick }) {
       mix = faders;
       now = referee.knockout(mix, number);
       say(find('#wishes'), wishes(measures, mix));
+      say(texts.news, ''); // What was said of the last draw is no longer true.
       writeAll();
       count();
     },

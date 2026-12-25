@@ -1,11 +1,11 @@
 /**
  * Plays with the knockout on the page as a visitor would: draws lots, moves faders, and looks at single games.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 03:22 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 03:22 CST by Marek Babala (created)
+ * - Last edited: 2026-12-25 16:57 CST by Marek Babala (small screens, and news that is no longer true)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the sheet has 17 games, and one wrong name in it would tell a wrong story. Does it always show what the referee
@@ -154,11 +154,11 @@ describe.skipIf(!chrome)('the knockout', () => {
       }
       expect(seen.size).toBeGreaterThan(9);
 
-      // While a fader moves, only the match above speaks.
-      const before = await news();
+      // While a fader moves, only the match above speaks. What was said of the last draw is gone, because another school
+      // may win now, and a screen reader would still find the old one beside it.
       await page.locator('.band[data-band="6"] input').press('ArrowDown');
       expect(await text(page, '#wishes')).toStartWith('Price +7');
-      expect(await news()).toBe(before);
+      expect(await news()).toBe('');
 
       // With winter sun alone two schools share the first place. The page does not call one of them the better one.
       await page.getByRole('button', { name: 'All at zero' }).click();
@@ -262,6 +262,27 @@ describe.skipIf(!chrome)('the knockout', () => {
       expect(await findings(page)).toEqual([]);
       expect(problems.filter((problem) => !/stage|ERR_FAILED|3D/.test(problem))).toEqual([]);
       await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'on a small screen the page shows the sheet, and the key that was pressed stays in sight',
+    async () => {
+      for (const size of [
+        [320, 568],
+        [844, 390],
+        [1440, 900],
+      ]) {
+        const { context, page } = await open({ calm: false, size, without: NO_PICTURE });
+        await picture(page);
+        const key = page.getByRole('button', { name: 'Randomize' });
+        await key.press('Enter');
+        await settled(page);
+        const { top, bottom } = await key.evaluate((one) => one.getBoundingClientRect().toJSON());
+        expect([size, top >= 0, bottom <= size[1]]).toEqual([size, true, true]);
+        await context.close();
+      }
     },
     LIMIT,
   );
