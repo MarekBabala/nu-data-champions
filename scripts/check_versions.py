@@ -1,11 +1,11 @@
 """Is everything we use still the newest, free of known security holes, and installed here?
 
-Version:          1.1.3 (4 edits)
+Version:          1.1.4 (5 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 03:02 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 08:56 CST by Marek Babala (a new Rust waits a day too, like every other tool)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 18:53 CST by Marek Babala (a release that names only its day waits until it is over)
+Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  rule CODE-4 in AGENTS.md: the newest stable version of everything, pinned to the exact
           number. Nobody remembers to look at a dozen websites, so this script asks them all at once.
@@ -39,6 +39,7 @@ from files import ROOT
 # Northwestern's advice: let others find a bad release first.
 SETTLED = timedelta(days=1)
 NUMBER = re.compile(r"\d+\.\d+\.\d+(\.\d+)?")  # Descriptions of types carry their date as a fourth number.
+DAY = re.compile(r"\d{4}-\d\d-\d\d")
 # Security holes that we have looked at and can live with, and why. A new one has to be looked at again.
 ACCEPTED = {
     "Pillow: only its ImageMath, which we do not use; no repaired version is out yet": {"GHSA-rr9w-vmjp-9cg9"},
@@ -84,14 +85,18 @@ def order(version: str) -> tuple[int, ...]:
     return tuple(int(part) for part in version.split("."))
 
 
-def newest_settled(released: dict[str, str]) -> str:
+def came_out(when: str) -> datetime:
+    """The moment of a release. Rust names only the day. Then it may have been the last minute of it, in world time."""
+    moment = datetime.fromisoformat(when)
+    if DAY.fullmatch(when):
+        moment = moment.replace(tzinfo=UTC) + timedelta(days=1)
+    return moment.astimezone(UTC)
+
+
+def newest_settled(released: dict[str, str], now: datetime | None = None) -> str:
     """The highest finished version that has been out for at least a day."""
-    limit = datetime.now(UTC) - SETTLED
-    ready = [
-        version
-        for version, when in released.items()
-        if NUMBER.fullmatch(version) and datetime.fromisoformat(when).astimezone(UTC) <= limit
-    ]
+    limit = (now or datetime.now(UTC)) - SETTLED
+    ready = [version for version, when in released.items() if NUMBER.fullmatch(version) and came_out(when) <= limit]
     return max(ready, key=order)
 
 

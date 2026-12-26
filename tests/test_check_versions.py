@@ -1,11 +1,11 @@
 """Tests for scripts/check_versions.py: the part that decides, without asking anybody on the internet.
 
-Version:          1.2.0 (3 edits)
+Version:          1.2.1 (4 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 04:56 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 08:56 CST by Marek Babala (a Rust that came out today has to wait)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 18:53 CST by Marek Babala (a release that names only its day, at any hour)
+Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  the script says which version is the newest one we should use and which security holes are
           new. Both answers would look fine if they were wrong.
@@ -36,6 +36,14 @@ class CheckVersions(unittest.TestCase):
     def test_a_rust_that_came_out_today_has_to_wait_like_everything_else(self) -> None:
         notes = f"Version 1.101.0 ({ago(1)[:10]})\n===\n- New things\n\nVersion 1.100.1 (2026-11-27)\n===\n"
         self.assertEqual(check_versions.newest_settled(check_versions.rust_releases(notes)), "1.100.1")
+
+    def test_a_release_that_names_only_its_day_waits_a_full_day_after_it_at_any_hour(self) -> None:
+        released = {"1.101.0": "2026-12-25", "1.100.1": "2026-11-27"}
+        # GitHub's computer asked at nine minutes to one at night, world time, and thought that the day was over.
+        for hour, newest in (("26T00:51", "1.100.1"), ("26T23:59", "1.100.1"), ("27T00:00", "1.101.0")):
+            with self.subTest(hour):
+                now = datetime.fromisoformat(f"2026-12-{hour}+00:00")
+                self.assertEqual(check_versions.newest_settled(released, now), newest)
 
     def test_only_an_exact_version_counts_as_a_pin(self) -> None:
         for pin, sign in (("=0.2.130", "="), ("==0.2.130", "=="), ("0.2.130", ""), ("bun@0.2.130", "bun@")):
