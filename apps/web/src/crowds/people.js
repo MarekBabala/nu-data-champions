@@ -1,18 +1,19 @@
 /**
  * Draws the people: one figure for every application, more than a million at once.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 17:18 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 17:18 CST by Marek Babala (created)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (people stand in slices too, and graduates get a cap)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: a circle says "many". Only when you come down to it and find that it is made of people do you feel how many.
  * So nothing here stands for ten or for a thousand: each application has its own figure and its own place.
  *
- * Inputs: a canvas. For each picture the crowds (where, how many, how many of them selected and came, their colors), the
- * eye of the visitor, and how far the story is.
+ * Inputs: a canvas. For each picture the crowds (where, how many, how many of them selected and came, how many belong to the
+ * smaller of two groups, their colors), the eye of the visitor, how far the story is, and how far the rings have become
+ * slices.
  *
  * Outputs: the picture. It never decides or counts anything: the graphics card gets the three numbers of each school from
  * the page and draws that many figures.
@@ -22,7 +23,7 @@
 import { GRAY, INK, PAPER, pale, parts } from './colors.js';
 
 /** How wide the eye opens, from top to bottom, in radians. */
-const OPEN = 0.66;
+export const OPEN = 0.66;
 /** One figure has the room of a square with this side. Everything below is measured in these steps. */
 export const STEP = Math.SQRT2;
 /** From this many steps down the eye begins to lift towards the horizon, and here it has arrived. */
@@ -42,10 +43,12 @@ precision highp int;
 uniform mat4 eye;
 uniform vec2 middle;          // of this crowd, in steps from the point we look at
 uniform uvec3 people;         // applied, selected, came
+uniform uint parted;          // so many belong to the first of two groups. 0: there is only one
 uniform uint mask;            // the next power of two, less one
 uniform float gathered;       // 0: all stand mixed. 1: everybody has walked to the others with the same answer
 uniform float selected;       // 0 to 1: how many of the selected know it already
 uniform float came;           // 0 to 1: how many of them have decided
+uniform float sliced;         // 0: the same answers stand in rings. 1: they stand in the slices of a pie
 uniform float focal, dots;    // how large one step is at a distance of one, and how many dots a pixel has
 uniform vec3 gray, palest, full, head, ink;
 out vec3 body, top, cap;
@@ -56,6 +59,32 @@ vec2 place(uint k) {
   // The golden angle in two parts. A single product would lose its last digits in a large crowd.
   float turn = fract(fract(float(k >> 9u) * 0.566597786) + fract(float(k & 511u) * 0.381966011));
   return far * vec2(cos(6.283185307 * turn), sin(6.283185307 * turn));
+}
+
+// The same circle, cut like a pie: whoever came has the first slice, clockwise from the top, then the other selected ones,
+// then the rest. Everybody still has the same room, so each slice is as large as its number of people.
+//
+// Or it is parted in two groups. Then each has a slice of its own, and is filled from the middle: first with those of the
+// group who made it, then with the others. How far out the color reaches says how many made it, for both on one scale.
+vec2 slice(uint k) {
+  uint from, own, all;
+  if (parted == 0u) {
+    uvec2 part = k < people.z ? uvec2(0u, people.z) : k < people.y ? uvec2(people.z, people.y) : uvec2(people.y, people.x);
+    from = part.x;
+    own = k - part.x;
+    all = part.y - part.x;
+  } else {
+    uint missed = parted - people.z; // so many of the first group did not make it
+    bool made = k < people.y;
+    bool first = made ? k < people.z : k - people.y < missed;
+    own = made ? (first ? k : k - people.z) : first ? k - people.y + people.z : k - missed - people.z;
+    from = first ? 0u : parted;
+    all = first ? parted : people.x - parted;
+  }
+  float far = sqrt((float(own) + 0.5) / float(all) * float(people.x) * 2.0 / 3.14159265);
+  float across = fract(fract(float(own >> 9u) * 0.433402240) + fract(float(own & 511u) * 0.6180339887));
+  float turn = (float(from) + across * float(all)) / float(people.x) * 6.283185307;
+  return far * vec2(sin(turn), cos(turn));
 }
 
 uint mixed(uint k) {
@@ -87,11 +116,12 @@ void main() {
 
   float walk = clamp((gathered * 1.45 - own * 0.45), 0.0, 1.0);
   walk = walk * walk * (3.0 - 2.0 * walk);
-  vec2 at = middle + mix(place(mixed(k)), place(k), walk) + (vec2(other, fract(own * 37.3)) - 0.5) * 0.95;
+  vec2 at = middle + mix(place(mixed(k)), mix(place(k), slice(k), sliced), walk) + (vec2(other, fract(own * 37.3)) - 0.5) * 0.95;
   gl_Position = eye * vec4(at, 0.0, 1.0);
 
   // From far away a dot that covers as much as its place. Near by a figure, a little larger or smaller than the next one.
-  float far = focal * 1.13 / gl_Position.w;
+  // The students are fewer, so each of their dots is seen by itself. They are wide enough to hide most of the paper.
+  float far = focal * (parted > 0u ? 1.65 : 1.13) / gl_Position.w;
   float tall = focal * (1.75 + 0.4 * fract(own * 53.0)) / gl_Position.w;
   figure = smoothstep(7.0, 16.0, tall / dots);
   float size = mix(far, tall, figure);
@@ -105,8 +135,8 @@ void main() {
   vec3 coat = wanted ? mix(quiet, mix(palest, full, comes ? decided : 0.0) * mix(1.0, light, figure), knows) : quiet;
   body = coat;
   vec3 plain = mix(coat, vec3(1.0), 0.18);
-  // Whoever comes puts on a cap in the second color of the school.
-  float own_cap = wanted && comes ? knows * decided : 0.0;
+  // Whoever comes puts on a cap in the second color of the school. And so does everybody who finished.
+  float own_cap = !wanted ? 0.0 : parted > 0u ? knows : comes ? knows * decided : 0.0;
   cap = mix(plain, head, own_cap);
   top = mix(plain, mix(coat, vec3(1.0), 0.5), own_cap);
 }`;
@@ -196,6 +226,26 @@ function eyeAt(height, shape) {
   return multiply(lens, [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, back(x), back(y), back(z), 1]);
 }
 
+/** Which spot on the ground is seen at `x`, `y` of the picture (from -1 to 1, up is more), in steps from the point the eye
+ * looks at. Above the horizon there is none. */
+export function groundAt(height, shape, x, y) {
+  const lift = lifted(height);
+  const [sine, cosine, wide] = [Math.sin(lift), Math.cos(lift), Math.tan(OPEN / 2)];
+  const [up, sinks] = [y * wide * cosine + sine, y * wide * sine - cosine];
+  if (sinks > -0.01) return null;
+  const far = (cosine * height + (height < 60 ? 0.7 : 0)) / -sinks;
+  return [far * x * wide * shape, far * up - sine * height];
+}
+
+/** The other way round: where a spot on the ground is in the picture, from -1 to 1. Behind the eye there is none. */
+export function seenAt(height, shape, right, ahead) {
+  const lift = lifted(height);
+  const [sine, cosine, wide] = [Math.sin(lift), Math.cos(lift), Math.tan(OPEN / 2)];
+  const [along, below] = [ahead + sine * height, -(cosine * height + (height < 60 ? 0.7 : 0))];
+  const far = along * sine - below * cosine;
+  return far > 0 ? [right / (far * wide * shape), (along * cosine + below * sine) / (far * wide)] : null;
+}
+
 /** From how far away a picture that is `tall` pixels high shows everything in its true size. */
 export const homeHeight = (tall) => tall / 2 / Math.tan(OPEN / 2);
 
@@ -249,13 +299,15 @@ export function openPeople(canvas, changed) {
       gl.uniform1f(at.gathered, story.gathered);
       gl.uniform1f(at.selected, story.selected);
       gl.uniform1f(at.came, story.came);
+      gl.uniform1f(at.sliced, story.sliced ?? 0);
       gl.uniform1f(at.dots, dots);
       gl.uniform1f(at.focal, homeHeight(down));
-      for (const { x, y, size, applied, selected, came, main, second } of crowds) {
+      for (const { x, y, size, applied, selected, came, parted = 0, main, second } of crowds) {
         const step = Math.sqrt((Math.PI * size * size) / applied) / STEP; // in pixels
         gl.uniformMatrix4fv(at.eye, false, eyeAt(eye / step, width / height));
         gl.uniform2f(at.middle, (x - look.x) / step, (look.y - y) / step);
         gl.uniform3ui(at.people, applied, selected, came);
+        gl.uniform1ui(at.parted, parted);
         gl.uniform1ui(at.mask, 2 ** Math.ceil(Math.log2(applied)) - 1);
         gl.uniform3fv(at.full, parts(main));
         gl.uniform3fv(at.palest, parts(pale(main)));

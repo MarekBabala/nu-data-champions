@@ -1,12 +1,12 @@
 /**
  * Measures how soon the words are there on a slow phone, and whether anything jumps while the page loads.
  *
- * - Version: 1.1.0 (1 edit)
+ * - Version: 1.1.1 (2 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 17:59 CST by Marek Babala (time the first view at the top, and at the match)
- * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (one page after the other, like a visitor)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: rule WEB-6 promises the main words within 2.5 seconds, and nothing that jumps. This is measured with a
  * watch, so it needs the computer for itself: `bun run test` runs it before all the others. It looks at the first view
@@ -43,8 +43,9 @@ function takeNotes() {
 
 describe.skipIf(!chrome)('on a slow phone connection the words are there within 2.5 seconds, and nothing jumps', () => {
   // The first view of a visitor is the crowds at the top. The match lies below, and somebody who follows a link to it
-  // starts there. The words of both are due within the same time.
-  test.concurrent.each([
+  // starts there. The words of both are due within the same time. One page after the other, because a visitor opens one:
+  // four at once wait for each other, since a single program paints the pictures of all of them.
+  test.each([
     ['laptop, at the top', [1440, 900], 'top'],
     ['phone, at the top', [390, 844], 'top'],
     ['laptop, at the match', [1440, 900], 'match'],

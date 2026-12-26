@@ -1,11 +1,11 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.6.2 (9 edits)
+ * - Version: 1.6.3 (10 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-26 00:02 CST by Marek Babala (types again when a busy computer was too slow for the menu)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (the bar and the desks have their own tests)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
@@ -87,9 +87,9 @@ describe.skipIf(!chrome)('the page', () => {
       await shot(page, 'laptop');
       await shot(page, 'whole-page', { fullPage: true });
       expect(await axeFindings(page)).toEqual([]);
-      // One heading above all, the faders, and two tables: the one of the crowds, and the one of the match.
+      // One heading above all, the faders, and four tables: two for the crowds, one for the desks, one for the match.
       const parts = (name) => page.locator('main').locator(name).count();
-      expect([await parts('h1'), await parts('#faders'), await parts('table')]).toEqual([1, 1, 2]);
+      expect([await parts('h1'), await parts('#faders'), await parts('table')]).toEqual([1, 1, 4]);
       expect(await page.locator('#play').textContent()).toBe('Play the match');
       expect(await text(page, '#self-check')).toContain('all 616 results agree');
       expect(await examples(page)).toEqual([
@@ -227,8 +227,8 @@ describe.skipIf(!chrome)('the page', () => {
       // Nothing is left of the two schools from before, except in the menus.
       const left = await page.evaluate(() => {
         const copy = document.querySelector('main').cloneNode(true);
-        // The menus, the knockout and the crowds name all 18 schools, whoever plays the match.
-        for (const part of copy.querySelectorAll('select, script, #knockout, #crowds')) part.remove();
+        // The menus, the knockout, the crowds and their graph name all 18 schools, whoever plays the match.
+        for (const part of copy.querySelectorAll('select, script, #knockout, #crowds, #yeses, #desks')) part.remove();
         return copy.textContent.match(/Northwestern|Illinois|Evanston|Champaign/g);
       });
       expect(left).toBeNull();
@@ -375,7 +375,8 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await axeFindings(page)).toEqual([]);
       expect(problems).toEqual([]);
       await page.locator('.band[data-band="8"] input').focus();
-      expect((await page.locator('.score-bar').boundingBox()).y).toBe(0);
+      const bar = await page.locator('.top-bar').boundingBox();
+      expect([bar.y, (await page.locator('.score-bar').boundingBox()).y]).toEqual([0, bar.height]);
       await shot(page, 'phone-faders');
       await toMatch(page);
       expect(await tooFaint(page, await lift(page))).toEqual([]);
@@ -558,17 +559,26 @@ describe.skipIf(!chrome)('the page', () => {
   );
 
   test.concurrent(
-    'the link past everything leads to the faders, and the result above them stays in sight',
+    'the first link leads past the bar to the map, the second to the faders, and the result above them stays in sight',
     async () => {
       for (const size of [
         [1440, 900],
         [1280, 720],
         [390, 844],
       ]) {
-        // The first view of a visitor: the link is the first thing that the Tab key finds, and the crowds are above the faders.
+        // The first view of a visitor: the links are the first things that the Tab key finds. The crowds are above the faders.
         const { context, page } = await open({ size, prepare: undrawn, from: 'top' });
         await page.waitForSelector('.band input:enabled');
-        for (const key of ['Tab', 'Enter']) await page.keyboard.press(key);
+        const here = () => page.evaluate(() => document.activeElement.id || document.activeElement.textContent);
+        await page.keyboard.press('Tab');
+        expect(await here()).toBe('Go to the map');
+        for (const key of ['Enter', 'Tab']) await page.keyboard.press(key);
+        expect(await here()).toBe('topic');
+        await page.reload();
+        await page.waitForSelector('.band input:enabled');
+        for (const key of ['Tab', 'Tab']) await page.keyboard.press(key);
+        expect(await here()).toBe('Go to the faders');
+        await page.keyboard.press('Enter');
         await picture(page); // Whoever comes to the match brings the picture.
         for (const key of ['Tab', 'ArrowUp']) await page.keyboard.press(key);
         const seen = await page.evaluate(() => {
@@ -850,8 +860,10 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await text(page, '#self-check')).toContain('could not play them again');
       expect(await page.locator('body').innerText()).not.toMatch(NOT_WITHOUT);
       expect(await page.locator('.score [data-school]').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
-      // The crowds above the match do not need the referee, so their keys work. All the others would do nothing.
-      const controls = page.locator('main > :not(#crowds)').locator('input:visible, button:visible, select:visible');
+      // The crowds and the graph above the match do not need the referee, so their keys work. All the others would do nothing.
+      const controls = page
+        .locator('main > :not(#crowds, #yeses, #desks)')
+        .locator('input:visible, button:visible, select:visible');
       expect(await controls.count()).toBe(0);
       await context.close();
     },
@@ -887,12 +899,10 @@ describe.skipIf(!chrome)('the page', () => {
       await picture(page);
       await shot(page, 'high-contrast');
       // The arrow of a menu is a drawing in our own color, and nobody would see it on a light ground.
-      expect(
-        await page
-          .locator('select')
-          .first()
-          .evaluate((menu) => getComputedStyle(menu).backgroundImage),
-      ).toBe('none');
+      const arrows = await page
+        .locator('select')
+        .evaluateAll((menus) => menus.map((menu) => getComputedStyle(menu).backgroundImage));
+      expect([arrows.length, ...new Set(arrows)]).toEqual([8, 'none']);
       const seen = await page.evaluate(() => {
         const [first, second, desk, chosen] = [
           '.band .mark.first',

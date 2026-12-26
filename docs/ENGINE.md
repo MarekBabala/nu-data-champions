@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:57 CST
 >
-> **Document Edited:** 2026-12-25 18:46 CST (how the crowds are drawn, and how a slow computer is found out)
+> **Document Edited:** 2026-12-26 03:11 CST (the way back up to the map, and who worked out the curve)
 
 **In short: we build our own small engine from open-source parts, and it does what we need.** Unreal is a wonderful tool for the wrong job here. It is not open source, its version for web pages is two weeks old and experimental, and a visitor would download 75 MB or more before seeing one number. Our programs weigh less than 1 MB together.
 
@@ -38,10 +38,10 @@ Several small engines, each with one job:
 | **Referee** | our Rust | decides every winner, from the data | 24 KB |
 | **Stage** | [three.js](https://threejs.org) and our own scene | draws the picture | 140 KB |
 | **Tumbler** | our Rust, with [Rapier](https://rapier.rs) for the physics | makes blocks fall | 0.7 MB, fetched once the words and the picture are there |
-| **Crowds** | our own JavaScript, raw WebGL 2 | draws the 18 crowds at the top, one figure for every application | 7 KB |
-| **Page** | [Astro](https://astro.build) | words, faders, tables, the numbers of the crowds and the sheet of the knockout | 70 KB |
+| **Crowds** | our own JavaScript, raw WebGL 2 | draws the 18 crowds at the top, one figure for every application or for every student | 11 KB |
+| **Page** | [Astro](https://astro.build) | words, faders, desks, tables, the numbers of the crowds and the sheet of the knockout | 90 KB |
 
-The sizes of the Crowds and the Page were measured on 25 December 2026 in the built site, packed as GitHub Pages packs it. With the typeface and NASA's two pictures of the Earth, a first visit comes to 1.4 MB, physics included. A test measures it on every check and fails above 3 MB. GitHub Pages packs files like these for the trip, which we checked, so the sizes hold there too.
+The sizes of the Crowds and the Page were measured on 26 December 2026 in the built site, packed as GitHub Pages packs it. With the typeface and NASA's two pictures of the Earth, a first visit comes to 1.4 MB, physics included. A test measures it on every check and fails above 3 MB. GitHub Pages packs files like these for the trip, which we checked, so the sizes hold there too.
 
 The most important line in the project is the one between the first and the third: **the data decides who wins, physics only decides how they fall.** This is not a promise but a wall. The two Rust programs do not know about each other, and every check tries to get through from both sides. The tumbler is handed blocks and a push, never a school or a number, so it could not change a result if it wanted to.
 
@@ -78,13 +78,21 @@ The page opens with 18 round crowds on a map of the 48 states. **Each figure in 
 
 The program decides nothing and counts nothing. The page gives it the three counts of each school, taken from [admissions.csv](../data/admissions.csv), and the same number always gives the same figure, so a crowd does not change between two pictures.
 
+**Two questions, one map.** The title of the map is a menu. "Who says no to whom?" shows the applications, and "Who reaches the finish line?" shows the 113,116 students who began in fall 2019, from [finishing.csv](../data/finishing.csv). The program is the same: a crowd still gets three counts, only their meaning changes. For the students each crowd parts into two slices, those with a Pell grant and those without, and everybody who finished gets a cap. There were more than eleven times as many applications as students who began, so a student gets eleven times the room of an application (`ROOM` in [map.js](../apps/web/src/crowds/map.js)). Within one question all 18 crowds have one scale. The words of both questions stand in [topics.js](../apps/web/src/crowds/topics.js).
+
+**Crowd surfing.** From one crowd to the next the eye rises, crosses the map and comes down again, higher when the way is longer, on a curve that Jarke J. van Wijk and Wim A. A. Nuij worked out for just this in 2003 ([flight.js](../apps/web/src/crowds/flight.js)). The way back up takes as long as it is far, so whoever turns back at once is back at once. With "reduce motion" the eye is simply there.
+
+**Pies made of people.** The same figures can stand in slices instead of rings. A slice has the share of its answer, so its people are as many as before, only somewhere else.
+
 **Why not three.js?** It is the right tool for the stage and the wrong one for this:
 
 1. **The list.** three.js wants a list of places for a cloud of points. At 8 bytes a figure that is more than 10 MB to make and to send, before the first crowd stands. Counting needs no list.
-2. **The order.** The crowds come first, and words and numbers come before 3D (rule WEB-6). So the page loads the stage, 140 KB, only when the part below the crowds comes near (`near()` in [main.js](../apps/web/src/main.js)). The script of the crowds is 7 KB.
+2. **The order.** The crowds come first, and words and numbers come before 3D (rule WEB-6). So the page loads the stage, 140 KB, only when the part below the crowds comes near (`near()` in [main.js](../apps/web/src/main.js)). The script of the crowds is 11 KB.
 3. **The job.** A crowd is one small shader program and 18 calls to draw. three.js is made for scenes with things, lights and cameras, and here we would use hardly any of that.
 
-**If it does not work,** the crowds are the part that goes first. Without JavaScript or WebGL 2, or on a computer that needs more than 140 milliseconds for one picture, the page keeps the plain circles, three for each school. It does not have to draw all the people to find that out, which would stop such a computer for a second or two: it begins with one of 64, and only a computer that is quick with those gets four times as many. With "reduce motion" nobody walks, and the story jumps from one moment to the next. The words and the table of all 54 numbers are there in every case. And while nothing moves, nothing is drawn.
+**If it does not work,** the crowds are the part that goes first. Without JavaScript or WebGL 2, or on a computer that needs more than 140 milliseconds for one picture, the page keeps the plain circles, three for each school. It does not have to draw all the people to find that out, which would stop such a computer for a second or two: it begins with one of 64, and only a computer that is quick with those gets four times as many. With "reduce motion" nobody walks, and the story jumps from one moment to the next. The words and the tables of all numbers are there in every case, 54 for the applications and 108 for the students. And while nothing moves, nothing is drawn.
+
+**The words come first.** The picture of the people starts only after the browser has painted the first words. And the lines of the states are 150 short pieces, not one line around the whole country: a browser paints a page in tiles, and for each tile it went through the whole line again. In pieces, and without the points that move a line by less than a third of a dot, the first words come a fifth sooner.
 
 ## Is WebAssembly ready?
 

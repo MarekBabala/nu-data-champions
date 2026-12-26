@@ -1,21 +1,28 @@
 """Tests for scripts/read_forms.py: it finds the right number, and it stops when a form contradicts itself.
 
-Version:          1.2.0 (3 edits)
+Version:          1.3.0 (4 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 08:48 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 17:14 CST by Marek Babala (tests for first-years who enrolled)
+Last edited:      2026-12-26 02:37 CST by Marek Babala (tests for the graduation table by aid and the check)
 Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  a program that reads 18 forms alone has to notice by itself when something does not fit. These tests hand it
-          forms in which one thing is wrong.
-Inputs:   small made-up lines, held in this file, and three real forms in BigTen_CDS/. Without those the tests that
-          need them say SKIPPED.
+          forms in which one thing is wrong. They also hold the whole graduation table (B4 to B21, four columns and
+          eight lines) to the sums of the form, and the comparison with finishing-by-program.csv to its numbers.
+Inputs:   small made-up lines, held in this file, and some real forms in BigTen_CDS/, and the readings in
+          data/readings/. Without the forms the tests that need them say SKIPPED, and without tesseract the one with
+          pictures of pages does. Writes only in a folder that a test makes and removes.
 Outputs:  a pass or a fail for each test; exit 1 if any fail.
 Run:      uv run python -m unittest discover -s tests
 """
 
+import contextlib
+import csv
+import io
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -64,6 +71,39 @@ def admission_lines(shifted: bool = False, blank_unknown: bool = False) -> list[
         line("Total first-time, first-year (degree-seeking) who were admitted", "40", "70", "0", "0", "110"),
         line("Total first-time, first-year (degree-seeking) enrolled", "10", "40", "1", "0", "51"),
     ]
+
+
+def placed(place: str, *cells: str) -> Line:
+    return Line(place, line(*cells).cells)
+
+
+def finishing_lines(
+    began: tuple[str, ...] = ("301", "400", "1,310", "2,011"), out: tuple[str, ...] = ("1", "0", "4", "5")
+) -> list[Line]:
+    """The table B4 to B21 of a made-up school, with all eight lines. Lines A and B are on other pages than C to H.
+
+    Above A stands another table with four numbers in a line, and between the lines stand labels and a line that
+    has only three numbers: none of them may be taken for A or B.
+    """
+    return [
+        placed("page 5", "Some other table", "1", "2", "3", "4"),
+        placed("page 6", "A  Initial 2019 cohort of first-time, full-time", *began),
+        placed("page 6", "• Deceased"),
+        placed("page 7", "B  Of the initial 2019 cohort, how many did not persist", *out),
+        placed("page 7", "• Armed Forces", "7", "8", "9"),
+        *graduation(),
+    ]
+
+
+def with_line(lines: list[Line], letter: str, *cells: str) -> list[Line]:
+    """The same lines, but the one of the graduation table with this letter says something else."""
+    return [line(letter, *cells) if one.cells[0].text.split()[0] == letter else one for one in lines]
+
+
+def only_the_table(text: str, schools: set[str]) -> str:
+    """The rows of a reading that belong to some schools, with the header."""
+    lines = text.splitlines()
+    return "\n".join([lines[0], *(row for row in lines[1:] if row.split(",")[0] in schools)]) + "\n"
 
 
 class Numbers(unittest.TestCase):
@@ -173,6 +213,125 @@ class Questions(unittest.TestCase):
         self.assertEqual([answer.value for answer in found.values()], [99, 40, None, 60])
 
 
+class Finishing(unittest.TestCase):
+    """The whole graduation table B4 to B21: four columns, lines A to H."""
+
+    def test_all_eight_lines_of_the_four_columns_are_read_each_with_the_place_of_its_own_line(self) -> None:
+        found = read_forms.finishing(finishing_lines())
+        by = {aid: [found[f"{aid}.{step}"].value for step in read_forms.STEPS] for aid in read_forms.AID}
+        self.assertEqual(by["pell"], [301, 1, 300, 200, 60, 20, 280, 93.3])
+        self.assertEqual(by["loan"], [400, 0, 400, 300, 70, 10, 380, 95])
+        self.assertEqual(by["neither"], [1310, 4, 1306, 1100, 150, 18, 1268, 97.1])
+        self.assertEqual(by["total"], [2011, 5, 2006, 1600, 280, 48, 1928, 96.1])
+        places = {step: found[f"total.{step}"].place for step in read_forms.STEPS}
+        self.assertEqual(places["initial"], "page 6")
+        self.assertEqual(places["excluded"], "page 7")
+        self.assertEqual({places[step] for step in read_forms.STEPS[2:]}, {"page 1"})
+        self.assertEqual({answer.note for answer in found.values()}, {""})
+
+    def test_the_items_are_those_of_the_file_that_build_finishing_reads_and_in_its_order(self) -> None:
+        with (ROOT / "data" / "readings" / "finishing-by-program.csv").open(encoding="utf-8") as file:
+            items = [row["item"] for row in csv.DictReader(file) if row["school"] == "Illinois"]
+        self.assertEqual(list(read_forms.finishing(finishing_lines())), items)
+
+    def test_a_rate_is_a_percent_with_two_digits_whether_the_form_stores_a_share_or_a_percent(self) -> None:
+        cases = {
+            "a share that Excel stores in full": ["0.8097222222222222", "0.8649484536082475", "0.8879558", "0.9611"],
+            "a percent that a form shows in full": ["80.07761966%", "86.47260274%", "90.13191273%", "96.111665%"],
+            "a percent with a different number of digits": ["64.1%", "72.74%", "79%", "96%"],
+        }
+        expected = [[80.97, 86.49, 88.8, 96.11], [80.08, 86.47, 90.13, 96.11], [64.1, 72.74, 79, 96]]
+        for (name, shown), rates in zip(cases.items(), expected, strict=True):
+            with self.subTest(name):
+                spoiled = [*finishing_lines()[:-1], line("H", *shown)]
+                found = read_forms.finishing(spoiled)
+                self.assertEqual([found[f"{aid}.rate"].value for aid in read_forms.AID], rates)
+
+    def test_a_dash_in_line_b_is_none_where_lines_a_and_c_are_the_same_number_and_the_output_says_so(self) -> None:
+        for dash in ("-", "\u2013", "\u2014"):
+            with self.subTest(repr(dash)):
+                same = ("300", "400", "1,306", "2,006")
+                found = read_forms.finishing(finishing_lines(began=same, out=(dash, dash, dash, "0")))
+                self.assertEqual([found[f"{aid}.excluded"].value for aid in read_forms.AID], [0, 0, 0, 0])
+                self.assertEqual([bool(found[f"{aid}.excluded"].note) for aid in read_forms.AID], [True] * 3 + [False])
+                self.assertIn("dash", found["pell.excluded"].note)
+                self.assertEqual(found["pell.excluded"].place, "page 7")
+
+    def test_a_dash_where_lines_a_and_c_differ_stops_it_and_so_does_a_dash_in_line_a(self) -> None:
+        with self.assertRaisesRegex(ValueError, "a dash in the pell column, but lines A and C differ"):
+            read_forms.finishing(finishing_lines(out=("-", "0", "4", "5")))
+        with self.assertRaisesRegex(ValueError, "line A has no number in the loan column"):
+            read_forms.finishing(finishing_lines(began=("301", "-", "1,310", "2,011")))
+
+    def test_a_number_that_breaks_one_of_the_forms_own_sums_stops_it(self) -> None:
+        cases = {
+            "A minus B is C": (finishing_lines(began=("302", "400", "1,310", "2,012")), "in the pell column A minus B"),
+            "the groups add up to the total in line A": (
+                finishing_lines(began=("301", "400", "1,310", "2,012"), out=("1", "0", "4", "6")),
+                "in line A the three groups do not add up",
+            ),
+            "the groups add up to the total in line E": (
+                with_line(
+                    with_line(finishing_lines(), "E", "61", "70", "150", "280"), "G", "281", "380", "1268", "1928"
+                ),
+                "in line E the three groups do not add up",
+            ),
+            "there are two lines above C": ([finishing_lines()[1], *graduation()], "no lines A and B above line C"),
+            "D + E + F is G, which is how the table is found": (
+                with_line(finishing_lines(), "D", "201", "300", "1100", "1600"),
+                "no graduation table whose numbers add up",
+            ),
+        }
+        for name, (lines, problem) in cases.items():
+            with self.subTest(name), self.assertRaisesRegex(ValueError, problem):
+                read_forms.finishing(lines)
+
+    def test_a_field_that_holds_only_a_dash_is_a_field_but_a_dash_in_a_label_is_not(self) -> None:
+        for text, expected in {"B - Of the initial": [], "-5": [], "\u2014": [None], "": []}.items():
+            with self.subTest(text):
+                self.assertEqual(read_forms.fields(line(text)), expected)
+        self.assertEqual(read_forms.fields(line("B", "\u2014", "\u2013", "-", "0")), [None, None, None, 0])
+        self.assertEqual(read_forms.fields(line("B", "\u2014", "5", "Another table", "\u2014")), [None, 5])
+
+
+def reading(rate: str = "64.1", four: str = "398", place: str = "page 9", rows: int = 2) -> str:
+    """A small reading file: two numbers of Iowa."""
+    cells = [("pell.rate", rate), ("pell.four", four)][:rows]
+    return "school,item,value,source,place,url\n" + "".join(
+        f"Iowa,{item},{value},Common Data Set 2025-2026,{place},https://x.example\n" for item, value in cells
+    )
+
+
+class Comparison(unittest.TestCase):
+    """A reading in a file against the forms."""
+
+    def test_two_texts_for_the_same_number_are_no_difference(self) -> None:
+        for one, other in (("76.0", "76"), ("64.1", "64.10"), ("", ""), ("1119", "1119.0")):
+            with self.subTest(one, other=other):
+                self.assertTrue(read_forms.same_number(one, other))
+        for one, other in (("76", "77"), ("", "0"), ("0", ""), ("76", "76%"), ("x", "y")):
+            with self.subTest(one, other=other):
+                self.assertFalse(read_forms.same_number(one, other))
+        self.assertEqual(read_forms.differences(reading(rate="64.10"), reading()), [])
+
+    def test_a_number_that_is_not_the_same_a_place_that_moved_and_a_missing_row_are_each_told(self) -> None:
+        cases = {
+            "Iowa pell.four: the file says 399, the form says 398": reading(four="399"),
+            "Iowa pell.four: the file says nothing, the form says 398": reading(four=""),
+            "Iowa pell.four: the file says it stands in page 8, the form has it in page 9": (
+                reading(rate="64.1").replace(
+                    "pell.four,398,Common Data Set 2025-2026,page 9", "pell.four,398,Common Data Set 2025-2026,page 8"
+                )
+            ),
+            "Iowa pell.four: the file has no such number": reading(rows=1),
+        }
+        for message, written in cases.items():
+            with self.subTest(message):
+                self.assertEqual(read_forms.differences(written, reading()), [message])
+        self.assertEqual(read_forms.differences(reading(), reading(rows=1)), ["Iowa pell.four: the forms have none"])
+        self.assertEqual(len(read_forms.differences("", reading())), 2)  # There is no file yet.
+
+
 class WholeForms(unittest.TestCase):
     """With the real forms of two schools."""
 
@@ -229,6 +388,98 @@ class WholeForms(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "UCLA contradicts itself"),
         ):
             read_forms.read_form("UCLA")
+
+    def test_iowa_prints_dashes_for_those_left_out_and_the_output_says_it_read_them_as_none(self) -> None:
+        iowa = read_forms.finishing(read_forms.lines_of("Iowa"))
+        self.assertEqual([iowa[f"{aid}.excluded"].value for aid in read_forms.AID], [0, 0, 0, 0])
+        self.assertEqual([bool(iowa[f"{aid}.excluded"].note) for aid in read_forms.AID], [True, True, True, False])
+        self.assertEqual({iowa[f"pell.{step}"].place for step in read_forms.STEPS}, {"page 9"})
+        self.assertEqual([iowa[f"pell.{step}"].value for step in read_forms.STEPS[2:]], [819, 398, 118, 9, 525, 64.1])
+        self.assertEqual(iowa["total.rate"].value, 75.82)
+
+    def test_penn_state_prints_1_119_0_and_a_sheet_in_excel_keeps_its_rates_in_full(self) -> None:
+        penn_state = read_forms.finishing(read_forms.lines_of("Penn State"))
+        self.assertEqual(
+            [penn_state[f"pell.{step}"].value for step in ("initial", "final", "finished")], [1120, 1119, 854]
+        )
+        self.assertEqual([penn_state[f"{aid}.rate"].value for aid in read_forms.AID], [76, 86, 87, 85])
+        illinois = read_forms.finishing(read_forms.lines_of("Illinois"))  # 0.8097222222222222 is stored, not 80.97
+        self.assertEqual([illinois[f"{aid}.rate"].value for aid in read_forms.AID], [80.97, 86.49, 88.8, 86.3])
+        self.assertEqual(illinois["pell.initial"].place, "sheet CDS-B, row 105")
+
+    def test_a_table_that_is_split_over_pages_has_each_line_in_the_place_of_its_own(self) -> None:
+        usc = read_forms.finishing(read_forms.lines_of("USC"))
+        self.assertEqual(usc["pell.initial"].place, "page 6")  # Only line A is on the page before the others.
+        self.assertEqual({usc[f"pell.{step}"].place for step in read_forms.STEPS[1:]}, {"page 7"})
+        michigan = read_forms.finishing(read_forms.lines_of("Michigan"))
+        self.assertEqual([michigan[f"pell.{step}"].place for step in ("initial", "excluded", "six", "rate")], [
+            "page 7", "page 8", "page 8", "page 9"
+        ])  # fmt: skip
+
+    def test_the_file_says_what_the_forms_say_for_a_school_of_every_kind_of_form(self) -> None:
+        schools = {"Illinois", "Indiana", "Iowa", "Michigan", "Nebraska", "Penn State", "USC"}  # xlsx, html and pdf
+        fresh = read_forms.as_table({name: read_forms.finishing(read_forms.lines_of(name)) for name in sorted(schools)})
+        written = (ROOT / "data" / "readings" / "finishing-by-program.csv").read_text(encoding="utf-8")
+        self.assertEqual(read_forms.differences(only_the_table(written, schools), fresh), [])
+        wrong = only_the_table(written, schools).replace("Nebraska,pell.four,399,", "Nebraska,pell.four,398,")
+        self.assertEqual(
+            read_forms.differences(wrong, fresh),
+            ["Nebraska pell.four: the file says 398, the form says 399"],
+        )
+
+    def test_ohio_states_numbers_are_drawn_and_are_read_in_a_picture_of_the_page(self) -> None:
+        if not shutil.which("tesseract"):
+            print("SKIPPED: a test with pictures of pages, because tesseract is not here")
+            self.skipTest("needs tesseract")
+        found = read_forms.finishing(read_forms.lines_of("Ohio State"))
+        self.assertEqual(
+            [found[f"pell.{step}"].value for step in read_forms.STEPS], [1461, 0, 1461, 878, 226, 53, 1157, 79]
+        )
+        self.assertEqual(
+            [found[f"total.{step}"].value for step in read_forms.STEPS[:-1]], [7707, 6, 7701, 5480, 1031, 158, 6669]
+        )
+        written = (ROOT / "data" / "readings" / "finishing-by-program.csv").read_text(encoding="utf-8")
+        fresh = read_forms.as_table({"Ohio State": found})
+        self.assertEqual(read_forms.differences(only_the_table(written, {"Ohio State"}), fresh), [])
+
+    def test_the_script_writes_both_readings_and_its_check_names_the_number_that_differs(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            forms, aid = Path(folder) / "forms-by-program.csv", Path(folder) / "finishing-by-program.csv"
+            with (
+                mock.patch.object(read_forms, "OUT", forms),
+                mock.patch.object(read_forms, "FINISHING_OUT", aid),
+                mock.patch.object(read_forms, "SCHOOLS", {"Iowa": 1, "Nebraska": 2}),
+            ):
+
+                def run(*arguments: str) -> tuple[int, str]:
+                    said = io.StringIO()
+                    with contextlib.redirect_stdout(said):
+                        return read_forms.main(list(arguments)), said.getvalue()
+
+                code, said = run("--check")
+                self.assertEqual(code, 1)  # There are no files yet.
+                self.assertIn("finishing-by-program.csv differs from the forms:", said)
+                self.assertIn("Iowa loan.initial: the file has no such number", said)
+                self.assertIn("and 54 more", said)
+                self.assertIn(
+                    "Iowa, 3 numbers (pell.excluded, loan.excluded, neither.excluded): the form prints a dash", said
+                )
+                code, said = run()
+                self.assertEqual(code, 0)
+                self.assertEqual(aid.read_text(encoding="utf-8").count("\n"), 1 + 2 * 32)
+                code, said = run("--check")
+                self.assertEqual(code, 0)
+                self.assertIn("says what the forms say (64 numbers)", said)
+                aid.write_text(
+                    aid.read_text(encoding="utf-8").replace("Iowa,pell.rate,64.1,", "Iowa,pell.rate,64.10,"), "utf-8"
+                )
+                self.assertEqual(run("--check")[0], 0)  # Another text for the same number.
+                aid.write_text(
+                    aid.read_text(encoding="utf-8").replace("Iowa,pell.four,398,", "Iowa,pell.four,399,"), "utf-8"
+                )
+                code, said = run("--check")
+                self.assertEqual(code, 1)
+                self.assertIn("Iowa pell.four: the file says 399, the form says 398", said)
 
 
 if __name__ == "__main__":

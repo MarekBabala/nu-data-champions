@@ -1,12 +1,12 @@
 /**
  * Measures photos of the 3D picture dot by dot, and compares them with the words of the page, and with a map.
  *
- * - Version: 1.4.1 (5 edits)
+ * - Version: 1.4.2 (6 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 06:50 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 17:59 CST by Marek Babala (the headline is an h2 with a class now)
- * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (measures from where the match begins)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the words and the picture are made by different parts of the page. If one of them mixed up the two
  * schools, both would still look fine. So this takes a photo of the window and measures it, like a visitor with a
@@ -76,7 +76,11 @@ async function measure(page) {
       top: Math.ceil(view.top),
       bottom: Math.floor(view.bottom),
       towers: boxes.map(middle).flatMap((x) => [x - 0.2 * lane, x + 0.2 * lane]), // the first school on the left
-      feet: signs.map(({ style }) => [style.left, style.top].map((spot) => Number.parseFloat(spot))),
+      // Measured in the window, like all the rest. The match begins below the bar, and not at the upper edge.
+      feet: signs.map(({ style, parentElement }) => {
+        const { left, top } = parentElement.getBoundingClientRect();
+        return [left + Number.parseFloat(style.left), top + Number.parseFloat(style.top)];
+      }),
       points: signs.map((sign) => sign.querySelector('b').textContent),
       winners: bands.map((band) => band.dataset.winner),
       wished: bands.map((band) => band.dataset.wish === 'some'),

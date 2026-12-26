@@ -1,11 +1,11 @@
 """Keep every file purposeful: in the right place, with a true header at the top.
 
-Version:          1.8.0 (13 edits)
+Version:          1.9.1 (16 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:46 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 18:21 CST by Marek Babala (homes for the crowds and for the tools of the page)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+Last edited:      2026-12-26 02:37 CST by Marek Babala (a line of the HOMES list was two letters too long)
+Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  rules FILE-1, FILE-2, HDR-1 and HDR-2 in AGENTS.md. Every code file says why it exists, how
           many edits it has had, who made it, who edited it last, which AI agent helped, and what goes
@@ -45,7 +45,7 @@ HOMES = {
     "LICENSE": "What anybody may do with this project: nearly everything (MIT).",
     ".github/workflows/": "What GitHub does by itself: check every change, and put the page online.",
     "data/readings/": "What was read at the source, each number at least twice and in different ways. "
-    "scripts/build_measures.py compares the readings and makes the table for the site.",
+    "The scripts build_*.py compare the readings and make the tables for the site.",
     "data/": "The checked tables that the site reads, and where each number came from.",
     "scripts/": "Everything we do, as code: gather, build, check. Nothing is done by hand.",
     "tests/": "Tests for the scripts. The Rust tests sit inside the Rust files, as Rust expects.",
@@ -55,7 +55,8 @@ HOMES = {
     "apps/web/src/pages/": "One file for each page of the site.",
     "apps/web/src/engines/": "The two doors from the page to the Rust programs.",
     "apps/web/src/stage/": "The picture: cameras, light, the globe and the signs on it, the shelf and its towers.",
-    "apps/web/src/crowds/": "Who says no to whom: the 18 crowds on their map, their words and the way down among them.",
+    "apps/web/src/crowds/": "The 18 crowds on their map: who says no to whom, who finishes, and the way down.",
+    "apps/web/src/desks/": "What counts here: 18 mixing desks, one for each university, and their words.",
     "apps/web/src/styles/": "How the page looks.",
     "apps/web/src/": "What the page does: faders, scores and the match itself.",
     "apps/web/tools/": "Programs that prepare something for the page and are run by hand, not by the build.",

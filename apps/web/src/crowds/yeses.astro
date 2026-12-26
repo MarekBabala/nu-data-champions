@@ -1,0 +1,155 @@
+---
+/**
+ * Two times yes: how often each university says yes, and how often its students say yes back.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:17 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:17 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: the crowds show how many. This graph sets the two decisions of all 18 schools against each other, one across and
+ * one upwards, so that it is seen at once who says yes how often. The rectangle from the corner to a school has a meaning
+ * of its own: its area is the part of all applications that ended with a new student.
+ *
+ * Inputs: data/admissions.csv and school-colors.csv through src/league.js. Where the names stand beside their dots is
+ * written here by hand, for a wide window and for a narrow one, and tests/yeses.test.js finds names that touch.
+ *
+ * Outputs: the HTML of this part, with one school chosen. src/crowds/yeses.js lets visitors choose another one.
+ *
+ * Run: used by src/pages/index.astro
+ */
+import '../styles/yeses.css';
+import { readCrowds } from '../league.js';
+import { edge, pale } from './colors.js';
+import { bothYes, hardest, together } from './words.js';
+import { CURVES, covered, curve, FIRST, spot, TOP } from './yeses-scale.js';
+
+const schools = readCrowds();
+/** Where a name stands beside its dot: so many dots to the right and down, and which end of it is there. */
+const WIDE = {
+  Illinois: [0, -15, 'middle'],
+  Indiana: [0, 27, 'middle'],
+  Maryland: [-13, 19, 'end'],
+  Minnesota: [-14, 6, 'end'],
+  Oregon: [0, 27, 'middle'],
+  'Penn State': [-14, 9, 'end'],
+  Purdue: [14, 10, 'start'],
+  Washington: [-13, -3, 'end'],
+};
+const NARROW = {
+  Illinois: [-11, 4, 'end'],
+  Indiana: [-4, 19, 'end'],
+  Iowa: [0, -11, 'middle'],
+  Maryland: [-10, 6, 'end'],
+  'Michigan State': [20, 21, 'middle'],
+  Nebraska: [0, -12, 'middle'],
+  'Ohio State': [-5, 18, 'end'],
+  Oregon: [0, 21, 'middle'],
+  'Penn State': [-10, 9, 'end'],
+  Rutgers: [4, -11, 'middle'],
+  Washington: [-10, 3, 'end'],
+};
+const beside = ([x, y, end]) => ({ x, y, 'text-anchor': end });
+const chosen = schools.find(({ name }) => name === FIRST);
+const titled = ({ name, starred }) => `${name}${starred ? '*' : ''}`;
+const across = [0, 20, 40, 60, 80, 100];
+const upwards = [0, 10, 20, 30, 40, 50, 60];
+const at = spot(chosen);
+---
+
+<section class="yeses" id="yeses" aria-labelledby="yeses-title">
+  <div class="words">
+    <h2 id="yeses-title">Two times yes</h2>
+    <p>
+      The further to the right, the more often the university says yes. The higher up, the more often the students do.
+    </p>
+    <div class="one">
+      <label for="yeses-school">Look at one school</label>
+      <select id="yeses-school" autocomplete="off">
+        {schools.map((school) => <option value={school.name} selected={school === chosen}>{titled(school)}</option>)}
+      </select>
+      <p id="yeses-told">{bothYes(chosen)}</p>
+      <p class="unseen" id="yeses-spoken" role="status"></p>
+    </div>
+  </div>
+
+  <div class="more-words">
+    <p>
+      The larger the colored rectangle, the more applications ended with a new student. On a dotted line that share is the
+      same everywhere.
+    </p>
+    <p>{together(schools)}</p>
+    <p>{hardest(schools)}</p>
+  </div>
+
+  <figure aria-labelledby="yeses-title">
+    <figcaption class="up">Students say yes <span>to so many of 100 offers</span></figcaption>
+    <div class="ground">
+      <svg
+        role="img"
+        aria-label="A graph with one dot for each of the 18 schools. Across: to how many of 100 applications the university said yes, from 0 to 100. Upwards: to how many of 100 offers the students said yes, from 0 to 60. The table of the applications in the first part of the page says the same."
+      >
+        <g aria-hidden="true">
+        {across.map((x) => (
+          <>
+            <line class="grid" x1={`${x}%`} x2={`${x}%`} y1="0" y2="100%" />
+            <text class="tick" data-across={x} data-covered={covered(x, at.across)} x={`${x}%`} y="100%" dy="1.45em" text-anchor="middle">{x}</text>
+          </>
+        ))}
+        {upwards.map((y) => (
+          <>
+            <line class="grid" x1="0" x2="100%" y1={`${100 - (100 * y) / TOP}%`} y2={`${100 - (100 * y) / TOP}%`} />
+            <text class="tick" data-upwards={y} data-covered={covered(y, at.upwards)} x="-9" y={`${100 - (100 * y) / TOP}%`} dy="5" text-anchor="end">{y}</text>
+          </>
+        ))}
+        <rect class="share" x="0" y={at.top} width={at.left} height={at.high} fill={pale(chosen.main)} stroke={edge(chosen.main)} />
+        <svg viewBox={`0 0 100 ${TOP}`} preserveAspectRatio="none" width="100%" height="100%">
+          {CURVES.map((share) => <path class="curve" d={curve(share)} />)}
+        </svg>
+        {CURVES.map((share, i) => (
+          <>
+            <text class="tick wide" x="100%" y={`${100 - (100 * share) / TOP}%`} dx="9" dy="5">
+              {i === CURVES.length - 1 ? `${share} of 100 came` : share}
+            </text>
+            <text class="tick narrow" x={`${(100 * share) / TOP}%`} y="-7" text-anchor={i === CURVES.length - 1 ? 'start' : 'middle'}>
+              {i === CURVES.length - 1 ? `${share} of 100 came` : share}
+            </text>
+          </>
+        ))}
+        {schools.map((school) => (
+          <svg
+            class="school"
+            x={spot(school).left}
+            y={spot(school).top}
+            data-school={school.name}
+            data-applied={school.applied}
+            data-selected={school.selected}
+            data-came={school.came}
+            data-main={school.main}
+            data-chosen={school === chosen ? '' : undefined}
+          >
+            <circle r="8.5" fill={school.main} stroke={edge(school.main)} />
+            <text class="name wide" {...beside(WIDE[school.name] ?? [14, 6, 'start'])}>{titled(school)}</text>
+            <text class="name narrow" {...beside(NARROW[school.name] ?? [10, 5, 'start'])}>{titled(school)}</text>
+          </svg>
+        ))}
+        <svg class="read across" x={at.left} y="100%"><rect x="-1.02em" y="0.27em" width="2.04em" height="1.43em" rx="2" /><text y="1.36em" text-anchor="middle">{at.across}</text></svg>
+        <svg class="read upwards" x="0" y={at.top}><rect x="-2.38em" y="-0.68em" width="2.04em" height="1.43em" rx="2" /><text x="-1.36em" y="0.41em" text-anchor="middle">{at.upwards}</text></svg>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="along">The university says yes <span>to so many of 100 applications</span></figcaption>
+  </figure>
+
+  <p class="fine">
+    First-year applications for fall 2025, from question C1 of each university’s Common Data Set. The table above has every
+    number with its source. The upward scale ends at {TOP}, because no school comes higher.{' '}
+    {schools.filter(({ starred }) => starred).map(({ source }) => source.note).join(' ')}
+  </p>
+</section>
+
+<script>
+  import './yeses.js';
+</script>

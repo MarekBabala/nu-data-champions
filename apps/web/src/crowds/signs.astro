@@ -1,0 +1,47 @@
+---
+/**
+ * The signs on the map for one topic: each crowd as plain circles and slices, its name, its number, and the line to its town.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:45 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:45 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: the map can show applications or students. Both need the same signs in other places and sizes.
+ *
+ * Inputs: `topic`, a key of src/crowds/topics.js, and `schools` with their counts, colors and places.
+ *
+ * Outputs: an SVG that lies over the map.
+ *
+ * Run: used by src/crowds/crowds.astro
+ */
+import { PICTURE } from './map.js';
+import { beside, rings, short, sizeOf, slices, titled, toTown } from './outlines.js';
+import { TOPICS } from './topics.js';
+import { ACTS } from './words.js';
+
+const { topic, schools } = Astro.props;
+const { sign } = TOPICS[topic];
+---
+
+<svg class="signs" viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
+  {
+    schools.map((school) => (
+      <g data-crowd={school.name}>
+        {rings(school).map((ring) => <circle cx={school.x} cy={school.y} {...ring} />)}
+        {slices(school).map((slice) => <path transform={`translate(${school.x} ${school.y})`} {...slice} />)}
+        <line {...toTown(school)} />
+        <circle class="dot" cx={school.town.x} cy={school.town.y} r="3.5" />
+        {!school.town.shared && <text class="town-name" {...beside(school.town, 7)}>{school.town.name}</text>}
+        {[school.y + (school.under ? 1 : -1) * sizeOf(school) + (school.under ? 20 : -24)].map((line) => (
+          <>
+            <text class="name" x={school.x} y={short(line)}>{titled(school)}</text>
+            {ACTS.map(({ id }, act) => <text class={`count ${id}`} x={school.x} y={short(line + 16)}>{sign(school, act)}</text>)}
+          </>
+        ))}
+      </g>
+    ))
+  }
+</svg>

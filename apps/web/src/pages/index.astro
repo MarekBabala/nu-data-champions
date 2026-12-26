@@ -1,13 +1,13 @@
 ---
 import { Font } from 'astro:assets';
 /**
- * The page: the crowds of all 18 schools, and below them a match between any two of the schools.
+ * The page: crowds that answer two questions, the graph of both yeses, 18 desks, a match of two schools, and a knockout.
  *
- * - Version: 2.2.0 (11 edits)
+ * - Version: 2.3.0 (12 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 18:21 CST by Marek Babala (the page opens with the crowds)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (the bar, the graph of both yeses and the desks)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: holds every word and number as real HTML, so the page makes sense before, and without, any
@@ -16,8 +16,9 @@ import { Font } from 'astro:assets';
  * Inputs: the tables in data/, read by src/league.js, and the referee, which works out the example results of all
  * 153 matches, and the first knockouts, while the site is built.
  *
- * Outputs: index.html. It opens with the crowds (src/crowds/crowds.astro), then shows the match of two schools and a
- * knockout of all 18, and carries the numbers of all 18 as JSON for src/main.js.
+ * Outputs: index.html. Below a bar that stays (src/top-bar.astro) it opens with the crowds (src/crowds/crowds.astro). Then
+ * come the graph of both yeses (src/crowds/yeses.astro), the desks (src/desks/desks.astro), the match of two schools and a
+ * knockout of all 18. It carries the numbers of all 18 as JSON for src/main.js.
  *
  * Run: `bun run dev` or `bun run build`, after `scripts/build-wasm.sh`
  */
@@ -25,9 +26,12 @@ import { readFileSync } from 'node:fs';
 import '../styles/page.css';
 import Crowds from '../crowds/crowds.astro';
 import places from '../crowds/places.json';
+import Yeses from '../crowds/yeses.astro';
+import Desks from '../desks/desks.astro';
 import { openReferee } from '../engines/referee.js';
 import { readLeague } from '../league.js';
 import { allPairs, lieDown, pickMatch } from '../match.js';
+import TopBar from '../top-bar.astro';
 import {
   champion,
   counted,
@@ -125,10 +129,14 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
     <Font cssVariable="--typeface" preload />
   </head>
   <body>
+    <a class="skip-link" href="#crowds">Go to the map</a>
     <a class="skip-link" href="#faders">Go to the faders</a>
+    <TopBar />
 
     <main>
       <Crowds />
+      <Yeses />
+      <Desks />
       <div class="arena" id="match">
         <div class="sky">
           <div class="story">
@@ -470,7 +478,7 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
       </div>
     </main>
 
-    <footer>
+    <footer id="sources">
       <h2>Sources and credits</h2>
       <div class="credits">
         <p>
@@ -489,8 +497,10 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
           (ESDIS). State lines: US Census Bureau.
         </p>
         <p>
-          <b>Crowds.</b> The applications, offers and new students come from the Common Data Sets too, the state lines from
-          the US Census Bureau, and the colors from what each university publishes about its own. Of the 40 largest metro
+          <b>Crowds and desks.</b> The numbers come from the Common Data Sets too: the applications, offers and new students
+          from question C1, what counts from question C7, and who finished from questions B4 to B21. The state lines come from
+          the US Census Bureau, and the colors from what each university publishes about its own. The flight from one crowd to
+          another follows a curve that Jarke J. van Wijk and Wim A. A. Nuij worked out in 2003. Of the 40 largest metro
           areas, also from the Census Bureau, the map names the {places.cities.length} that had room, in gray.
         </p>
         <p>

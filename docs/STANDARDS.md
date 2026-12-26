@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 11:19 CST
 >
-> **Document Edited:** 2026-12-25 18:23 CST (where the positions of the cities come from)
+> **Document Edited:** 2026-12-26 03:18 CST (what has been tested by now)
 
 This is a personal project, made at Northwestern University Libraries, and it follows [Northwestern's coding standards](https://sdcc.entapp.northwestern.edu/llms.txt) as any project of the university would. Our own rules stand in [AGENTS.md](../AGENTS.md). A rule that is quietly broken is worth nothing, so this page says where we do something else, and why.
 
@@ -29,7 +29,7 @@ We read the [general coding standards](https://sdcc.entapp.northwestern.edu/codi
 
 | Rule | What is missing | Until when |
 |---|---|---|
-| A11Y-4 | Nobody has used the page with a screen reader yet, or on a real iPhone. What was tested: axe-core, the keyboard, a narrow phone, 400% zoom, less motion and high contrast, all with an automated browser | Before the entry is handed in. Until then the page asks search engines to leave it out |
+| A11Y-4 | Nobody has used the page with a screen reader yet, or on a real iPhone. What was tested: axe-core, the keyboard, a narrow phone, 400% zoom, letters twice as large, looser letters (WCAG 1.4.12), less motion and high contrast, all with an automated browser. With looser letters the names of some towns on the map touch each other; the tables below it hold them too | Before the entry is handed in. Until then the page asks search engines to leave it out |
 | SRC-2 | [rivalries.csv](../data/rivalries.csv) was read only once | Before the site shows a rivalry. It decides no result |
 | SRC-2 | The positions of the big cities in [cities.csv](../data/cities.csv) come from one source, the Census Bureau, and were read once, by a script | It stays so: they only say where a gray name stands on the map, and decide nothing |
 | CODE-1 | The second reading of the forms was made by eye, by AI agents, so no script can repeat it. [READ-BY-EYE.md](READ-BY-EYE.md) says how to do it again | It stays so: a second script would repeat the mistakes of the first |

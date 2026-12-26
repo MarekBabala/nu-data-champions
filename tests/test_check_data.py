@@ -1,15 +1,15 @@
 """Tests for scripts/check_data.py: every kind of mistake it promises to find is really found.
 
-Version:          1.5.0 (5 edits)
+Version:          1.6.0 (6 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 04:56 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 17:14 CST by Marek Babala (mistakes in admissions.csv and cities.csv)
+Last edited:      2026-12-26 01:41 CST by Marek Babala (mistakes in what-counts.csv and finishing.csv)
 Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  the page trusts the tables, so the check that guards them must not sleep. Each test hands it
           one mistake and expects exactly one complaint.
-Inputs:   seven small made-up tables, held in this file.
+Inputs:   ten small made-up tables, held in this file.
 Outputs:  a pass or a fail for each test; exit 1 if any fail.
 Run:      uv run python -m unittest discover -s tests
 """
@@ -45,6 +45,33 @@ GOOD = {
     "Northwestern,g1.fees,$1214.00,Its form,page 31,https://example.org/d,reader-1,\n"
     "Northwestern,g1.year,2025-2026,Its form,page 32,https://example.org/d,reader-1,\n",
 }
+
+# What counts in admission: one level for each of the 18 factors. Illinois ticks "very important" first and
+# Northwestern ticks "very important" last, so that each mistake below can be put into one place.
+ANSWERS = ",".join(["considered"] * 16)
+COUNTS_ROW = "form for 2025-26,Its form,question C7,https://example.org/{},read twice,\n"
+ILLINOIS_COUNTS = f"Illinois,very important,{ANSWERS},not considered," + COUNTS_ROW.format("m")
+NORTHWESTERN_COUNTS = f"Northwestern,important,{ANSWERS},very important," + COUNTS_ROW.format("n")
+GOOD["what-counts.csv"] = (
+    "school,"
+    + ",".join(check_data.FACTORS)
+    + ",as_of,source,where,url,checked,note\n"
+    + ILLINOIS_COUNTS
+    + NORTHWESTERN_COUNTS
+)
+# Finishing: who began in fall 2019 and who finished, for the groups Pell, loan and neither.
+FINISHING_ROW = "began in fall 2019,Its form,questions B4 to B21,https://example.org/{},read twice,\n"
+ILLINOIS_FINISHING = "Illinois,2160,1749,970,839,4525,4018," + FINISHING_ROW.format("o")
+NORTHWESTERN_FINISHING = "Northwestern,409,394,206,199,1391,1335," + FINISHING_ROW.format("p")
+GOOD["finishing.csv"] = (
+    "school,pell_began,pell_finished,loan_began,loan_finished,neither_began,neither_finished,"
+    "as_of,source,where,url,checked,note\n" + ILLINOIS_FINISHING + NORTHWESTERN_FINISHING
+)
+GOOD["readings/what-counts-first-reading.csv"] = (
+    "school,item,value,source,place,url,reader,note\n"
+    "Illinois,c7.courses,very important,Its form,page 18,https://example.org/q,reader-18,cells+eyes\n"
+    "Northwestern,c7.grades,not considered,Its form,page 19,https://example.org/r,reader-18,\n"
+)
 
 # The other nine measures, all alike.
 GOOD["ten-measures.csv"] += "".join(
@@ -127,6 +154,49 @@ MISTAKES = {
     "a reading that is no number": ("readings/forms-by-eye.csv", "$1214.00", "about $1214"),
     "a reading without its place": ("readings/forms-by-eye.csv", "page 31", ""),
     "one reader who read the same number twice": ("readings/forms-by-eye.csv", "reader-2", "reader-1"),
+    "a level that is none of the four": ("what-counts.csv", "Illinois,very important,", "Illinois,crucial,"),
+    "a level in capital letters": ("what-counts.csv", "Northwestern,important,", "Northwestern,Important,"),
+    "a factor without its level": ("what-counts.csv", "Illinois,very important,", "Illinois,,"),
+    "a school without what counts": ("what-counts.csv", NORTHWESTERN_COUNTS, ""),
+    "what counts at a school that nobody knows": (
+        "what-counts.csv",
+        NORTHWESTERN_COUNTS,
+        NORTHWESTERN_COUNTS + NORTHWESTERN_COUNTS.replace("Northwestern", "Chicago"),
+    ),
+    "the same school twice in what counts": (
+        "what-counts.csv",
+        NORTHWESTERN_COUNTS,
+        NORTHWESTERN_COUNTS * 2,
+    ),
+    "what counts without the column of a factor": ("what-counts.csv", ",religion,", ",faith,"),
+    "more finished than began": ("finishing.csv", "Illinois,2160,1749", "Illinois,2160,2161"),
+    "half a person in finishing": ("finishing.csv", "2160,1749", "2160.5,1749"),
+    "nobody began": ("finishing.csv", "970,839", "0,0"),
+    "finishing that says no number": ("finishing.csv", "4018,began", "many,began"),
+    "a school without its finishing": ("finishing.csv", NORTHWESTERN_FINISHING, ""),
+    "finishing at a school that nobody knows": (
+        "finishing.csv",
+        NORTHWESTERN_FINISHING,
+        NORTHWESTERN_FINISHING + NORTHWESTERN_FINISHING.replace("Northwestern", "Chicago"),
+    ),
+    "finishing without the column of a group": ("finishing.csv", "neither_finished", "both_finished"),
+    "a reading of something that is no factor": ("readings/what-counts-first-reading.csv", "c7.courses", "c7.luck"),
+    "a reading with a word that is no level": ("readings/what-counts-first-reading.csv", "not considered", "unknown"),
+    "a reading of a factor from a school that nobody knows": (
+        "readings/what-counts-first-reading.csv",
+        "Northwestern,c7.grades",
+        "Chicago,c7.grades",
+    ),
+    "a reading of a factor without its place": (
+        "readings/what-counts-first-reading.csv",
+        "Its form,page 18,",
+        "Its form,,",
+    ),
+    "a factor that was read twice by one reader": (
+        "readings/what-counts-first-reading.csv",
+        "Illinois,c7.courses,very important,Its form,page 18,https://example.org/q,reader-18,cells+eyes\n",
+        "Illinois,c7.courses,very important,Its form,page 18,https://example.org/q,reader-18,cells+eyes\n" * 2,
+    ),
 }
 
 

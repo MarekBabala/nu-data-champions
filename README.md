@@ -2,15 +2,15 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 23:38 CST (wasm-bindgen 0.2.131)
+> **Document Edited:** 2026-12-26 02:10 CST (the second question on the map, and what counts at each university)
 
 **The best Big Ten school depends on who’s asking.**
 
 **See it here: <https://marekbabala.github.io/nu-data-champions/>**
 
-Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities. It opens with two decisions that they show. For fall 2025 the universities together said yes to 43 of every 100 first-year applications, and then the students said yes to 23 of every 100 offers. 18 round crowds on a map tell it, with one figure for every application. (An application is not a person: one student applies to several schools.) Then it hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
+Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities. It opens with two decisions that they show. For fall 2025 the universities together said yes to 43 of every 100 first-year applications, and then the students said yes to 23 of every 100 offers. 18 round crowds on a map tell it, with one figure for every application. (An application is not a person: one student applies to several schools.) The same map answers a second question, who reaches the finish line, for the 113,116 students who began in fall 2019. And 18 mixing desks show what each university says counts when it chooses. Then it hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
 
-It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Below the crowds, any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. And all 18 play a knockout with the same faders: draw the lots anew, and see whether that changes the champion. The [ten numbers behind the faders](docs/THE-NUMBERS.md) stand on one page, and the three counts of each crowd in [one table](data/admissions.csv).
+It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Below the crowds, any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. And all 18 play a knockout with the same faders: draw the lots anew, and see whether that changes the champion. The [ten numbers behind the faders](docs/THE-NUMBERS.md) stand on one page, and the counts behind the crowds and the desks in three tables: [who applied](data/admissions.csv), [who finished](data/finishing.csv) and [what counts](data/what-counts.csv).
 
 ## Run it yourself
 
@@ -56,7 +56,7 @@ Then read the referee: [lib.rs](crates/referee/src/lib.rs) explains the game in 
 |---|---|
 | **Python** in `scripts/` | gathers and checks the numbers, before anyone visits |
 | **Astro** in `apps/web/` | turns them into plain web pages |
-| **JavaScript and WebGL 2** in `apps/web/src/crowds/` | draws the crowds at the top of the page: one figure for every application, 1.3 million in all |
+| **JavaScript and WebGL 2** in `apps/web/src/crowds/` | draws the crowds at the top of the page: one figure for every application, 1.3 million in all, or for every student who began |
 | **Rust** in `crates/referee/` | decides every winner, live, on the visitor's own computer |
 | **Rust** in `crates/tumbler/` | makes the losing tower fall, and never learns whose tower it is |
 

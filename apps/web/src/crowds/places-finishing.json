@@ -1,0 +1,342 @@
+{
+  "schools": [
+    {
+      "name": "Illinois",
+      "x": 758,
+      "y": 531.4,
+      "under": true,
+      "town": {
+        "name": "Champaign, IL",
+        "shared": false,
+        "x": 863.6,
+        "y": 324.2,
+        "right": -1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Indiana",
+      "x": 986.8,
+      "y": 566.8,
+      "under": true,
+      "town": {
+        "name": "Bloomington, IN",
+        "shared": false,
+        "x": 901.9,
+        "y": 347.2,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Iowa",
+      "x": 738,
+      "y": 373,
+      "under": true,
+      "town": {
+        "name": "Iowa City, IA",
+        "shared": false,
+        "x": 792,
+        "y": 285.1,
+        "right": -1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Maryland",
+      "x": 1153.8,
+      "y": 402,
+      "under": true,
+      "town": {
+        "name": "College Park, MD",
+        "shared": false,
+        "x": 1105.1,
+        "y": 321.5,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Michigan",
+      "x": 1023.6,
+      "y": 197.2,
+      "under": false,
+      "town": {
+        "name": "Ann Arbor, MI",
+        "shared": false,
+        "x": 949.9,
+        "y": 253.8,
+        "right": 0.8,
+        "down": 1
+      }
+    },
+    {
+      "name": "Michigan State",
+      "x": 906.8,
+      "y": 108,
+      "under": false,
+      "town": {
+        "name": "East Lansing, MI",
+        "shared": false,
+        "x": 933.3,
+        "y": 243.1,
+        "right": -1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Minnesota",
+      "x": 665.4,
+      "y": 150.5,
+      "under": false,
+      "town": {
+        "name": "Minneapolis, MN",
+        "shared": false,
+        "x": 754.3,
+        "y": 194,
+        "right": 0,
+        "down": 1
+      }
+    },
+    {
+      "name": "Nebraska",
+      "x": 620.5,
+      "y": 348.1,
+      "under": true,
+      "town": {
+        "name": "Lincoln, NE",
+        "shared": false,
+        "x": 685.4,
+        "y": 310.9,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Northwestern",
+      "x": 659.2,
+      "y": 276.6,
+      "under": false,
+      "town": {
+        "name": "Evanston, IL",
+        "shared": false,
+        "x": 870.3,
+        "y": 268.9,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Ohio State",
+      "x": 1043.4,
+      "y": 371.3,
+      "under": true,
+      "town": {
+        "name": "Columbus, OH",
+        "shared": false,
+        "x": 973.3,
+        "y": 315.1,
+        "right": 0.8,
+        "down": -1
+      }
+    },
+    {
+      "name": "Oregon",
+      "x": 118.9,
+      "y": 179.9,
+      "under": true,
+      "town": {
+        "name": "Eugene, OR",
+        "shared": false,
+        "x": 168.2,
+        "y": 144.3,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Penn State",
+      "x": 1276.2,
+      "y": 338.3,
+      "under": true,
+      "town": {
+        "name": "University Park, PA",
+        "shared": false,
+        "x": 1076.2,
+        "y": 275.5,
+        "right": 0,
+        "down": -1
+      }
+    },
+    {
+      "name": "Purdue",
+      "x": 871.8,
+      "y": 456.5,
+      "under": true,
+      "town": {
+        "name": "West Lafayette, IN",
+        "shared": false,
+        "x": 890.3,
+        "y": 312.7,
+        "right": 0,
+        "down": -1
+      }
+    },
+    {
+      "name": "Rutgers",
+      "x": 1142.3,
+      "y": 196.9,
+      "under": false,
+      "town": {
+        "name": "New Brunswick, NJ",
+        "shared": false,
+        "x": 1147.8,
+        "y": 268.8,
+        "right": 0.8,
+        "down": 1
+      }
+    },
+    {
+      "name": "UCLA",
+      "x": 103.5,
+      "y": 453.7,
+      "under": false,
+      "town": {
+        "name": "Los Angeles, CA",
+        "shared": false,
+        "x": 191.9,
+        "y": 439.9,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "USC",
+      "x": 220.5,
+      "y": 371.8,
+      "under": false,
+      "town": {
+        "name": "Los Angeles, CA",
+        "shared": true,
+        "x": 191.9,
+        "y": 439.9,
+        "right": 1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Washington",
+      "x": 282.7,
+      "y": 62.2,
+      "under": true,
+      "town": {
+        "name": "Seattle, WA",
+        "shared": false,
+        "x": 210.3,
+        "y": 52.2,
+        "right": -1,
+        "down": 0
+      }
+    },
+    {
+      "name": "Wisconsin",
+      "x": 782,
+      "y": 129.9,
+      "under": false,
+      "town": {
+        "name": "Madison, WI",
+        "shared": false,
+        "x": 833.1,
+        "y": 243.1,
+        "right": -1,
+        "down": 0
+      }
+    }
+  ],
+  "cities": [
+    {
+      "name": "New York",
+      "x": 1157.1,
+      "y": 262,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Atlanta",
+      "x": 965,
+      "y": 492.7,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Boston",
+      "x": 1204.2,
+      "y": 201.8,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Dallas",
+      "x": 682.2,
+      "y": 535.9,
+      "right": -1,
+      "down": 0
+    },
+    {
+      "name": "Miami",
+      "x": 1097.4,
+      "y": 697.8,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Phoenix",
+      "x": 331.7,
+      "y": 482.9,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "San Diego",
+      "x": 213.7,
+      "y": 480.6,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Denver",
+      "x": 512.2,
+      "y": 331.7,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Orlando",
+      "x": 1058.1,
+      "y": 628.6,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "San Antonio",
+      "x": 638.9,
+      "y": 628.1,
+      "right": -1,
+      "down": 0
+    },
+    {
+      "name": "Austin",
+      "x": 658,
+      "y": 605.2,
+      "right": 1,
+      "down": 0
+    },
+    {
+      "name": "Portland",
+      "x": 187.8,
+      "y": 106.8,
+      "right": 1,
+      "down": 0
+    }
+  ]
+}

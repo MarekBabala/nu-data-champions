@@ -1,11 +1,11 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.6.2 (9 edits)
+ * - Version: 1.6.3 (10 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-26 00:20 CST by Marek Babala (a finger rests before it lifts, and three files at a time)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (the match is measured below the bar)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: what the five browser tests share: a small web server, a browser, a clock that we turn ourselves,
@@ -163,14 +163,19 @@ export const steady = (page) =>
  * match. So a page that was opened at the top never has one. */
 export const picture = (page) => page.waitForSelector('html[data-picture]');
 
-/** Scrolls until the match begins at the upper edge of the window, as the page began before it had the crowds above it.
- * A link to `#match` stops 4rem short of it in a narrow window, and `scrollIntoView` does the same. */
+/** Scrolls until the match begins right below the bar at the top of the window. */
 export const toMatch = (page) =>
-  page.locator('.arena').evaluate((arena) => scrollBy({ top: arena.getBoundingClientRect().top, behavior: 'instant' }));
+  page.locator('.arena').evaluate((arena) => {
+    const bar = document.querySelector('.top-bar').getBoundingClientRect();
+    scrollBy({ top: arena.getBoundingClientRect().top - Math.max(0, bar.bottom), behavior: 'instant' });
+  });
 
-/** How many dots the match lies below the upper edge of the window. This is 0 when its upper edge is there. */
+/** How many dots the match lies below the bar at the top of the window. This is 0 when it begins there. */
 export const matchTop = (page) =>
-  page.locator('.arena').evaluate((arena) => Math.round(arena.getBoundingClientRect().top));
+  page.locator('.arena').evaluate((arena) => {
+    const bar = document.querySelector('.top-bar').getBoundingClientRect();
+    return Math.round(arena.getBoundingClientRect().top - Math.max(0, bar.bottom));
+  });
 
 /**
  * Takes the clock of a page into our own hands: time passes in the picture only when we `turn` it. All other

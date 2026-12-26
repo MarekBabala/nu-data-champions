@@ -1,0 +1,192 @@
+/**
+ * How the bar at the top looks: thin, dark and plain.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:21 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:21 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: it stays in sight, so it has to be thin. On a phone there is no room for all parts side by side. Then they open
+ * as a list, without a script. In a very low window, or with very large letters, the bar scrolls away with the page.
+ *
+ * Inputs: the HTML of src/top-bar.astro.
+ *
+ * Outputs: the look of the bar, and `--bar`, its height, which everything else that sticks or scrolls has to know.
+ *
+ * Run: loaded by src/top-bar.astro
+ */
+:root {
+  --bar: 2.75rem;
+}
+
+.top-bar {
+  --ink: #fff;
+
+  container: bar / inline-size;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: var(--bar);
+  padding-inline: var(--side);
+  color: var(--ink);
+  background: #15181a;
+
+  & a {
+    text-decoration: none;
+  }
+
+  & .title {
+    font-size: 1.4rem;
+    font-stretch: 62%;
+    font-weight: 750;
+    word-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  & p {
+    font-size: 0.95rem;
+    font-stretch: 85%;
+    color: #c5cbcd;
+    white-space: nowrap;
+  }
+
+  & nav {
+    margin-inline-start: auto;
+  }
+
+  & button {
+    display: none;
+  }
+
+  /* Two lines of links, for somebody who needs more room between the letters. */
+  & ul {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    padding: 0;
+    overflow: visible;
+    list-style: none;
+    color: inherit;
+    background: none;
+    border: 0;
+  }
+
+  & li a {
+    display: flex;
+    align-items: center;
+    height: var(--bar);
+    white-space: nowrap;
+    border-block: 3px solid transparent;
+
+    &:hover {
+      border-block-end-color: #7d837f;
+    }
+
+    &[aria-current] {
+      border-block-end-color: #fff;
+    }
+  }
+
+  & :focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* The bar asks how wide it is itself, and not the window: with larger letters its words need more room, and then the parts
+ * become a list that opens. */
+@container bar (width < 80rem) {
+  .top-bar p {
+    display: none;
+  }
+}
+
+@container bar (width < 60rem) {
+  .top-bar {
+    /* Somebody who needs more room between the letters gets a title in two lines. */
+    & .title {
+      line-height: 1;
+      white-space: normal;
+    }
+
+    & button {
+      display: block;
+      min-height: 2.1rem;
+      color: #fff;
+      background: none;
+      border-color: #8a918e;
+      box-shadow: none;
+      translate: none;
+    }
+
+    & ul:not(:popover-open) {
+      display: none;
+    }
+
+    & ul:popover-open {
+      position: fixed;
+      inset: var(--bar) 0 auto auto;
+      display: grid;
+      gap: 0;
+      min-width: 13rem;
+      margin: 0;
+      padding: 0.3rem 0 0.6rem;
+      background: #15181a;
+    }
+
+    & li a {
+      padding-inline: 1.2rem;
+      border-block: 0;
+      border-inline-start: 4px solid transparent;
+
+      &[aria-current] {
+        border-inline-start-color: #fff;
+      }
+    }
+  }
+}
+
+/* Very large letters on a phone: the title takes two lines. */
+@container bar (width < 20rem) {
+  .top-bar .title {
+    font-size: 1.15rem;
+  }
+}
+
+@media (height < 28rem) {
+  :root {
+    --bar: 0rem;
+  }
+
+  .top-bar {
+    position: static;
+    min-height: 2.75rem;
+
+    & li a {
+      height: 2.75rem;
+    }
+
+    & ul:popover-open {
+      inset-block-start: 0;
+      max-height: 100%;
+      overflow-y: auto;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .top-bar li a:not([aria-current], :hover) {
+    border-color: Canvas;
+  }
+}
+
+@media print {
+  .top-bar {
+    position: static;
+  }
+}

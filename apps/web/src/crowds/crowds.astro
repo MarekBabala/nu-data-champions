@@ -2,114 +2,102 @@
 /**
  * The first part of the page: 18 round crowds, one figure for every application, and who said no to whom.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 17:18 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 17:18 CST by Marek Babala (created)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (a second question on the map, pies, shorter state lines)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: everybody talks about who gets in. But the students choose as well. This part shows both decisions, for all 18
- * schools on one scale, and says them in words and in a table, before and without any script.
+ * schools on one scale, and says them in words and in a table, before and without any script. The title is a menu: the same
+ * map also shows who reaches the finish line.
  *
- * Inputs: data/admissions.csv and school-colors.csv through src/league.js, the places of the crowds, towns and cities that
- * tools/place-crowds.js has found (places.json), and the lines of the states.
+ * Inputs: data/admissions.csv, finishing.csv and school-colors.csv through src/league.js, the places of the crowds, towns
+ * and cities that tools/place-crowds.js has found (places.json, places-finishing.json), and the lines of the states.
  *
- * Outputs: the HTML of this part. src/crowds/crowds.js draws the people into it and makes it answer.
+ * Outputs: the HTML of this part. The second question waits in a template, and its table stands below the first one.
+ * src/crowds/crowds.js draws the people into it and makes it answer.
  *
  * Run: used by src/pages/index.astro
  */
 import { readFileSync } from 'node:fs';
 import '../styles/crowds.css';
-import { readCrowds } from '../league.js';
+import { readCrowds, readFinishing } from '../league.js';
 import { sourceMore, sourceName } from '../words.js';
-import { edge, GRAY, INK, pale, RIM } from './colors.js';
-import { PICTURE, radius, stateLines } from './map.js';
+import { GRAY, INK, pale, RIM } from './colors.js';
+import { PICTURE, pieces, ROOM, simpler, stateLines } from './map.js';
+import { beside, rings, short, sizeOf, titled } from './outlines.js';
 import places from './places.json';
+import placesFinishing from './places-finishing.json';
+import Rows from './rows.astro';
 import { SAMPLE, sample, third } from './sample.js';
-import { ACTS, headline, inOneLine, ofHundred, onward, told, written } from './words.js';
+import Signs from './signs.astro';
+import { TOPICS } from './topics.js';
+import { ACTS, headline, ofHundred, told, written } from './words.js';
 
 const schools = readCrowds();
-const placed = schools.map((school) => ({ ...school, ...places.schools.find(({ name }) => name === school.name) }));
+const at = (list, file) =>
+  list.map((school) => ({ ...school, ...file.schools.find(({ name }) => name === school.name) }));
+const placed = at(schools, places);
+/** The students of fall 2019, for the second topic of the map. */
+const students = at(readFinishing(), placesFinishing);
+/** The three groups of the form, for the table. */
+const GROUPS = [
+  ['pell', 'With a Pell grant'],
+  ['loan', 'With a subsidized loan, no Pell grant'],
+  ['neither', 'With neither'],
+];
 const sum = (what) => schools.reduce((all, school) => all + school[what], 0);
 const all = { applied: sum('applied'), selected: sum('selected'), came: sum('came') };
 const LAST = ACTS.length - 1;
 
-const short = (number) => Number(number.toFixed(1));
-/** The states as one long line. Points closer than a pixel to the last one say nothing new. */
+/**
+ * The lines of the states, in short pieces. The source knows a place to a hundredth of a degree, a quarter of a dot here,
+ * so a point that moves its line by less than a third of a dot says nothing new. And a browser paints a picture in tiles:
+ * for each tile it goes through every line that may cross it, and with one line around the whole country that took four
+ * times as long, before anybody had seen a word (rule WEB-6).
+ */
 const land = stateLines(JSON.parse(readFileSync('public/earth/state-lines.json', 'utf8')))
-  .map((line) => {
-    let last = line[0];
-    const kept = line.filter((point, i) => {
-      const far = i === 0 || i === line.length - 1 || Math.hypot(point[0] - last[0], point[1] - last[1]) > 1.1;
-      if (far) last = point;
-      return far;
-    });
-    return `M${kept.map((point) => point.map(short).join(' ')).join('L')}`;
-  })
-  .join('');
+  .flatMap((line) => pieces(simpler(line, 0.3), 40))
+  .map((line) => `M${line.map((point) => point.map(short).join(' ')).join('L')}`);
 
-/** From the edge of a crowd to its town. */
-const toTown = ({ x, y, town, applied }) => {
-  const [across, down] = [town.x - x, town.y - y];
-  const share = radius(applied) / Math.hypot(across, down);
-  return { x1: short(x + across * share), y1: short(y + down * share), x2: town.x, y2: town.y };
-};
-/** Where the words beside a dot begin, end or have their middle. The numbers fit tools/place-crowds.js. */
-const beside = ({ x, y, right, down }, away) => ({
-  x: short(x + (right === 1 || right === -1 ? right * away : right === 0 ? 0 : -right * 4)),
-  y: short(y + 4 + down * (away + 5)),
-  'text-anchor': right === 0 ? 'middle' : right > 0 ? 'start' : 'end',
-});
-const rings = ({ applied, selected, came, main }) => [
-  { class: 'disc applied', r: short(radius(applied)), fill: GRAY, stroke: RIM },
-  { class: 'disc selected', r: short(radius(selected)), fill: pale(main), stroke: edge(main) },
-  { class: 'disc came', r: short(radius(came)), fill: main, stroke: edge(main) },
-];
 /** Three schools whose colors are far apart, for the key. */
 const samples = ['Northwestern', 'Illinois', 'Oregon'].map(
   (name) => schools.find((school) => school.name === name).main,
 );
 const model = sample(all);
-/** An asterisk for a school that counts in another way than the rest. What it means stands below the map. */
-const titled = ({ name, starred }) => `${name}${starred ? '*' : ''}`;
 const starred = schools.filter((school) => school.starred);
-const biggest = Math.max(...schools.map(({ applied }) => radius(applied)));
+const biggest = Math.max(...schools.map((school) => sizeOf(school)));
 ---
 
 <section class="crowds" id="crowds" aria-labelledby="crowds-title" data-act={LAST}>
   <header class="asked">
-    <h1 id="crowds-title">Who says no to whom?</h1>
-    <p>{headline(all)[0]} <b>{headline(all)[1]}</b></p>
+    <div class="title">
+      <h1 id="crowds-title">{TOPICS.applications.title}</h1>
+      <select id="topic" aria-label="What the map shows" autocomplete="off">
+        {Object.entries(TOPICS).map(([id, { title }]) => <option value={id}>{title}</option>)}
+      </select>
+    </div>
+    <p id="headline"><span>{headline(all)[0]}</span> <b>{headline(all)[1]}</b> <span>{headline(all)[2]}</span></p>
+    <div class="shapes" role="group" aria-label="How the crowds stand">
+      <button type="button" data-shape-of="rings" aria-pressed="true">Rings</button>
+      <button type="button" data-shape-of="pies" aria-pressed="false">Pies</button>
+    </div>
   </header>
 
   <div class="field">
     <svg class="land" viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
-      <path d={land} />
-      {places.cities.map((city) => <circle cx={city.x} cy={city.y} r="1.8" />)}
-      {places.cities.map((city) => <text {...beside(city, 5)}>{city.name}</text>)}
+      {land.map((line) => <path d={line} />)}
+      <g class="cities">
+        {places.cities.map((city) => <circle cx={city.x} cy={city.y} r="1.8" />)}
+        {places.cities.map((city) => <text {...beside(city, 5)}>{city.name}</text>)}
+      </g>
     </svg>
 
     <canvas class="people" aria-hidden="true"></canvas>
 
-    <svg class="signs" viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
-      {
-        placed.map((school) => (
-          <g data-crowd={school.name}>
-            {rings(school).map((ring) => <circle cx={school.x} cy={school.y} {...ring} />)}
-            <line {...toTown(school)} />
-            <circle class="dot" cx={school.town.x} cy={school.town.y} r="3.5" />
-            {!school.town.shared && <text class="town-name" {...beside(school.town, 7)}>{school.town.name}</text>}
-            {[school.y + (school.under ? 1 : -1) * radius(school.applied) + (school.under ? 20 : -24)].map((line) => (
-              <>
-                <text class="name" x={school.x} y={short(line)}>{titled(school)}</text>
-                {ACTS.map(({ id }) => <text class={`count ${id}`} x={school.x} y={short(line + 16)}>{written(school[id])}</text>)}
-              </>
-            ))}
-          </g>
-        ))
-      }
-    </svg>
+    <Signs topic="applications" schools={placed} />
 
     <div class="key">
       <p class="whose" id="whose">All 18 universities</p>
@@ -147,66 +135,94 @@ const biggest = Math.max(...schools.map(({ applied }) => radius(applied)));
         </ul>
       </div>
       <p class="under">
-        The 18 crowds share one scale: the area is the number. Under each name: <b id="under">{ACTS[LAST].label.toLowerCase()}</b>.
+        The 18 crowds share one scale: the area is the number. <span id="slices"></span> Under each name: <b id="under">{TOPICS.applications.under[LAST]}</b>.
       </p>
       <div class="ways">
         <button type="button" id="watch" disabled>Watch them decide</button>
-        <p>or press a crowd to stand in it</p>
+        <p>or press a crowd to go crowd surfing</p>
+        <button type="button" class="height" id="higher">Higher</button>
+        <button type="button" class="height" id="lower">Lower</button>
       </div>
+      <p class="how">
+        Drag to surf over the crowd, or press a spot to fly there. Scroll or pinch to go higher or lower.{' '}
+        <span class="by-keys">Or use the arrow keys, Page Up and Page Down.</span>
+      </p>
     </div>
 
-    <ul class="list" aria-label="The 18 crowds">
-      {
-        placed.map((school) => (
-          <li
-            data-school={school.name}
-            data-title={titled(school)}
-            data-note={school.starred ? school.source.note : ''}
-            data-applied={school.applied}
-            data-selected={school.selected}
-            data-came={school.came}
-            data-main={school.main}
-            data-second={school.second}
-          >
-            <span class="spot">
-              <svg viewBox={[-biggest, -biggest, 2 * biggest, 2 * biggest].map(Math.round).join(' ')} aria-hidden="true">
-                {rings(school).map((ring) => <circle {...ring} />)}
-              </svg>
-              <span class="unseen">{inOneLine({ ...school, town: school.town.name })}</span>
-            </span>
-            <span class="who" aria-hidden="true">
-              <b>{titled(school)}</b> <span>{school.town.name}</span>
-              {ACTS.map(({ id }) => <span class={`count ${id}`}>{written(school[id])}</span>)}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    <Rows topic="applications" schools={placed} />
   </div>
 
   <dialog class="down" id="down" aria-labelledby="down-title" aria-describedby="down-told">
+    <div class="tags" aria-hidden="true">{placed.map((school) => <span>{titled(school)}</span>)}</div>
     <header>
       <h2 id="down-title"></h2>
       <p id="down-told" role="status"></p>
       <p class="fine" id="down-note"></p>
     </header>
     <button type="button" class="up" id="up">Back to the map</button>
+    <nav class="others" aria-label="Fly to another crowd">
+      <div class="menu">
+        <label for="fly-to">Fly to</label>
+        <select id="fly-to">
+          {placed.map((school) => <option value={school.name}>{titled(school)}</option>)}
+        </select>
+      </div>
+      <ul>
+        {
+          placed.map((school) => (
+            <li>
+              <button type="button" data-to={school.name}>
+                <svg viewBox={[-biggest, -biggest, 2 * biggest, 2 * biggest].map(Math.round).join(' ')} aria-hidden="true">
+                  {rings(school).map((ring) => <circle {...ring} />)}
+                </svg>
+                {titled(school)}
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </dialog>
 
+  <template id="finishing">
+    <svg>
+      <g class="cities">
+        {placesFinishing.cities.map((city) => <circle cx={city.x} cy={city.y} r="1.8" />)}
+        {placesFinishing.cities.map((city) => <text {...beside(city, 5)}>{city.name}</text>)}
+      </g>
+    </svg>
+    <Signs topic="finishing" schools={students} />
+    <Rows topic="finishing" schools={students} />
+    <p class="fine">
+      One figure is one student who began in fall 2019, full time and for the first time, and wanted a bachelor’s degree. A
+      cap says that they finished at the same university within six years. Whoever finished at another one counts here as not
+      finished. The forms do not say why somebody did not, and they leave out a few who died or left to serve, for example
+      in the armed forces. A Pell grant is money from the government that is given by financial need. All others are without
+      one: some took a federal loan that is also given by need, the rest neither. At the end the dark slice of a crowd holds
+      those with a Pell grant, and the pale one all others. Each is as wide as its part of the students, and colored from the
+      middle as far as they finished. There were fewer students than applications, so here each figure
+      has {Math.round(ROOM.student / ROOM.application)} times as much room. Purdue’s form does not say on which campus these
+      students were. They began before it counted other places too.
+    </p>
+  </template>
+
   <div class="below">
-    <p class="told" id="told" role="status">{told(all, LAST)}</p>
+    <div>
+      <p class="told" id="told">{told(all, LAST)}</p>
+      <p class="unseen" id="spoken" role="status"></p>
+      <p class="also">This map can also show: <button type="button" id="other-topic">{TOPICS.finishing.title}</button></p>
+    </div>
     <p class="fine">
       One figure is one application for the first year of college. An application is not a person: many people apply to
-      several universities. The universities’ own forms call the three numbers applied, admitted and enrolled. Who was not
+      several universities, and whoever gets several offers can take only one. The universities’ own forms call the three numbers applied, admitted and enrolled. Who was not
       selected may also have stayed on a waiting list or have withdrawn, and who did not enroll may have put it off for a
       year. The forms do not say why. A crowd stands where there is room for it, and its line leads to its town.{' '}
       {starred.map(({ source }) => source.note).join(' ')}
     </p>
-    <p class="onward">{onward(schools)} <a href="#match">What matters to you?</a></p>
   </div>
 
-  <details class="numbers">
-    <summary>All 54 numbers as a table, with their sources</summary>
+  <details class="numbers of-applications">
+    <summary>All 54 numbers of the applications as a table, with their sources</summary>
     <div class="scroll" role="group" aria-label="The numbers of all 18 crowds" tabindex="0">
       <table>
         <thead>
@@ -232,6 +248,45 @@ const biggest = Math.max(...schools.map(({ applied }) => radius(applied)));
                 {ACTS.map(({ id }) => <td>{written(school[id])}</td>)}
                 <td>{ofHundred(school.selected, school.applied)}</td>
                 <td>{ofHundred(school.came, school.selected)}</td>
+                <td class="sources">
+                  <a href={school.source.url}>{sourceName(school.name, school.source)}</a>
+                  <span>{sourceMore(school.source)}</span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <details class="numbers of-finishing">
+    <summary>All 108 numbers of who finished as a table, with their sources</summary>
+    <p>
+      Finished means at the same university. A Pell grant is money from the government that is given by financial need, and so
+      is a subsidized loan.
+    </p>
+    <div class="scroll" role="group" aria-label="Who finished at all 18 universities" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">University</th>
+            <th scope="col">All students <small>who began in fall 2019 and had finished by the end of August 2025</small></th>
+            {GROUPS.map(([, label]) => <th scope="col">{label}</th>)}
+            <th scope="col">Where the numbers come from</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            students.map((school) => (
+              <tr>
+                <th scope="row">{school.name}</th>
+                {[{ began: school.applied, finished: school.selected }, ...GROUPS.map(([id]) => school.groups[id])].map(
+                  ({ began, finished }) => (
+                    <td>
+                      {written(finished)} of {written(began)} <small>{ofHundred(finished, began)} of 100</small>
+                    </td>
+                  ),
+                )}
                 <td class="sources">
                   <a href={school.source.url}>{sourceName(school.name, school.source)}</a>
                   <span>{sourceMore(school.source)}</span>

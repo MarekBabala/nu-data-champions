@@ -1,11 +1,11 @@
 /**
  * Tries "Who says no to whom?", the first part of the page: its numbers, its words, its map and its people.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 17:53 CST
  * - Created with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort not reported
- * - Last edited: 2026-12-25 17:53 CST by Marek Babala (created)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (surfing, state lines, and calm rows)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the first thing that a visitor sees says that the universities said yes to 43 of every 100 applications and
@@ -29,10 +29,10 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import axe from 'axe-core';
 import { edge, GRAY, PAPER, pale, RIM } from '../src/crowds/colors.js';
-import { onMap, ROOM, radius } from '../src/crowds/map.js';
+import { onMap, pieces, ROOM, radius, simpler, stateLines } from '../src/crowds/map.js';
 import places from '../src/crowds/places.json';
 import { SAMPLE, sample } from '../src/crowds/sample.js';
-import { headline, inOneLine, ofHundred, onward, told, written } from '../src/crowds/words.js';
+import { hardest, headline, inOneLine, ofHundred, told, written } from '../src/crowds/words.js';
 import { fromFile, landmarks, problems as lyingOnSomething, readSchools } from '../tools/place-crowds.js';
 import { inPhoto, LIMIT, openBrowser, ownClock, shot, turn, undrawn } from './browser.js';
 
@@ -84,7 +84,9 @@ const sentences = ({ name, applied, selected, came }) => [
 ];
 const HEADLINE = [
   'Together, the 18 Big Ten universities said yes to 43 of every 100 first-year applications for fall 2025.',
-  'Then the students said yes to only 23 of every 100 offers.',
+  'Then the students said yes to 23 of every 100 offers.',
+  // Without this sentence the 23 looks like a verdict on the schools. It has to be low, because offers outnumber students.
+  'Nobody can take two.',
 ];
 
 /** The five numbers in a row of the table at the end of the part. */
@@ -106,19 +108,17 @@ describe('the numbers and the words, without a browser', () => {
   test('the forms count waiting lists and withdrawn applications too, so no sentence says that anybody was turned down', () => {
     const everything = [
       ...headline(ALL),
-      onward(SCHOOLS),
+      hardest(SCHOOLS),
       ...[ALL, ...SCHOOLS].flatMap((one) => [0, 1, 2].map((act) => told(one, act))),
     ];
     expect(everything.filter((sentence) => /turned down|said no|reject|refus/i.test(sentence))).toEqual([]);
   });
 
-  test('the passage to the faders names the school that heard yes most often, and the one message of the page', () => {
+  test('the school that heard yes most often is named, and it did not hear it from everybody', () => {
     const share = ({ came, selected }) => came / selected;
     const [best] = [...SCHOOLS].sort((one, other) => share(other) - share(one));
     expect([best.name, hundred(best.came, best.selected)]).toEqual(['Northwestern', 54]);
-    expect(onward(SCHOOLS)).toBe(
-      'Northwestern heard yes most often, and still only from 54 of every 100 students it had selected. There is no best Big Ten school, only the best one for what you value.',
-    );
+    expect(hardest(SCHOOLS)).toBe('Northwestern heard yes most often: from 54 of every 100 students it had selected.');
   });
 
   test('a number of every hundred is rounded to the nearest whole one, and a half goes up', () => {
@@ -166,8 +166,8 @@ describe('the numbers and the words, without a browser', () => {
   test('a crowd has the area of its applications: one scale for all schools and for all three counts', () => {
     const everyCount = SCHOOLS.flatMap((school) => COUNTS.map((count) => school[count]));
     expect(everyCount).toHaveLength(54);
-    expect(ROOM).toBeGreaterThan(0);
-    for (const people of everyCount) expect((Math.PI * radius(people) ** 2) / people).toBeCloseTo(ROOM, 9);
+    expect(ROOM.application).toBeGreaterThan(0);
+    for (const people of everyCount) expect((Math.PI * radius(people) ** 2) / people).toBeCloseTo(ROOM.application, 9);
     // Twice as many people take twice the area, so the width grows only by the square root of two.
     expect(radius(2000) / radius(1000)).toBeCloseTo(Math.SQRT2, 12);
     expect(radius(4000) / radius(1000)).toBeCloseTo(2, 12);
@@ -285,10 +285,56 @@ describe('the places of the crowds, without a browser', () => {
     );
     for (const dots of ways) expect(near(dots, 0.25, 0.25 * 0.04)).toBe(true);
   });
+
+  test('the lines of the states lose only points that nobody would miss, and their pieces hold together', () => {
+    const lines = stateLines(JSON.parse(readFileSync(`${import.meta.dir}/../public/earth/state-lines.json`, 'utf8')));
+    const beside = ([x, y], [[a, b], [c, d]]) => {
+      const long = (c - a) ** 2 + (d - b) ** 2;
+      const along = long === 0 ? 0 : Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / long));
+      return Math.hypot(x - a - along * (c - a), y - b - along * (d - b));
+    };
+    let [before, after, farthest] = [0, 0, 0];
+    for (const line of lines) {
+      const kept = simpler(line, 0.3);
+      expect([kept[0], kept.at(-1)]).toEqual([line[0], line.at(-1)]);
+      const ways = kept.slice(1).map((point, i) => [kept[i], point]);
+      for (const point of line) farthest = Math.max(farthest, Math.min(...ways.map((way) => beside(point, way))));
+      const cut = pieces(kept, 40);
+      expect(cut.every((piece) => piece.length >= 2 && piece.length <= 40)).toBe(true);
+      expect(cut.slice(1).map((piece) => piece[0])).toEqual(cut.slice(0, -1).map((piece) => piece.at(-1)));
+      expect([cut[0], ...cut.slice(1).map((piece) => piece.slice(1))].flat()).toEqual(kept);
+      before += line.length;
+      after += kept.length;
+    }
+    expect(farthest).toBeLessThanOrEqual(0.3);
+    expect(after).toBeLessThan(before / 2);
+  });
 });
 
 const { chrome, site, open } = await openBrowser();
 const NO_STAGE = '**/stage*';
+
+/** Notes for each picture how many crowds are in it, how many people the last one has, and where its middle is: so many
+ * steps to the right of the spot that the eye looks at, and ahead of it. */
+const whereTheEyeIs = (page) =>
+  page.addInitScript(() => {
+    const card = WebGL2RenderingContext.prototype;
+    const { clear, uniform2f, uniform3ui } = card;
+    let now = {};
+    card.clear = function (...what) {
+      now = { crowds: 0 };
+      globalThis.eyeOver = now;
+      return clear.apply(this, what);
+    };
+    card.uniform2f = function (at, right, ahead) {
+      Object.assign(now, { crowds: now.crowds + 1, right, ahead });
+      return uniform2f.call(this, at, right, ahead);
+    };
+    card.uniform3ui = function (at, applied, ...others) {
+      now.people = applied;
+      return uniform3ui.call(this, at, applied, ...others);
+    };
+  });
 
 /** The page may take this tab's clock for that of a fast computer. */
 const quick = (page) =>
@@ -675,31 +721,38 @@ describe.skipIf(!chrome)('the first part of the page', () => {
   );
 
   test.concurrent(
-    'the legend is in sight without scrolling: at 1440 by 900, at 1366 by 650 and at 390 by 844',
+    'the legend and the key that starts the story are in sight without scrolling, for both questions',
     async () => {
       for (const [size, phone] of [
         [[1440, 900], false],
         [[1366, 650], false],
+        [[1280, 650], false],
         [[390, 844], true],
       ]) {
         const { context, page } = await visit({ size, phone, prepare: prepared(quick, undrawn) });
-        const where = await page.evaluate(() => ({
-          scrolled: scrollY,
-          high: innerHeight,
-          // The title of the key and its three rows.
-          parts: ['#whose', ...[1, 2, 3].map((i) => `.legend li:nth-child(${i}) .row`)].map((selector) => {
-            const { top, bottom } = document.querySelector(selector).getBoundingClientRect();
-            return { selector, top, bottom };
-          }),
-          labels: [...document.querySelectorAll('.legend .label')].map((label) => label.textContent),
-          sums: [...document.querySelectorAll('.legend b')].map((sum) => sum.textContent),
-        }));
+        const look = () =>
+          page.evaluate(() => ({
+            scrolled: scrollY,
+            high: innerHeight,
+            // The title of the key, its three rows, and the button.
+            parts: ['#whose', '#watch', ...[1, 2, 3].map((i) => `.legend li:nth-child(${i}) .row`)].map((selector) => {
+              const { top, bottom } = document.querySelector(selector).getBoundingClientRect();
+              return { selector, top, bottom };
+            }),
+            labels: [...document.querySelectorAll('.legend .label')].map((label) => label.textContent),
+            sums: [...document.querySelectorAll('.legend b')].map((sum) => sum.textContent),
+          }));
+        const where = await look();
         expect(where.scrolled).toBe(0);
         expect(where.labels).toEqual(LABELS);
         expect(where.sums).toEqual(COUNTS.map((count) => commas(ALL[count])));
-        // Half a dot is the width of a line: the last row may touch the bottom of the window, not go below it.
-        const out = where.parts.filter(({ top, bottom }) => top < 0 || bottom > where.high + 0.5);
-        expect([size, out]).toEqual([size, []]);
+        await page.locator('#topic').selectOption('finishing');
+        await frames(page);
+        for (const { parts, high } of [where, await look()]) {
+          // Half a dot is the width of a line: the last row may touch the bottom of the window, not go below it.
+          const out = parts.filter(({ top, bottom }) => top < 0 || bottom > high + 0.5);
+          expect([size, out]).toEqual([size, []]);
+        }
         await context.close();
       }
     },
@@ -710,8 +763,14 @@ describe.skipIf(!chrome)('the first part of the page', () => {
     'the names of the schools, the towns and the big cities on the map never lie on each other',
     async () => {
       const { context, page } = await visit({ prepare: prepared(quick, undrawn) });
-      for (const width of [1200, 1440]) {
+      for (const [topic, width] of [
+        ['applications', 1200],
+        ['applications', 1440],
+        ['finishing', 1200],
+        ['finishing', 1440],
+      ]) {
         await page.setViewportSize({ width, height: 900 });
+        await page.locator('#topic').selectOption(topic);
         await frames(page);
         for (const act of [0, 1, 2]) {
           await row(page, act).click();
@@ -745,7 +804,7 @@ describe.skipIf(!chrome)('the first part of the page', () => {
     async () => {
       const { context, page } = await visit({ size: [1920, 1000], prepare: prepared(quick, undrawn) });
       // The table is open: it is the widest thing there, and it has to scroll inside its own frame.
-      await page.locator('.numbers summary').click();
+      await page.locator('.of-applications summary').click();
       const wide = [];
       for (const width of [320, 390, 768, 1199, 1200, 1920]) {
         await page.setViewportSize({ width, height: 900 });
@@ -901,7 +960,9 @@ describe.skipIf(!chrome)('the first part of the page', () => {
       expect(await page.locator('h1').allInnerTexts()).toEqual(['Who says no to whom?']);
       expect(await page.locator('.asked p').innerText()).toBe(HEADLINE.join(' '));
       expect(await page.locator('#told').innerText()).toBe(sentences(ALL)[2]);
-      expect(await page.locator('.below .fine').innerText()).toContain('* Purdue’s form also covers Indianapolis');
+      expect(await page.locator('#crowds .below .fine').innerText()).toContain(
+        '* Purdue’s form also covers Indianapolis',
+      );
 
       const key = await readKey(page);
       expect(key.rows.map(({ label, count }) => [label, count])).toEqual(
@@ -919,13 +980,13 @@ describe.skipIf(!chrome)('the first part of the page', () => {
           ['applied', 'selected', 'came'].map((id) => sign.querySelector(`.count.${id}`).textContent),
         ),
         inRows: [...document.querySelectorAll('.list .who')].map((one) => one.textContent),
-        table: [...document.querySelectorAll('.numbers tbody tr')].map((one) => ({
+        table: [...document.querySelectorAll('.of-applications tbody tr')].map((one) => ({
           school: one.querySelector('th').textContent,
           cells: [...one.querySelectorAll('td')].slice(0, 5).map((cell) => cell.textContent),
           link: one.querySelector('a').href,
         })),
-        head: [...document.querySelectorAll('.numbers thead th')].map((one) => one.textContent),
-        summary: document.querySelector('.numbers summary').textContent,
+        head: [...document.querySelectorAll('.of-applications thead th')].map((one) => one.textContent),
+        summary: document.querySelector('.of-applications summary').textContent,
       }));
       expect(read.lines).toEqual(
         SCHOOLS.map(
@@ -960,7 +1021,7 @@ describe.skipIf(!chrome)('the first part of the page', () => {
         'University',
         ...LABELS.map((label, i) => `${label} ${['applied', 'admitted', 'enrolled'][i]} in the form`),
       ]);
-      expect(read.summary).toBe('All 54 numbers as a table, with their sources');
+      expect(read.summary).toBe('All 54 numbers of the applications as a table, with their sources');
       // And everything stands there plainly: the circles are all seen, and nothing is hidden for a crowd that stands still.
       expect(await seenCircles(page, 'Northwestern')).toEqual([1, 1, 1]);
       expect(await page.locator('#crowds[data-mixed]').count()).toBe(0);
@@ -1285,7 +1346,8 @@ describe.skipIf(!chrome)('what went wrong once', () => {
       const { context, page } = await flown();
       await crowd(page, 'Northwestern').click();
       await turn(page, 1.2);
-      expect((await whereabouts(page)).words).toEqual([0, 0, 0]);
+      // The way back is there from the first moment, because it has the focus. The other words wait until the eye arrives.
+      expect((await whereabouts(page)).words).toEqual([0, 1, 0]);
       await wish(page, 'reduce');
       await turn(page, 0.2);
       expect(await whereabouts(page)).toEqual(INSIDE);
@@ -1298,6 +1360,159 @@ describe.skipIf(!chrome)('what went wrong once', () => {
       await wish(page, 'reduce');
       await turn(page, 0.2);
       expect(await whereabouts(page)).toMatchObject(AT_HOME);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'inside a crowd the list, and in a narrow window the menu, lead straight into another crowd, and back from there',
+    async () => {
+      for (const [size, other] of [
+        [[1440, 900], (page) => page.locator('[data-to="Michigan"]').click()],
+        [[390, 844], (page) => page.getByLabel('Fly to', { exact: true }).selectOption('Michigan')],
+      ]) {
+        const { context, page, problems } = await visit({ size, prepare: prepared(quick, undrawn) });
+        await crowd(page, 'Northwestern').click();
+        await page.waitForSelector('#down[data-there]');
+        const chosen = () =>
+          page.evaluate(() => ({
+            title: document.querySelector('#down-title').textContent,
+            told: document.querySelector('#down-told').textContent,
+            menu: document.querySelector('#fly-to').value,
+            marked: [...document.querySelectorAll('[data-to][aria-current="true"]')].map((one) => one.dataset.to),
+            count: document.querySelector('.key [data-count="applied"]').textContent,
+          }));
+        const wanted = (school) => ({
+          title: school.name,
+          told: sentences(school)[2],
+          menu: school.name,
+          marked: [school.name],
+          count: commas(school.applied),
+        });
+        const michigan = SCHOOLS.find(({ name }) => name === 'Michigan');
+        expect(await chosen()).toEqual(wanted(NORTHWESTERN));
+        // One of the two is there, and never both.
+        const both = [page.locator('#fly-to'), page.locator('[data-to="Michigan"]')];
+        expect((await Promise.all(both.map((one) => one.isVisible()))).filter(Boolean)).toHaveLength(1);
+        await other(page);
+        expect(await chosen()).toEqual(wanted(michigan));
+        expect(await page.locator('#down').getAttribute('data-there')).not.toBeNull();
+        expect(await findings(page)).toEqual([]);
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('#down').open);
+        expect(await page.evaluate(() => document.activeElement.closest('li')?.dataset.school)).toBe('Michigan');
+        expect(trouble(problems)).toEqual([]);
+        await context.close();
+      }
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'surfing: a hand, a wheel, a press on a spot, the arrows and the two keys move the eye, and near the ground it stays over its crowd',
+    async () => {
+      const { context, page, problems } = await visit({ prepare: prepared(quick, undrawn, whereTheEyeIs) });
+      await crowd(page, 'Northwestern').click();
+      await page.waitForSelector('#down[data-there]');
+      const eye = () => frames(page).then(() => page.evaluate(() => globalThis.eyeOver));
+      const start = await eye();
+      expect(start.crowds).toBe(1);
+      // The hand pulls the ground along: to the left, so the middle of the crowd goes to the left as well.
+      await page.mouse.move(800, 500);
+      await page.mouse.down();
+      await page.mouse.move(700, 500, { steps: 5 });
+      await page.mouse.up();
+      const pulled = await eye();
+      expect(pulled.right).toBeLessThan(start.right - 0.5);
+      expect(Math.abs(pulled.ahead - start.ahead)).toBeLessThan(0.01);
+      // The spot that somebody presses comes to the middle. It lies ahead and to the right.
+      await page.mouse.click(1000, 400);
+      const pressed = await eye();
+      expect(pressed.right).toBeLessThan(pulled.right - 0.5);
+      expect(pressed.ahead).toBeLessThan(pulled.ahead - 0.5);
+      await page.locator('#up').focus();
+      await page.keyboard.press('ArrowLeft');
+      const walked = await eye();
+      expect(walked.right).toBeGreaterThan(pressed.right + 0.5);
+      // From higher up one step with the same key goes further. Page Up rises, and Page Down comes down again.
+      const step = walked.right - pressed.right;
+      for (const key of ['PageUp', 'ArrowRight']) await page.keyboard.press(key);
+      const above = await eye();
+      expect(walked.right - above.right).toBeWithin(1.4 * step, 1.8 * step);
+      for (const key of ['PageDown', 'ArrowLeft']) await page.keyboard.press(key);
+      expect((await eye()).right - above.right).toBeWithin(0.9 * step, 1.1 * step);
+
+      // Nobody walks out of the crowd: a circle of 52,676 people has a radius of so many steps.
+      const radius = Math.sqrt((2 * NORTHWESTERN.applied) / Math.PI);
+      for (let i = 0; i < 40; i += 1) await page.keyboard.press('ArrowRight');
+      await page.mouse.move(700, 600);
+      await page.locator('#higher').click();
+      await page.locator('#higher').click();
+      for (let i = 0; i < 40; i += 1) await page.keyboard.press('ArrowRight');
+      const edge = await eye();
+      expect(Math.hypot(edge.right, edge.ahead)).toBeWithin(0.9 * radius, radius);
+      expect(await page.locator('#down-title').innerText()).toBe('Northwestern');
+
+      // Higher up all crowds are in sight, each with its name. Over another one the window says whose it is.
+      for (let i = 0; i < 12; i += 1) {
+        await page.mouse.wheel(0, 240);
+        await frames(page);
+      }
+      expect((await eye()).crowds).toBe(18);
+      expect(await page.locator('.tags').evaluate((tags) => tags.style.opacity)).toBe('1');
+      const names = page.locator('.tags span');
+      const michigan = await names.nth(SCHOOLS.findIndex(({ name }) => name === 'Michigan')).boundingBox();
+      await page.mouse.click(michigan.x + michigan.width / 2, michigan.y + michigan.height + 30);
+      await frames(page);
+      expect(await page.locator('#down-title').innerText()).toBe('Michigan');
+      expect(await page.locator('#down-told').innerText()).toBe(
+        sentences(SCHOOLS.find(({ name }) => name === 'Michigan'))[2],
+      );
+      for (let i = 0; i < 20; i += 1) await page.locator('#lower').click();
+      expect((await eye()).crowds).toBe(1);
+      expect(trouble(problems)).toEqual([]);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'the way from one crowd to another is flown, and whoever changes their mind in the air flies on from there',
+    async () => {
+      const { context, page } = await visit({
+        calm: false,
+        prepare: prepared(quick, ownClock, whereTheEyeIs),
+      });
+      const eye = () => page.evaluate(() => globalThis.eyeOver);
+      await crowd(page, 'Northwestern').click();
+      await turnUntil(page, () => document.querySelector('#down').hasAttribute('data-there'));
+      await page.locator('[data-to="UCLA"]').click();
+      expect(await page.locator('#down-title').innerText()).toBe('UCLA');
+      const seen = [];
+      for (let i = 0; i < 4; i += 1) {
+        await turn(page, 0.6);
+        seen.push((await eye()).crowds);
+      }
+      expect(seen).toContain(18); // It rises until the map is in sight.
+      await page.locator('[data-to="Iowa"]').click();
+      expect(await page.locator('#down-title').innerText()).toBe('Iowa');
+      await turn(page, 0.1);
+      expect((await eye()).crowds).toBe(18); // No jump: it is still in the air.
+      await turn(page, 7);
+      expect((await eye()).crowds).toBe(1);
+      expect((await eye()).people).toBe(SCHOOLS.find(({ name }) => name === 'Iowa').applied);
+      // The eye glides on when the hand lets go, and comes to rest.
+      await page.keyboard.press('ArrowLeft');
+      await turn(page, 0.1);
+      const soon = await eye();
+      await turn(page, 0.3);
+      const later = await eye();
+      expect(later.right).toBeGreaterThan(soon.right);
+      await turn(page, 6);
+      const rest = await eye();
+      await turn(page, 1);
+      expect(await eye()).toEqual(rest);
       await context.close();
     },
     LIMIT,
@@ -1477,7 +1692,10 @@ describe.skipIf(!chrome)('what went wrong once', () => {
     async () => {
       const { context, page } = await visit({ size: [390, 844], prepare: prepared(quick, undrawn) });
       const heights = await page.evaluate(() =>
-        [...document.querySelectorAll('#crowds .field button')].map((one) => one.getBoundingClientRect().top),
+        // "Higher" and "Lower" are for inside a crowd. On the map nobody sees them, and no key reaches them.
+        [...document.querySelectorAll('#crowds .field button')]
+          .filter((one) => one.checkVisibility())
+          .map((one) => one.getBoundingClientRect().top),
       );
       expect(heights).toHaveLength(22);
       expect([...heights.slice(0, 5)].sort((one, other) => one - other)).toEqual(heights.slice(0, 5));
@@ -1544,6 +1762,32 @@ describe.skipIf(!chrome)('what went wrong once', () => {
         expect(found.faintest).toBeGreaterThan(7);
         await shot(page, `crowds-own-colors-${colorScheme}`);
         await context.close();
+      }
+    },
+    LIMIT,
+  );
+
+  test.concurrent(
+    'the rows are as high before our typeface comes as after it, and the map is not one long line',
+    async () => {
+      // "University Park, PA" took one line in the typeface that stands in for ours, and two in ours. So everything below
+      // moved when ours arrived, also for somebody who was at the match already. And one line around the whole country was
+      // painted again for every tile of the picture, which kept the words away for a third of a second.
+      for (const width of [320, 360, 390, 412]) {
+        const high = [];
+        for (const without of [undefined, '**/*.woff2']) {
+          const { context, page } = await visit({ size: [width, 844], phone: true, script: false, without });
+          high.push(await page.locator('#crowds .list').evaluate((list) => list.getBoundingClientRect().height));
+          if (width === 320 && without) {
+            const lines = await page
+              .locator('.land > path')
+              .evaluateAll((all) => all.map((one) => one.getAttribute('d')));
+            expect(lines.length).toBeGreaterThan(100);
+            expect(Math.max(...lines.map((line) => line.split('L').length))).toBeLessThanOrEqual(40);
+          }
+          await context.close();
+        }
+        expect([width, Math.abs(high[0] - high[1]) < 1]).toEqual([width, true]);
       }
     },
     LIMIT,

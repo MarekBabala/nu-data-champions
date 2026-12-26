@@ -1,0 +1,325 @@
+school,item,value,source,place,url,reader,note
+Illinois,c7.courses,very important,Common Data Set 2025-2026,sheet CDS-C; row 101,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.class_rank,not considered,Common Data Set 2025-2026,sheet CDS-C; row 102,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.grades,very important,Common Data Set 2025-2026,sheet CDS-C; row 103,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.test_scores,considered,Common Data Set 2025-2026,sheet CDS-C; row 104,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.essay,important,Common Data Set 2025-2026,sheet CDS-C; row 105,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.recommendations,not considered,Common Data Set 2025-2026,sheet CDS-C; row 106,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.interview,not considered,Common Data Set 2025-2026,sheet CDS-C; row 108,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.activities,very important,Common Data Set 2025-2026,sheet CDS-C; row 109,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.talent,very important,Common Data Set 2025-2026,sheet CDS-C; row 110,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.character,very important,Common Data Set 2025-2026,sheet CDS-C; row 111,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.volunteering,considered,Common Data Set 2025-2026,sheet CDS-C; row 117,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.work,considered,Common Data Set 2025-2026,sheet CDS-C; row 118,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.interest,not considered,Common Data Set 2025-2026,sheet CDS-C; row 119,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.first_generation,very important,Common Data Set 2025-2026,sheet CDS-C; row 112,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.alumni_family,not considered,Common Data Set 2025-2026,sheet CDS-C; row 113,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.residence,considered,Common Data Set 2025-2026,sheet CDS-C; row 114,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.state_residency,considered,Common Data Set 2025-2026,sheet CDS-C; row 115,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Illinois,c7.religion,not considered,Common Data Set 2025-2026,sheet CDS-C; row 116,https://dair.illinois.edu/access-data/common-data-set/,reader-18,cells+eyes
+Indiana,c7.courses,very important,Common Data Set 2025-2026,table row 207,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.class_rank,very important,Common Data Set 2025-2026,table row 208,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.grades,very important,Common Data Set 2025-2026,table row 209,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.test_scores,important,Common Data Set 2025-2026,table row 211,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.essay,important,Common Data Set 2025-2026,table row 212,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.recommendations,considered,Common Data Set 2025-2026,table row 210,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.interview,considered,Common Data Set 2025-2026,table row 214,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.activities,considered,Common Data Set 2025-2026,table row 215,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.talent,considered,Common Data Set 2025-2026,table row 216,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.character,considered,Common Data Set 2025-2026,table row 217,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.volunteering,considered,Common Data Set 2025-2026,table row 223,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.work,considered,Common Data Set 2025-2026,table row 224,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.interest,not considered,Common Data Set 2025-2026,table row 225,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.first_generation,considered,Common Data Set 2025-2026,table row 218,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.alumni_family,not considered,Common Data Set 2025-2026,table row 219,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.residence,considered,Common Data Set 2025-2026,table row 220,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.state_residency,considered,Common Data Set 2025-2026,table row 221,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Indiana,c7.religion,not considered,Common Data Set 2025-2026,table row 222,https://iuapps.iu.edu/cds/,reader-18,cells+eyes
+Iowa,c7.courses,very important,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.class_rank,considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.grades,very important,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.test_scores,very important,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.essay,not considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.recommendations,considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.interview,not considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.activities,not considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.talent,considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.character,considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.volunteering,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.work,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.interest,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.first_generation,not considered,Common Data Set 2025-2026,page 14,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.alumni_family,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.residence,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.state_residency,considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Iowa,c7.religion,not considered,Common Data Set 2025-2026,page 15,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-18,xpos+eyes
+Maryland,c7.courses,very important,Common Data Set 2025-2026,sheet CDS-C; row 101,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.class_rank,considered,Common Data Set 2025-2026,sheet CDS-C; row 102,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.grades,important,Common Data Set 2025-2026,sheet CDS-C; row 103,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.test_scores,considered,Common Data Set 2025-2026,sheet CDS-C; row 104,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.essay,important,Common Data Set 2025-2026,sheet CDS-C; row 105,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.recommendations,important,Common Data Set 2025-2026,sheet CDS-C; row 106,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.interview,not considered,Common Data Set 2025-2026,sheet CDS-C; row 108,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.activities,important,Common Data Set 2025-2026,sheet CDS-C; row 109,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.talent,important,Common Data Set 2025-2026,sheet CDS-C; row 110,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.character,important,Common Data Set 2025-2026,sheet CDS-C; row 111,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.volunteering,considered,Common Data Set 2025-2026,sheet CDS-C; row 117,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.work,considered,Common Data Set 2025-2026,sheet CDS-C; row 118,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.interest,not considered,Common Data Set 2025-2026,sheet CDS-C; row 119,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.first_generation,considered,Common Data Set 2025-2026,sheet CDS-C; row 112,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.alumni_family,not considered,Common Data Set 2025-2026,sheet CDS-C; row 113,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.residence,considered,Common Data Set 2025-2026,sheet CDS-C; row 114,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.state_residency,considered,Common Data Set 2025-2026,sheet CDS-C; row 115,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Maryland,c7.religion,not considered,Common Data Set 2025-2026,sheet CDS-C; row 116,https://irpa.umd.edu/InstitutionalData/cds.html,reader-18,cells+eyes
+Michigan,c7.courses,very important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.class_rank,not considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.grades,very important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.test_scores,important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.essay,important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.recommendations,important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.interview,not considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.activities,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.talent,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.character,important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.volunteering,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.work,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.interest,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.first_generation,important,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.alumni_family,not considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.residence,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.state_residency,considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan,c7.religion,not considered,Common Data Set 2025-2026,page 18,https://obp.umich.edu/campus-statistics/common-data-set/,reader-18,text+pixels+eyes
+Michigan State,c7.courses,important,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.class_rank,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.grades,very important,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.test_scores,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.essay,important,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.recommendations,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.interview,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.activities,important,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.talent,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.character,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.volunteering,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.work,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.interest,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.first_generation,considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.alumni_family,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.residence,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.state_residency,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Michigan State,c7.religion,not considered,Common Data Set 2025-2026,page 16,https://ir.msu.edu/cds,reader-18,text+pixels+eyes
+Minnesota,c7.courses,very important,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.class_rank,very important,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.grades,very important,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.test_scores,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.essay,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.recommendations,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.interview,not considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.activities,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.talent,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.character,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.volunteering,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.work,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.interest,not considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.first_generation,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.alumni_family,not considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.residence,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.state_residency,considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Minnesota,c7.religion,not considered,Common Data Set 2025-2026,page 13,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-18,text+pixels+eyes
+Nebraska,c7.courses,important,Common Data Set 2025-2026,table row 101,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.class_rank,important,Common Data Set 2025-2026,table row 102,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.grades,important,Common Data Set 2025-2026,table row 103,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.test_scores,important,Common Data Set 2025-2026,table row 104,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.essay,not considered,Common Data Set 2025-2026,table row 105,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.recommendations,not considered,Common Data Set 2025-2026,table row 106,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.interview,not considered,Common Data Set 2025-2026,table row 108,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.activities,not considered,Common Data Set 2025-2026,table row 109,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.talent,not considered,Common Data Set 2025-2026,table row 110,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.character,not considered,Common Data Set 2025-2026,table row 111,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.volunteering,not considered,Common Data Set 2025-2026,table row 117,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.work,not considered,Common Data Set 2025-2026,table row 118,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.interest,not considered,Common Data Set 2025-2026,table row 119,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.first_generation,not considered,Common Data Set 2025-2026,table row 112,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.alumni_family,not considered,Common Data Set 2025-2026,table row 113,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.residence,not considered,Common Data Set 2025-2026,table row 114,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.state_residency,not considered,Common Data Set 2025-2026,table row 115,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Nebraska,c7.religion,not considered,Common Data Set 2025-2026,table row 116,https://iea.unl.edu/common-data-set-2025-2026/,reader-18,cells+eyes
+Northwestern,c7.courses,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.class_rank,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.grades,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.test_scores,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.essay,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.recommendations,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.interview,not considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.activities,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.talent,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.character,very important,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.volunteering,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.work,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.interest,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.first_generation,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.alumni_family,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.residence,considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.state_residency,not considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Northwestern,c7.religion,not considered,Common Data Set 2025-2026,page 18,https://enrollment.northwestern.edu/data/common-data-set.html,reader-18,text+pixels+eyes
+Ohio State,c7.courses,very important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.class_rank,very important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.grades,very important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.test_scores,very important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.essay,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.recommendations,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.interview,not considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.activities,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.talent,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.character,considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.volunteering,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.work,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.interest,not considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.first_generation,important,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.alumni_family,not considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.residence,considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.state_residency,considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Ohio State,c7.religion,not considered,Common Data Set 2025-2026,page 16,https://irp.osu.edu/institutional-data-and-reports,reader-18,pixels+eyes
+Oregon,c7.courses,very important,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.class_rank,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.grades,very important,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.test_scores,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.essay,important,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.recommendations,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.interview,not considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.activities,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.talent,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.character,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.volunteering,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.work,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.interest,not considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.first_generation,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.alumni_family,not considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.residence,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.state_residency,considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Oregon,c7.religion,not considered,Common Data Set 2025-2026,page 16,https://data.uoregon.edu/uo-overview/common-data-set,reader-18,text+pixels+eyes
+Penn State,c7.courses,important,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.class_rank,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.grades,very important,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.test_scores,considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.essay,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.recommendations,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.interview,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.activities,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.talent,considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.character,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.volunteering,not considered,Common Data Set 2025-2026,page 13,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.work,not considered,Common Data Set 2025-2026,page 13,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.interest,not considered,Common Data Set 2025-2026,page 13,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.first_generation,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.alumni_family,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.residence,considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.state_residency,considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Penn State,c7.religion,not considered,Common Data Set 2025-2026,page 12,https://opair.psu.edu/institutional-research/projects/cds/,reader-18,text+eyes
+Purdue,c7.courses,very important,Common Data Set 2025-2026,sheet CDS-C; row 110,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.class_rank,considered,Common Data Set 2025-2026,sheet CDS-C; row 111,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.grades,very important,Common Data Set 2025-2026,sheet CDS-C; row 112,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.test_scores,important,Common Data Set 2025-2026,sheet CDS-C; row 113,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.essay,very important,Common Data Set 2025-2026,sheet CDS-C; row 114,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.recommendations,important,Common Data Set 2025-2026,sheet CDS-C; row 115,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.interview,not considered,Common Data Set 2025-2026,sheet CDS-C; row 117,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.activities,important,Common Data Set 2025-2026,sheet CDS-C; row 118,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.talent,considered,Common Data Set 2025-2026,sheet CDS-C; row 119,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.character,important,Common Data Set 2025-2026,sheet CDS-C; row 120,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.volunteering,considered,Common Data Set 2025-2026,sheet CDS-C; row 126,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.work,considered,Common Data Set 2025-2026,sheet CDS-C; row 127,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.interest,considered,Common Data Set 2025-2026,sheet CDS-C; row 128,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.first_generation,important,Common Data Set 2025-2026,sheet CDS-C; row 121,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.alumni_family,not considered,Common Data Set 2025-2026,sheet CDS-C; row 122,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.residence,considered,Common Data Set 2025-2026,sheet CDS-C; row 123,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.state_residency,considered,Common Data Set 2025-2026,sheet CDS-C; row 124,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Purdue,c7.religion,not considered,Common Data Set 2025-2026,sheet CDS-C; row 125,https://www.purdue.edu/idata/products-services/common-data-set/,reader-18,cells+eyes
+Rutgers,c7.courses,very important,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.class_rank,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.grades,very important,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.test_scores,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.essay,important,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.recommendations,not considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.interview,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.activities,important,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.talent,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.character,important,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.volunteering,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.work,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.interest,not considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.first_generation,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.alumni_family,not considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.residence,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.state_residency,considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+Rutgers,c7.religion,not considered,Common Data Set 2025-2026,page 15,https://irds.rutgers.edu/CDS_page.html,reader-18,text+pixels+eyes
+UCLA,c7.courses,very important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.class_rank,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.grades,very important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.test_scores,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.essay,very important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.recommendations,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.interview,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.activities,important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.talent,important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.character,important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.volunteering,important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.work,important,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.interest,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.first_generation,considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.alumni_family,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.residence,considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.state_residency,considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+UCLA,c7.religion,not considered,Common Data Set 2025-2026,page 16,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-18,text+pixels+eyes
+USC,c7.courses,very important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.class_rank,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.grades,very important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.test_scores,considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.essay,very important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.recommendations,very important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.interview,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.activities,important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.talent,important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.character,very important,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.volunteering,considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.work,considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.interest,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.first_generation,considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.alumni_family,considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.residence,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.state_residency,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+USC,c7.religion,not considered,Common Data Set 2025-2026,page 10,https://oir.usc.edu/category/common-data-set-archive/,reader-18,xpos+eyes
+Washington,c7.courses,very important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.class_rank,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.grades,very important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.test_scores,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.essay,very important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.recommendations,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.interview,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.activities,important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.talent,important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.character,considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.volunteering,important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.work,important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.interest,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.first_generation,important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.alumni_family,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.residence,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.state_residency,very important,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Washington,c7.religion,not considered,Common Data Set 2025-2026,page 16,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-18,text+pixels+eyes
+Wisconsin,c7.courses,very important,Common Data Set 2025-2026,sheet CDS-C; row 101,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.class_rank,considered,Common Data Set 2025-2026,sheet CDS-C; row 102,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.grades,very important,Common Data Set 2025-2026,sheet CDS-C; row 103,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.test_scores,considered,Common Data Set 2025-2026,sheet CDS-C; row 104,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.essay,important,Common Data Set 2025-2026,sheet CDS-C; row 105,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.recommendations,important,Common Data Set 2025-2026,sheet CDS-C; row 106,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.interview,not considered,Common Data Set 2025-2026,sheet CDS-C; row 108,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.activities,important,Common Data Set 2025-2026,sheet CDS-C; row 109,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.talent,considered,Common Data Set 2025-2026,sheet CDS-C; row 110,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.character,important,Common Data Set 2025-2026,sheet CDS-C; row 111,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.volunteering,considered,Common Data Set 2025-2026,sheet CDS-C; row 117,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.work,considered,Common Data Set 2025-2026,sheet CDS-C; row 118,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.interest,not considered,Common Data Set 2025-2026,sheet CDS-C; row 119,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.first_generation,considered,Common Data Set 2025-2026,sheet CDS-C; row 112,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.alumni_family,not considered,Common Data Set 2025-2026,sheet CDS-C; row 113,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.residence,considered,Common Data Set 2025-2026,sheet CDS-C; row 114,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.state_residency,important,Common Data Set 2025-2026,sheet CDS-C; row 115,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes
+Wisconsin,c7.religion,not considered,Common Data Set 2025-2026,sheet CDS-C; row 116,https://data.wisc.edu/common-data-set-and-rankings/,reader-18,cells+eyes

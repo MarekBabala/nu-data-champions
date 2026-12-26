@@ -1,11 +1,11 @@
 /**
  * The words of the crowds: what the universities decided, and what the students decided then.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 17:18 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 17:18 CST by Marek Babala (created)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (the words for the graph of both yeses)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the same sentences stand on the page before any script runs and change afterwards, so they are made in one
@@ -52,16 +52,32 @@ export function told({ name, applied, selected, came }, act) {
 export const inOneLine = ({ name, town, applied, selected, came }) =>
   `${name}, ${town}: ${written(applied)} applied, ${written(selected)} selected, ${written(came)} decided to attend.`;
 
-/** What stands above the map. */
+/** What stands above the map. The last sentence is there because nobody can take two offers, so this share is never high. */
 export const headline = ({ applied, selected, came }) => [
   `Together, the 18 Big Ten universities said yes to ${ofHundred(selected, applied)} of every 100 first-year applications for fall 2025.`,
-  `Then the students said yes to only ${ofHundred(came, selected)} of every 100 offers.`,
+  `Then the students said yes to ${ofHundred(came, selected)} of every 100 offers.`,
+  'Nobody can take two.',
 ];
 
-/** What leads on to the faders. Even the school that heard yes most often did not hear it from everybody. */
-export function onward(schools) {
+/** The two decisions of one school as shares, and what they come to together. */
+export const bothYes = ({ name, applied, selected, came }) =>
+  `${name} said yes to ${ofHundred(selected, applied)} of every 100 applications, and ${ofHundred(came, selected)} of every 100 students it selected said yes back. So ${ofHundred(came, applied)} of every 100 applications ended with a new student.`;
+
+const FEW = 4;
+/** What stands out when the two decisions are seen together. If new numbers make it untrue, the build stops. */
+export function together(schools) {
+  const sorted = (share) => [...schools].sort((one, other) => share(one) - share(other)).map(({ name }) => name);
+  const rare = sorted(({ applied, selected }) => selected / applied).slice(0, FEW);
+  const loved = sorted(({ selected, came }) => came / selected).slice(-FEW);
+  if (rare.some((name) => !loved.includes(name)))
+    throw new Error(`The ${FEW} schools that say yes least often are no longer those whose students say it most often`);
+  const most = schools.reduce((one, other) => (other.came / other.applied > one.came / one.applied ? other : one));
+  return `The four that say yes least often are ${rare.slice(0, -1).join(', ')} and ${rare.at(-1)}. They are also the four whose students most often say yes back. At ${most.name} the most applications end with a new student: ${ofHundred(most.came, most.applied)} of every 100. The forms do not say why.`;
+}
+
+/** Even the school that heard yes most often did not hear it from everybody. */
+export function hardest(schools) {
   const share = ({ came, selected }) => came / selected;
   const best = schools.reduce((one, other) => (share(other) > share(one) ? other : one));
-  const yes = `${best.name} heard yes most often, and still only from ${ofHundred(best.came, best.selected)} of every 100 students it had selected.`;
-  return `${yes} There is no best Big Ten school, only the best one for what you value.`;
+  return `${best.name} heard yes most often: from ${ofHundred(best.came, best.selected)} of every 100 students it had selected.`;
 }

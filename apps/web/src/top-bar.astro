@@ -1,0 +1,46 @@
+---
+/**
+ * The bar at the top: what this page is, and its parts.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:21 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:21 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: the page begins with its data at once. The bar says whose data it is, shows that there is more below, and leads
+ * there. It stays in sight, and the part that is on the screen is underlined.
+ *
+ * Inputs: the parts of src/pages/index.astro, by their ids.
+ *
+ * Outputs: the HTML of the bar. src/top-bar.js marks the part that is on the screen.
+ *
+ * Run: used by src/pages/index.astro
+ */
+import './styles/top-bar.css';
+
+const PARTS = [
+  ['crowds', 'Who says no?'],
+  ['yeses', 'Two times yes'],
+  ['desks', 'What counts?'],
+  ['match', 'Who’s asking?'],
+  ['knockout', 'Knockout'],
+  ['sources', 'Sources'],
+];
+---
+
+<header class="top-bar">
+  <a class="title" href="#crowds">The Big Ten, by the numbers</a>
+  <p>There is no best one, only the best one for what you value.</p>
+  <nav aria-label="Parts of this page">
+    <button type="button" popovertarget="parts">Parts</button>
+    <ul id="parts" popover>
+      {PARTS.map(([id, name], i) => <li><a href={`#${id}`} aria-current={i === 0 ? 'location' : undefined}>{name}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  import './top-bar.js';
+</script>

@@ -1,11 +1,11 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.5.1 (10 edits)
+ * - Version: 1.5.2 (11 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-26 00:02 CST by Marek Babala (each flight has its own test, as all in one took too long)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (a higher window, because of the bar)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
@@ -433,7 +433,8 @@ describe.skipIf(!chrome)('the picture', () => {
   test.concurrent(
     'when the words above it need more room, the globe moves down with everything that belongs to it',
     async () => {
-      const { context, page, problems } = await open({ size: [390, 1040], prepare: steady });
+      // So high that the towers are in the window before and after, with the bar above them.
+      const { context, page, problems } = await open({ size: [390, 1090], prepare: steady });
       await picture(page);
       /** Where the globe, its two poles and the towers are, and the colors along three lines down through each of them. */
       const see = async () => {

@@ -1,0 +1,577 @@
+school,item,value,source,place,url
+Illinois,pell.initial,2161,Common Data Set 2025-2026,sheet CDS-B; row 105,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.excluded,1,Common Data Set 2025-2026,sheet CDS-B; row 106,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.final,2160,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.four,1441,Common Data Set 2025-2026,sheet CDS-B; row 108,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.five,262,Common Data Set 2025-2026,sheet CDS-B; row 109,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.six,46,Common Data Set 2025-2026,sheet CDS-B; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.finished,1749,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,pell.rate,80.97,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.initial,970,Common Data Set 2025-2026,sheet CDS-B; row 105,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.final,970,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.four,741,Common Data Set 2025-2026,sheet CDS-B; row 108,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.five,76,Common Data Set 2025-2026,sheet CDS-B; row 109,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.six,22,Common Data Set 2025-2026,sheet CDS-B; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.finished,839,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,loan.rate,86.49,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.initial,4529,Common Data Set 2025-2026,sheet CDS-B; row 105,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.excluded,4,Common Data Set 2025-2026,sheet CDS-B; row 106,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.final,4525,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.four,3507,Common Data Set 2025-2026,sheet CDS-B; row 108,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.five,422,Common Data Set 2025-2026,sheet CDS-B; row 109,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.six,89,Common Data Set 2025-2026,sheet CDS-B; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.finished,4018,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,neither.rate,88.8,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.initial,7660,Common Data Set 2025-2026,sheet CDS-B; row 105,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.excluded,5,Common Data Set 2025-2026,sheet CDS-B; row 106,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.final,7655,Common Data Set 2025-2026,sheet CDS-B; row 107,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.four,5689,Common Data Set 2025-2026,sheet CDS-B; row 108,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.five,760,Common Data Set 2025-2026,sheet CDS-B; row 109,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.six,157,Common Data Set 2025-2026,sheet CDS-B; row 110,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.finished,6606,Common Data Set 2025-2026,sheet CDS-B; row 111,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,total.rate,86.3,Common Data Set 2025-2026,sheet CDS-B; row 112,https://dair.illinois.edu/access-data/common-data-set/
+Indiana,pell.initial,1533,Common Data Set 2025-2026,table row 116,https://iuapps.iu.edu/cds/
+Indiana,pell.excluded,3,Common Data Set 2025-2026,table row 117,https://iuapps.iu.edu/cds/
+Indiana,pell.final,1530,Common Data Set 2025-2026,table row 118,https://iuapps.iu.edu/cds/
+Indiana,pell.four,855,Common Data Set 2025-2026,table row 119,https://iuapps.iu.edu/cds/
+Indiana,pell.five,164,Common Data Set 2025-2026,table row 120,https://iuapps.iu.edu/cds/
+Indiana,pell.six,33,Common Data Set 2025-2026,table row 121,https://iuapps.iu.edu/cds/
+Indiana,pell.finished,1052,Common Data Set 2025-2026,table row 122,https://iuapps.iu.edu/cds/
+Indiana,pell.rate,68.76,Common Data Set 2025-2026,table row 123,https://iuapps.iu.edu/cds/
+Indiana,loan.initial,1132,Common Data Set 2025-2026,table row 116,https://iuapps.iu.edu/cds/
+Indiana,loan.excluded,0,Common Data Set 2025-2026,table row 117,https://iuapps.iu.edu/cds/
+Indiana,loan.final,1132,Common Data Set 2025-2026,table row 118,https://iuapps.iu.edu/cds/
+Indiana,loan.four,775,Common Data Set 2025-2026,table row 119,https://iuapps.iu.edu/cds/
+Indiana,loan.five,76,Common Data Set 2025-2026,table row 120,https://iuapps.iu.edu/cds/
+Indiana,loan.six,22,Common Data Set 2025-2026,table row 121,https://iuapps.iu.edu/cds/
+Indiana,loan.finished,873,Common Data Set 2025-2026,table row 122,https://iuapps.iu.edu/cds/
+Indiana,loan.rate,77.12,Common Data Set 2025-2026,table row 123,https://iuapps.iu.edu/cds/
+Indiana,neither.initial,5603,Common Data Set 2025-2026,table row 116,https://iuapps.iu.edu/cds/
+Indiana,neither.excluded,5,Common Data Set 2025-2026,table row 117,https://iuapps.iu.edu/cds/
+Indiana,neither.final,5598,Common Data Set 2025-2026,table row 118,https://iuapps.iu.edu/cds/
+Indiana,neither.four,4159,Common Data Set 2025-2026,table row 119,https://iuapps.iu.edu/cds/
+Indiana,neither.five,453,Common Data Set 2025-2026,table row 120,https://iuapps.iu.edu/cds/
+Indiana,neither.six,75,Common Data Set 2025-2026,table row 121,https://iuapps.iu.edu/cds/
+Indiana,neither.finished,4687,Common Data Set 2025-2026,table row 122,https://iuapps.iu.edu/cds/
+Indiana,neither.rate,83.71,Common Data Set 2025-2026,table row 123,https://iuapps.iu.edu/cds/
+Indiana,total.initial,8268,Common Data Set 2025-2026,table row 116,https://iuapps.iu.edu/cds/
+Indiana,total.excluded,8,Common Data Set 2025-2026,table row 117,https://iuapps.iu.edu/cds/
+Indiana,total.final,8260,Common Data Set 2025-2026,table row 118,https://iuapps.iu.edu/cds/
+Indiana,total.four,5789,Common Data Set 2025-2026,table row 119,https://iuapps.iu.edu/cds/
+Indiana,total.five,693,Common Data Set 2025-2026,table row 120,https://iuapps.iu.edu/cds/
+Indiana,total.six,130,Common Data Set 2025-2026,table row 121,https://iuapps.iu.edu/cds/
+Indiana,total.finished,6612,Common Data Set 2025-2026,table row 122,https://iuapps.iu.edu/cds/
+Indiana,total.rate,80.04,Common Data Set 2025-2026,table row 123,https://iuapps.iu.edu/cds/
+Iowa,pell.initial,819,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.excluded,0,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.final,819,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.four,398,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.five,118,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.six,9,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.finished,525,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,pell.rate,64.1,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.initial,763,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.excluded,0,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.final,763,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.four,436,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.five,105,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.six,14,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.finished,555,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,loan.rate,72.74,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.initial,3343,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.excluded,0,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.final,3343,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.four,2156,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.five,431,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.six,67,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.finished,2654,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,neither.rate,79.39,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.initial,4925,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.excluded,0,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.final,4925,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.four,2990,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.five,654,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.six,90,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.finished,3734,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,total.rate,75.82,Common Data Set 2025-2026,page 9,https://provost.uiowa.edu/data-and-reports/common-data-set
+Maryland,pell.initial,773,Common Data Set 2025-2026,sheet CDS-B; row 105,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.final,773,Common Data Set 2025-2026,sheet CDS-B; row 107,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.four,506,Common Data Set 2025-2026,sheet CDS-B; row 108,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.five,94,Common Data Set 2025-2026,sheet CDS-B; row 109,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.six,19,Common Data Set 2025-2026,sheet CDS-B; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.finished,619,Common Data Set 2025-2026,sheet CDS-B; row 111,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,pell.rate,80.08,Common Data Set 2025-2026,sheet CDS-B; row 112,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.initial,584,Common Data Set 2025-2026,sheet CDS-B; row 105,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.final,584,Common Data Set 2025-2026,sheet CDS-B; row 107,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.four,447,Common Data Set 2025-2026,sheet CDS-B; row 108,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.five,55,Common Data Set 2025-2026,sheet CDS-B; row 109,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.six,3,Common Data Set 2025-2026,sheet CDS-B; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.finished,505,Common Data Set 2025-2026,sheet CDS-B; row 111,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,loan.rate,86.47,Common Data Set 2025-2026,sheet CDS-B; row 112,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.initial,3944,Common Data Set 2025-2026,sheet CDS-B; row 105,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.excluded,2,Common Data Set 2025-2026,sheet CDS-B; row 106,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.final,3942,Common Data Set 2025-2026,sheet CDS-B; row 107,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.four,3159,Common Data Set 2025-2026,sheet CDS-B; row 108,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.five,356,Common Data Set 2025-2026,sheet CDS-B; row 109,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.six,38,Common Data Set 2025-2026,sheet CDS-B; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.finished,3553,Common Data Set 2025-2026,sheet CDS-B; row 111,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,neither.rate,90.13,Common Data Set 2025-2026,sheet CDS-B; row 112,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.initial,5301,Common Data Set 2025-2026,sheet CDS-B; row 105,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.excluded,2,Common Data Set 2025-2026,sheet CDS-B; row 106,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.final,5299,Common Data Set 2025-2026,sheet CDS-B; row 107,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.four,4112,Common Data Set 2025-2026,sheet CDS-B; row 108,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.five,505,Common Data Set 2025-2026,sheet CDS-B; row 109,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.six,60,Common Data Set 2025-2026,sheet CDS-B; row 110,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.finished,4677,Common Data Set 2025-2026,sheet CDS-B; row 111,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,total.rate,88.26,Common Data Set 2025-2026,sheet CDS-B; row 112,https://irpa.umd.edu/InstitutionalData/cds.html
+Michigan,pell.initial,1350,Common Data Set 2025-2026,page 7,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.excluded,2,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.final,1348,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.four,995,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.five,168,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.six,36,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.finished,1199,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,pell.rate,89.0,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.initial,815,Common Data Set 2025-2026,page 7,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.excluded,1,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.final,814,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.four,655,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.five,79,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.six,17,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.finished,751,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,loan.rate,92.0,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.initial,4648,Common Data Set 2025-2026,page 7,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.excluded,2,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.final,4646,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.four,3951,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.five,381,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.six,63,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.finished,4395,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,neither.rate,95.0,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.initial,6813,Common Data Set 2025-2026,page 7,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.excluded,5,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.final,6808,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.four,5601,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.five,628,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.six,116,Common Data Set 2025-2026,page 8,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.finished,6345,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,total.rate,93.0,Common Data Set 2025-2026,page 9,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan State,pell.initial,1819,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,pell.excluded,1,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,pell.final,1818,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,pell.four,780,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,pell.five,459,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,pell.six,62,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,pell.finished,1301,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,pell.rate,71.56,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,loan.initial,1900,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,loan.excluded,1,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,loan.final,1899,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,loan.four,1247,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,loan.five,310,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,loan.six,57,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,loan.finished,1614,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,loan.rate,84.99,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,neither.initial,4754,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,neither.excluded,1,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,neither.final,4753,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,neither.four,3223,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,neither.five,639,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,neither.six,83,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,neither.finished,3945,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,neither.rate,83.0,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,total.initial,8473,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,total.excluded,3,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,total.final,8470,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,total.four,5250,Common Data Set 2025-2026,page 8,https://ir.msu.edu/cds
+Michigan State,total.five,1408,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,total.six,202,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,total.finished,6860,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Michigan State,total.rate,80.99,Common Data Set 2025-2026,page 9,https://ir.msu.edu/cds
+Minnesota,pell.initial,1124,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.excluded,2,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.final,1122,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.four,763,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.five,107,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.six,35,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.finished,905,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,pell.rate,80.66,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.initial,1050,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.excluded,0,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.final,1050,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.four,758,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.five,93,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.six,22,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.finished,873,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,loan.rate,83.14,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.initial,4084,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.excluded,0,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.final,4084,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.four,3128,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.five,336,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.six,88,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.finished,3552,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,neither.rate,86.97,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.initial,6258,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.excluded,2,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.final,6256,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.four,4649,Common Data Set 2025-2026,page 7,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.five,536,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.six,145,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.finished,5330,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,total.rate,85.2,Common Data Set 2025-2026,page 8,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Nebraska,pell.initial,1004,Common Data Set 2025-2026,table row 56,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.excluded,1,Common Data Set 2025-2026,table row 57,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.final,1003,Common Data Set 2025-2026,table row 58,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.four,399,Common Data Set 2025-2026,table row 59,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.five,155,Common Data Set 2025-2026,table row 60,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.six,28,Common Data Set 2025-2026,table row 61,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.finished,582,Common Data Set 2025-2026,table row 62,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,pell.rate,59.0,Common Data Set 2025-2026,table row 63,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.initial,666,Common Data Set 2025-2026,table row 56,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.excluded,3,Common Data Set 2025-2026,table row 57,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.final,663,Common Data Set 2025-2026,table row 58,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.four,344,Common Data Set 2025-2026,table row 59,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.five,87,Common Data Set 2025-2026,table row 60,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.six,14,Common Data Set 2025-2026,table row 61,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.finished,445,Common Data Set 2025-2026,table row 62,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,loan.rate,62.0,Common Data Set 2025-2026,table row 63,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.initial,2559,Common Data Set 2025-2026,table row 56,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.excluded,3,Common Data Set 2025-2026,table row 57,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.final,2556,Common Data Set 2025-2026,table row 58,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.four,1550,Common Data Set 2025-2026,table row 59,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.five,290,Common Data Set 2025-2026,table row 60,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.six,48,Common Data Set 2025-2026,table row 61,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.finished,1888,Common Data Set 2025-2026,table row 62,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,neither.rate,75.0,Common Data Set 2025-2026,table row 63,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.initial,4229,Common Data Set 2025-2026,table row 56,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.excluded,7,Common Data Set 2025-2026,table row 57,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.final,4222,Common Data Set 2025-2026,table row 58,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.four,2293,Common Data Set 2025-2026,table row 59,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.five,532,Common Data Set 2025-2026,table row 60,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.six,90,Common Data Set 2025-2026,table row 61,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.finished,2915,Common Data Set 2025-2026,table row 62,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,total.rate,69.0,Common Data Set 2025-2026,table row 63,https://iea.unl.edu/common-data-set-2025-2026/
+Northwestern,pell.initial,409,Common Data Set 2025-2026,page 8,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.excluded,0,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.final,409,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.four,333,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.five,54,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.six,7,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.finished,394,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,pell.rate,96.0,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.initial,206,Common Data Set 2025-2026,page 8,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.excluded,0,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.final,206,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.four,176,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.five,21,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.six,2,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.finished,199,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,loan.rate,97.0,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.initial,1391,Common Data Set 2025-2026,page 8,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.excluded,0,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.final,1391,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.four,1203,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.five,109,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.six,23,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.finished,1335,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,neither.rate,96.0,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.initial,2006,Common Data Set 2025-2026,page 8,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.excluded,0,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.final,2006,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.four,1712,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.five,184,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.six,32,Common Data Set 2025-2026,page 9,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.finished,1928,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,total.rate,96.0,Common Data Set 2025-2026,page 10,https://enrollment.northwestern.edu/data/common-data-set.html
+Ohio State,pell.initial,1461,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.excluded,0,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.final,1461,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.four,878,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.five,226,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.six,53,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.finished,1157,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,pell.rate,79,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.initial,1141,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.excluded,2,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.final,1139,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.four,795,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.five,144,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.six,18,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.finished,957,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,loan.rate,84,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.initial,5105,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.excluded,4,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.final,5101,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.four,3807,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.five,661,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.six,87,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.finished,4555,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,neither.rate,89,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.initial,7707,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.excluded,6,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.final,7701,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.four,5480,Common Data Set 2025-2026,page 8,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.five,1031,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.six,158,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.finished,6669,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,total.rate,87,Common Data Set 2025-2026,page 9,https://irp.osu.edu/institutional-data-and-reports
+Oregon,pell.initial,1046,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.excluded,0,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.final,1046,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.four,511,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.five,98,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.six,34,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.finished,643,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,pell.rate,61.47,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.initial,591,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.excluded,0,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.final,591,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.four,332,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.five,68,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.six,11,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.finished,411,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,loan.rate,69.54,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.initial,2826,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.excluded,1,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.final,2825,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.four,1705,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.five,353,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.six,46,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.finished,2104,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,neither.rate,74.48,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.initial,4463,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.excluded,1,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.final,4462,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.four,2548,Common Data Set 2025-2026,page 8,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.five,519,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.six,91,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.finished,3158,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,total.rate,70.78,Common Data Set 2025-2026,page 9,https://data.uoregon.edu/uo-overview/common-data-set
+Penn State,pell.initial,1120,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.excluded,1,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.final,1119,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.four,656,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.five,155,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.six,43,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.finished,854,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,pell.rate,76.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.initial,2147,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.excluded,2,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.final,2145,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.four,1522,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.five,269,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.six,46,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.finished,1837,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,loan.rate,86.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.initial,5038,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.excluded,2,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.final,5036,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.four,3696,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.five,609,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.six,93,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.finished,4398,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,neither.rate,87.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.initial,8305,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.excluded,5,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.final,8300,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.four,5874,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.five,1033,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.six,182,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.finished,7089,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,total.rate,85.0,Common Data Set 2025-2026,page 7,https://opair.psu.edu/institutional-research/projects/cds/
+Purdue,pell.initial,1211,Common Data Set 2025-2026,sheet CDS-B; row 115,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.excluded,1,Common Data Set 2025-2026,sheet CDS-B; row 116,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.final,1210,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.four,707,Common Data Set 2025-2026,sheet CDS-B; row 118,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.five,156,Common Data Set 2025-2026,sheet CDS-B; row 119,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.six,41,Common Data Set 2025-2026,sheet CDS-B; row 120,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.finished,904,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,pell.rate,74.71,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.initial,937,Common Data Set 2025-2026,sheet CDS-B; row 115,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 116,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.final,937,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.four,601,Common Data Set 2025-2026,sheet CDS-B; row 118,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.five,121,Common Data Set 2025-2026,sheet CDS-B; row 119,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.six,31,Common Data Set 2025-2026,sheet CDS-B; row 120,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.finished,753,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,loan.rate,80.36,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.initial,5994,Common Data Set 2025-2026,sheet CDS-B; row 115,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.excluded,2,Common Data Set 2025-2026,sheet CDS-B; row 116,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.final,5992,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.four,4054,Common Data Set 2025-2026,sheet CDS-B; row 118,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.five,898,Common Data Set 2025-2026,sheet CDS-B; row 119,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.six,218,Common Data Set 2025-2026,sheet CDS-B; row 120,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.finished,5170,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,neither.rate,86.28,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.initial,8142,Common Data Set 2025-2026,sheet CDS-B; row 115,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.excluded,3,Common Data Set 2025-2026,sheet CDS-B; row 116,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.final,8139,Common Data Set 2025-2026,sheet CDS-B; row 117,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.four,5362,Common Data Set 2025-2026,sheet CDS-B; row 118,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.five,1175,Common Data Set 2025-2026,sheet CDS-B; row 119,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.six,290,Common Data Set 2025-2026,sheet CDS-B; row 120,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.finished,6827,Common Data Set 2025-2026,sheet CDS-B; row 121,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,total.rate,83.88,Common Data Set 2025-2026,sheet CDS-B; row 122,https://www.purdue.edu/idata/products-services/common-data-set/
+Rutgers,pell.initial,1721,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.excluded,0,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.final,1721,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.four,1081,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.five,259,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.six,54,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.finished,1394,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,pell.rate,81.0,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.initial,1229,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.excluded,1,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.final,1228,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.four,852,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.five,132,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.six,36,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.finished,1020,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,loan.rate,83.06,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.initial,4124,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.excluded,2,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.final,4122,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.four,2999,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.five,450,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.six,76,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.finished,3525,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,neither.rate,85.52,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.initial,7074,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.excluded,3,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.final,7071,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.four,4932,Common Data Set 2025-2026,page 7,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.five,841,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.six,166,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.finished,5939,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+Rutgers,total.rate,83.99,Common Data Set 2025-2026,page 8,https://irds.rutgers.edu/CDS_page.html
+UCLA,pell.initial,1822,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.excluded,1,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.final,1821,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.four,1502,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.five,114,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.six,19,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.finished,1635,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,pell.rate,89.8,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.initial,585,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.excluded,0,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.final,585,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.four,511,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.five,29,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.six,5,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.finished,545,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,loan.rate,93.2,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.initial,3513,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.excluded,0,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.final,3513,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.four,3085,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.five,200,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.six,28,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.finished,3313,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,neither.rate,94.3,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.initial,5920,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.excluded,1,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.final,5919,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.four,5098,Common Data Set 2025-2026,page 8,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.five,343,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.six,52,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.finished,5493,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,total.rate,92.8,Common Data Set 2025-2026,page 9,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+USC,pell.initial,541,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.excluded,0,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.final,541,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.four,347,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.five,95,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.six,27,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.finished,469,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,pell.rate,86.69,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.initial,425,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.excluded,3,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.final,422,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.four,299,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.five,67,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.six,10,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.finished,376,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,loan.rate,89.1,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.initial,2200,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.excluded,5,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.final,2195,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.four,1584,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.five,371,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.six,52,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.finished,2007,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,neither.rate,91.44,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.initial,3166,Common Data Set 2025-2026,page 6,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.excluded,8,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.final,3158,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.four,2230,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.five,533,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.six,89,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.finished,2852,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+USC,total.rate,90.31,Common Data Set 2025-2026,page 7,https://oir.usc.edu/category/common-data-set-archive/
+Washington,pell.initial,1368,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.excluded,0,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.final,1368,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.four,879,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.five,168,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.six,35,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.finished,1082,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,pell.rate,79.0,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.initial,565,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.excluded,1,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.final,564,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.four,399,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.five,41,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.six,9,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.finished,449,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,loan.rate,80.0,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.initial,4987,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.excluded,4,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.final,4983,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.four,3881,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.five,425,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.six,59,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.finished,4365,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,neither.rate,88.0,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.initial,6920,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.excluded,5,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.final,6915,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.four,5159,Common Data Set 2025-2026,page 8,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.five,634,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.six,103,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.finished,5896,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,total.rate,85.0,Common Data Set 2025-2026,page 9,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Wisconsin,pell.initial,1078,Common Data Set 2025-2026,sheet CDS-B; row 105,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.final,1078,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.four,732,Common Data Set 2025-2026,sheet CDS-B; row 108,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.five,158,Common Data Set 2025-2026,sheet CDS-B; row 109,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.six,34,Common Data Set 2025-2026,sheet CDS-B; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.finished,924,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,pell.rate,85.71,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.initial,964,Common Data Set 2025-2026,sheet CDS-B; row 105,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.final,964,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.four,708,Common Data Set 2025-2026,sheet CDS-B; row 108,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.five,107,Common Data Set 2025-2026,sheet CDS-B; row 109,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.six,11,Common Data Set 2025-2026,sheet CDS-B; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.finished,826,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,loan.rate,85.68,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.initial,5508,Common Data Set 2025-2026,sheet CDS-B; row 105,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.final,5508,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.four,4301,Common Data Set 2025-2026,sheet CDS-B; row 108,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.five,647,Common Data Set 2025-2026,sheet CDS-B; row 109,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.six,74,Common Data Set 2025-2026,sheet CDS-B; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.finished,5022,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,neither.rate,91.18,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.initial,7550,Common Data Set 2025-2026,sheet CDS-B; row 105,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.excluded,0,Common Data Set 2025-2026,sheet CDS-B; row 106,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.final,7550,Common Data Set 2025-2026,sheet CDS-B; row 107,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.four,5741,Common Data Set 2025-2026,sheet CDS-B; row 108,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.five,912,Common Data Set 2025-2026,sheet CDS-B; row 109,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.six,119,Common Data Set 2025-2026,sheet CDS-B; row 110,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.finished,6772,Common Data Set 2025-2026,sheet CDS-B; row 111,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,total.rate,89.7,Common Data Set 2025-2026,sheet CDS-B; row 112,https://data.wisc.edu/common-data-set-and-rankings/

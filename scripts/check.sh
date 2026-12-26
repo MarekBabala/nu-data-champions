@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Run every check in the project, all at the same time.
 #
-# Version:          1.7.0 (8 edits)
+# Version:          1.8.0 (9 edits)
 # Created by:       Marek Babala
 # Created:          2026-12-24 02:54 CST
 # Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-# Last edited:      2026-12-25 18:21 CST by Marek Babala (do the crowds still fit the counts and the towns?)
-# Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+# Last edited:      2026-12-26 01:41 CST by Marek Babala (checks what-counts.csv and finishing.csv)
+# Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 #
 # Purpose:  one command that answers "is everything still right?", for people and AI agents alike. The
 #           checks do not depend on each other, so running them side by side takes only as long as the
@@ -30,6 +30,8 @@ data() {
   uv run -q scripts/check_data.py || wrong=1
   uv run -q scripts/build_measures.py --check || wrong=1
   uv run -q scripts/build_admissions.py --check || wrong=1
+  uv run -q scripts/build_what_counts.py --check || wrong=1
+  uv run -q scripts/build_finishing.py --check || wrong=1
   if [ ! -d BigTen_CDS ]; then
     echo "SKIPPED: nobody read the forms again, because they are not here. scripts/get_forms.py fetches them"
   elif ! command -v tesseract >/dev/null; then

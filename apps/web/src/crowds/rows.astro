@@ -1,0 +1,61 @@
+---
+/**
+ * The 18 crowds of one topic as a list: on a phone in rows, on the map as what is pressed and heard.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:45 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:45 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: the map is a picture. This list says every crowd in words, and its items are what a finger, a mouse or a
+ * keyboard reaches. Its data also tells src/crowds/crowds.js how many people to draw.
+ *
+ * Inputs: `topic`, a key of src/crowds/topics.js, and `schools` with their counts, colors and places.
+ *
+ * Outputs: a list with 18 items.
+ *
+ * Run: used by src/crowds/crowds.astro
+ */
+import { rings, sizeOf, slices, titled } from './outlines.js';
+import { TOPICS } from './topics.js';
+import { ACTS } from './words.js';
+
+const { topic, schools } = Astro.props;
+const { sign, inOneLine } = TOPICS[topic];
+/** The largest crowd of applications fills its place. Many of the students' crowds are almost as large as the largest, so they
+ * need some air. */
+const biggest = Math.max(...schools.map((school) => sizeOf(school))) * (topic === 'finishing' ? 1.12 : 1);
+const view = [-biggest, -biggest, 2 * biggest, 2 * biggest].map(Math.round).join(' ');
+---
+
+<ul class="list" aria-label="The 18 crowds">
+  {
+    schools.map((school) => (
+      <li
+        data-school={school.name}
+        data-title={titled(school)}
+        data-note={school.starred ? school.source.note : ''}
+        data-applied={school.applied}
+        data-selected={school.selected}
+        data-came={school.came}
+        data-parted={school.parted}
+        data-main={school.main}
+        data-second={school.second}
+      >
+        <span class="spot">
+          <svg viewBox={view} aria-hidden="true">
+            {rings(school).map((ring) => <circle {...ring} />)}
+            {slices(school).map((slice) => <path {...slice} />)}
+          </svg>
+          <span class="unseen">{inOneLine({ ...school, town: school.town.name })}</span>
+        </span>
+        <span class="who" aria-hidden="true">
+          <b>{titled(school)}</b> <span>{school.town.name}</span>
+          {ACTS.map(({ id }, act) => <span class={`count ${id}`}>{sign(school, act)}</span>)}
+        </span>
+      </li>
+    ))
+  }
+</ul>

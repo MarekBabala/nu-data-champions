@@ -1,0 +1,459 @@
+/**
+ * How the 18 mixing desks look.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:36 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:36 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: the desks have to look like the ten faders of the match further down, because they are the same idea, set by
+ * somebody else. All positions along a desk are shares of its width, so the letters keep their size on every screen.
+ *
+ * Inputs: the HTML of src/desks/desks.astro, and the attributes that src/desks/desks.js sets on it.
+ *
+ * Outputs: two desks side by side with 18 small ones in rows of six, or everything in one column on a narrow screen.
+ *
+ * Run: imported by src/desks/desks.astro
+ */
+.desks {
+  --paper: #efeee9;
+  --quiet: #5b6265;
+
+  container: desks / inline-size;
+  display: grid;
+  gap: 1.8rem;
+  padding: 2.4rem var(--side) 2.6rem;
+  color: var(--ink);
+  background: var(--paper);
+  border-block-start: 1px solid #c4c5bf;
+
+  & h2 {
+    font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+  }
+
+  & svg {
+    display: block;
+    overflow: visible;
+  }
+
+  & > header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 48rem);
+    gap: 0.6rem 2.5rem;
+    align-items: center;
+    justify-content: start;
+    font-size: 1.06rem;
+  }
+
+  & select {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.75rem;
+  }
+
+  & label {
+    font-weight: 600;
+  }
+
+  & .unseen {
+    margin: 0;
+  }
+}
+
+.desks .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 9.5rem;
+  padding-inline: 2.4rem 0;
+}
+
+.desks .mixer {
+  scroll-margin-block: calc(var(--bar) + 1rem) 1rem;
+
+  & .head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.4rem 0.9rem;
+    align-items: center;
+    margin-inline-start: -2.4rem;
+  }
+
+  /* The name of the school is the title of its desk. Without a script it is a name, not a menu. */
+  & .whose-desk {
+    display: none;
+  }
+
+  & :is(select, .whose-desk) {
+    font-size: 1.5rem;
+    font-stretch: 62%;
+    font-weight: 750;
+    word-spacing: 0.12em;
+  }
+
+  & .says {
+    grid-column: 1 / -1;
+    min-height: 1.3em;
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  & .board {
+    width: 100%;
+    height: 11.5rem;
+    margin-block: 3.2rem 6.4rem;
+    cursor: default;
+  }
+
+  /* On a wide screen the names of the stops stand once, between the two desks. */
+  &[data-desk="1"] .stop-name {
+    display: none;
+  }
+}
+
+.desks .alike {
+  grid-column: 1 / -1;
+  margin-inline-start: -2.4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.desks .board {
+  & .stop {
+    stroke: #d3d2ca;
+  }
+
+  & .stop-name {
+    font-size: 0.9rem;
+    fill: var(--ink);
+  }
+
+  & .group {
+    font-size: 1.1rem;
+    font-stretch: 62%;
+    font-weight: 750;
+    word-spacing: 0.12em;
+    fill: var(--ink);
+  }
+
+  & .touch {
+    fill: transparent;
+    height: calc(100% + 5.5rem);
+  }
+
+  /* Only the field behind a fader takes the pointer, whatever part of the fader is there. */
+  & .fader-of > :not(.touch) {
+    pointer-events: none;
+  }
+
+  & .rail {
+    stroke: #24282a;
+    stroke-width: 3;
+  }
+
+  & .fill {
+    transition: 0.45s ease-out;
+    transition-property: y, height, fill, stroke, opacity;
+  }
+
+  & .cut {
+    stroke: var(--paper);
+    stroke-width: 2;
+  }
+
+  & .knob {
+    fill: #24282a;
+    translate: 0 -5.5px;
+    transition: y 0.45s ease-out;
+  }
+
+  & .mark-of-knob {
+    fill: #fff;
+    translate: 0 -1px;
+    transition: y 0.45s ease-out;
+  }
+
+  & .thing {
+    font-size: 0.92rem;
+    text-anchor: end;
+    fill: var(--ink);
+    transform: translate(5px, 20px) rotate(-60deg);
+  }
+}
+
+/* One thing is followed: its fader keeps its color on every desk, and the others step back. */
+.desks[data-following] {
+  & [data-thing]:not([data-followed]) :is(.fill, .knob, .mark-of-knob, .rail),
+  & .small [data-thing]:not([data-followed]) {
+    opacity: 0.16;
+  }
+
+  & [data-followed] .thing {
+    font-weight: 700;
+  }
+}
+
+.desks .every {
+  display: grid;
+  gap: 0.9rem;
+
+  & h3 {
+    font-size: 1.5rem;
+  }
+
+  & ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 0.6rem 1rem;
+    margin-inline: -0.6rem;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.desks .follow {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+
+  & p {
+    min-height: calc(2 * 1.3em);
+    margin-inline-start: 0.6rem;
+    align-content: center;
+    line-height: 1.3;
+  }
+}
+
+.desks .small {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.5rem 0.6rem 0.6rem;
+  text-align: start;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  translate: none;
+
+  & b {
+    font-size: 1.1rem;
+    font-stretch: 62%;
+    font-weight: 750;
+    word-spacing: 0.12em;
+  }
+
+  & .level {
+    font-size: 0.84rem;
+    font-weight: 400;
+    text-align: end;
+  }
+
+  & svg {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  & .rails {
+    stroke: #bdbdb5;
+    stroke-width: 0.8;
+  }
+
+  & [data-thing] {
+    stroke-width: 0.5;
+  }
+
+  & .nothing {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+}
+
+.desks button.small {
+  cursor: pointer;
+
+  &:hover {
+    background: #fff;
+  }
+
+  /* The one that stands on the second large desk now. */
+  &[aria-pressed="true"] {
+    background: #fff;
+    box-shadow: inset 0 3px 0 var(--ink);
+  }
+}
+
+.desks .below {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+
+  & .numbers {
+    padding: 0 0 0.6rem;
+  }
+
+  & td:not(.sources) {
+    min-width: 11rem;
+  }
+}
+
+/* How the desks stand depends on their own width, not on that of the window: larger letters need more room too. */
+@container desks (width < 73rem) {
+  .desks > header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One desk below the other. Each has the names of its stops. */
+  .desks .pair {
+    grid-template-columns: minmax(0, 46rem);
+    padding-inline-end: 8.4rem;
+  }
+
+  .desks .mixer[data-desk="1"] .stop-name {
+    display: inline;
+  }
+}
+
+@media (width < 48rem) {
+  .desks {
+    padding-inline: 1rem;
+  }
+}
+
+@container desks (width < 45rem) {
+  /* The words around a drawing grow only as long as the drawing does. On a phone with very large letters they would lie on
+   * each other. The sentence above each desk and the table say the same in letters of any size. */
+  .desks .pair {
+    --before: min(1.7rem, 9.5cqi);
+    --after: min(4.6rem, 24cqi);
+
+    padding-inline: var(--before) var(--after);
+  }
+
+  .desks .mixer .head,
+  .desks .alike {
+    margin-inline: calc(-1 * var(--before)) calc(-1 * var(--after));
+  }
+
+  .desks .mixer .says {
+    min-height: calc(2 * 1.3em);
+  }
+
+  .desks .mixer .board {
+    height: 10rem;
+    margin-block-end: 5.4rem;
+  }
+
+  .desks .board {
+    & .stop-name {
+      font-size: min(0.82rem, 4.6cqi);
+      font-stretch: 62%;
+      transform: translateX(-3px);
+    }
+
+    & .thing {
+      font-size: min(0.8rem, 4.5cqi);
+      font-stretch: 80%;
+      transform: translate(4px, 16px) rotate(-68deg);
+    }
+
+    & .group {
+      font-size: min(0.95rem, 5.4cqi);
+    }
+  }
+
+  .desks .follow {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    & select {
+      width: 100%;
+    }
+
+    & p {
+      grid-column: 1 / -1;
+      min-height: calc(3 * 1.3em);
+      margin: 0;
+      align-content: start;
+    }
+  }
+
+  .desks .every ul {
+    /* Two beside each other, or one where the letters are very large. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9rem, 34%)), 1fr));
+    gap: 0.4rem;
+  }
+
+  .desks .small .level {
+    font-stretch: 62%;
+  }
+}
+
+@container desks (width < 21rem) {
+  .desks .board .group {
+    font-size: min(0.86rem, 4.8cqi);
+  }
+}
+
+@container desks (width < 15rem) {
+  .desks .mixer .head,
+  .desks .follow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Without a script nothing can be chosen. The desks stay, with their names. */
+@media (scripting: none) {
+  .desks :is(.follow, .head label, .head select) {
+    display: none;
+  }
+
+  .desks .head .whose-desk {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desks .board :is(.fill, .knob, .mark-of-knob) {
+    transition: none;
+  }
+}
+
+/* Somebody has chosen their own colors. The faders keep theirs, and everything that is written takes the new ones. */
+@media (forced-colors: active) {
+  .desks :is(.fill, .small [data-thing]:not(.nothing)) {
+    forced-color-adjust: none;
+  }
+
+  .desks :is(.stop-name, .group, .thing) {
+    fill: CanvasText;
+  }
+
+  .desks :is(.rail, .rails, .stop) {
+    stroke: GrayText;
+  }
+
+  .desks .cut {
+    stroke: Canvas;
+  }
+
+  .desks .knob {
+    fill: CanvasText;
+  }
+
+  .desks .mark-of-knob {
+    fill: Canvas;
+  }
+
+  .desks .nothing {
+    stroke: CanvasText;
+  }
+
+  .desks button.small[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

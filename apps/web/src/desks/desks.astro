@@ -1,0 +1,182 @@
+---
+/**
+ * What counts here? Each university as a mixing desk with 18 faders: how much each thing counts when it chooses.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-26 01:36 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-26 01:36 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: further down a visitor sets ten faders to say what matters to them. The universities have done the same: the
+ * form asks each of them how much 18 things count when it chooses its first-year students. Here their answers stand as
+ * 18 desks. Two are large, to be compared. The others are small, and one thing can be followed through all of them.
+ *
+ * Inputs: data/what-counts.csv and data/school-colors.csv through src/league.js.
+ *
+ * Outputs: the HTML of this part, with Northwestern and Nebraska on the two large desks: the one calls most things very
+ * important, the other looks at the fewest. src/desks/desks.js lets visitors choose.
+ *
+ * Run: used by src/pages/index.astro
+ */
+import '../styles/desks.css';
+import { edge } from '../crowds/colors.js';
+import { readDesks } from '../league.js';
+import { sourceMore, sourceName } from '../words.js';
+import { across, fill, GROUPS, LEFT, LEVELS, ROOM, THINGS } from './things.js';
+import { agreed, deskInWords, deskSays, listed, together } from './words.js';
+
+const schools = readDesks();
+const large = ['Northwestern', 'Nebraska'].map((name) => schools.find((school) => school.name === name));
+/** The lowest stop is at the bottom, the highest at the top. */
+const stops = LEVELS.map((name, level) => ({ name, y: fill(level).y }));
+/** A small desk is drawn in units of a tenth of a fader. Each step of a fader is a block. */
+const SMALL = { width: 10 * ROOM, step: 14, gap: 1.6 };
+const high = SMALL.step * (LEVELS.length - 1);
+const blocks = (level, i) => {
+  const x = 10 * LEFT[i] + 1.4;
+  if (level === 0) return `M${x.toFixed(1)} ${high}h7.2`;
+  return Array.from(
+    { length: level },
+    (_, step) =>
+      `M${x.toFixed(1)} ${high - SMALL.step * step}v${SMALL.gap - SMALL.step}h7.2v${SMALL.step - SMALL.gap}z`,
+  ).join('');
+};
+const rails = LEFT.map((left) => `M${(10 * left + 5).toFixed(1)} 0V${high}`).join('');
+const notes = schools.filter(({ source }) => source.note);
+---
+
+<section class="desks" id="desks" aria-labelledby="desks-title">
+  <header>
+    <h2 id="desks-title">What counts here?</h2>
+    <p>
+      Every university decides for itself what to look at when it chooses its first-year students. So each one has its own
+      mixing desk with 18 faders. {agreed(schools)}
+    </p>
+  </header>
+
+  <div class="pair">
+    {
+      large.map((school, i) => (
+        <div class="mixer" data-desk={i}>
+          <div class="head">
+            <label for={`desk-${i}`}>{['First desk', 'Second desk'][i]}</label>
+            <select id={`desk-${i}`} autocomplete="off">
+              {schools.map(({ name }) => <option value={name} selected={name === school.name}>{name}</option>)}
+            </select>
+            <b class="whose-desk">{school.name}</b>
+            <p class="says">{deskSays(school)}</p>
+          </div>
+          <svg class="board" aria-hidden="true">
+            {stops.map(({ name, y }) => (
+              <>
+                <line class="stop" x1="0" x2="100%" y1={y} y2={y} />
+                <text class="stop-name" x="100%" y={y} dx="10" dy="4.5">{name}</text>
+              </>
+            ))}
+            {GROUPS.map(({ name, things }) => (
+              <text class="group" x={across(LEFT[THINGS.indexOf(things[0])])} y="-16">{name}</text>
+            ))}
+            {THINGS.map(({ id, label }, k) => (
+              <svg class="fader-of" data-thing={id} x={across(LEFT[k])} width={across(1)} height="100%">
+                <rect class="touch" x="0" y="-10" width="100%" height="100%" />
+                <line class="rail" x1="50%" x2="50%" y1="0" y2="100%" />
+                <rect class="fill" x="18%" width="64%" {...fill(school.levels[k])} fill={school.main} stroke={edge(school.main)} />
+                {stops.slice(1, -1).map(({ y }) => <line class="cut" x1="16%" x2="84%" y1={y} y2={y} />)}
+                <rect class="knob" x="8%" width="84%" height="11" rx="2" y={fill(school.levels[k]).y} />
+                <rect class="mark-of-knob" x="8%" width="84%" height="2" y={fill(school.levels[k]).y} />
+                <svg x="50%" y="100%"><text class="thing">{label}</text></svg>
+              </svg>
+            ))}
+          </svg>
+          <p class="unseen in-words">{deskInWords(school)}</p>
+        </div>
+      ))
+    }
+    <p class="alike">{together(large)}</p>
+  </div>
+
+  <div class="every">
+    <h3 id="every-title">All 18 desks</h3>
+    <div class="follow">
+      <label for="thing">Follow one thing</label>
+      <select id="thing" autocomplete="off">
+        <option value="" selected>All 18 things</option>
+        {GROUPS.map(({ name, things }) => (
+          <optgroup label={name}>
+            {things.map(({ id, full }) => <option value={id}>{full}</option>)}
+          </optgroup>
+        ))}
+      </select>
+      <p id="thing-says">Press a desk to set the second large one like it.</p>
+      <p class="unseen" id="desks-spoken" role="status"></p>
+    </div>
+    <ul aria-labelledby="every-title">
+      {
+        schools.map(({ name, main, levels }) => (
+          <li data-school={name} data-main={main} data-levels={levels.join('')}>
+            <div class="small">
+              <b>{name}</b>
+              <span class="level"></span>
+              <svg viewBox={`0 -1 ${SMALL.width} ${high + 2}`} aria-hidden="true">
+                <path class="rails" d={rails} />
+                {levels.map((level, k) => (
+                  <path data-thing={THINGS[k].id} class={level === 0 ? 'nothing' : undefined} d={blocks(level, k)} fill={main} stroke={edge(main)} />
+                ))}
+              </svg>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="below">
+    <p class="fine">
+      Question C7 of the Common Data Set 2025-26 asks each university how much each thing counts when it chooses first-year
+      students. Each one judges itself, so “important” can mean more at one place than at another. And the four answers are
+      an order, not an amount: nobody should add them up. {listed(notes.map(({ name }) => name))} say that some of their
+      programs have rules of their own. The three groups and the short names are ours.
+    </p>
+    <details class="numbers">
+      <summary>All 324 answers as a table, with their sources</summary>
+      <div class="scroll" role="group" aria-label="The answers of all 18 universities" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">University</th>
+              {LEVELS.toReversed().map((level) => <th scope="col">{level[0].toUpperCase() + level.slice(1)}</th>)}
+              <th scope="col">Where the answers come from</th>
+            </tr>
+          </thead>
+          <tbody>
+            {schools.map((school) => (
+              <tr>
+                <th scope="row">{school.name}</th>
+                {[...LEVELS.keys()].toReversed().map((level) => (
+                  <td>{listed(THINGS.filter((_, k) => school.levels[k] === level).map(({ full }) => full.toLowerCase())) || 'nothing'}</td>
+                ))}
+                <td class="sources">
+                  <a href={school.source.url}>{sourceName(school.name, school.source)}</a>
+                  <span>{sourceMore(school.source)}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          In the words of the form, in the order of the faders: {listed(THINGS.map(({ form }) => form))}.
+        </p>
+      </div>
+    </details>
+    <p class="onward">
+      The universities have set their faders. Now set yours: there is no best Big Ten school, only the best one for what you
+      value. <a href="#match">What matters to you?</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import './desks.js';
+</script>

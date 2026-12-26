@@ -1,30 +1,52 @@
 /**
  * Finds a place for each of the 18 crowds beside the map, so that every line ends in sight at its town.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 17:05 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 17:05 CST by Marek Babala (created)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (finds places for the students too)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: eleven of the 18 towns lie close together in the Midwest, and a crowd is larger than the way from one to the
  * next. So the crowds stand aside, each with a line to its town. No crowd may lie on a town, no line may cross another
  * line, a crowd or a name. Moved by hand, one crowd would push the next. This program tries a few million moves instead.
  *
- * Inputs: data/schools.csv, data/admissions.csv and data/cities.csv.
+ * Inputs: data/schools.csv, data/cities.csv, and the size of the crowds: data/admissions.csv for the applications, and
+ * data/finishing.csv for the students who began.
  *
- * Outputs: src/crowds/places.json: for each school the middle of its crowd and the places of its two names, and the big
- * cities that have room for theirs. The same numbers always give the same places. With --check it writes nothing,
- * and exits with 1 if something in that file lies on something else.
+ * Outputs: src/crowds/places.json for the applications, and src/crowds/places-finishing.json for the students, who stand
+ * as near as possible to the applications of their school. For each school the middle of its crowd and the places of its
+ * two names, and the big cities that have room for theirs. The same numbers always give the same places. With --check it
+ * writes nothing, and exits with 1 if something in these files lies on something else.
  *
- * Run: bun run place, or bun run place --check, in apps/web
+ * Run: bun run place, bun run place finishing for the second file alone, or bun run place --check, in apps/web
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { onMap, PICTURE, radius } from '../src/crowds/map.js';
+import { onMap, PICTURE, ROOM, radius } from '../src/crowds/map.js';
 
 const HERE = import.meta.dir;
-const OUT = `${HERE}/../src/crowds/places.json`;
+/** What the map can show: how many figures each school has, how much room each figure and the words below a name need, and
+ * the file for the places. */
+const TOPICS = {
+  applications: {
+    file: 'places.json',
+    room: ROOM.application,
+    words: 60,
+    count: () => table('admissions.csv').map(({ school, applied }) => [school, Number(applied)]),
+  },
+  finishing: {
+    file: 'places-finishing.json',
+    room: ROOM.student,
+    words: 104,
+    count: () =>
+      table('finishing.csv').map((row) => [
+        row.school,
+        ['pell_began', 'loan_began', 'neither_began'].reduce((sum, group) => sum + Number(row[group]), 0),
+      ]),
+  },
+};
+const fileOf = (topic) => `${HERE}/../src/crowds/${TOPICS[topic].file}`;
 
 /** The rows of a table in data/. No cell holds a comma. */
 function table(name) {
@@ -37,7 +59,7 @@ function table(name) {
 export const KEY = [0, 545, 360, PICTURE.height];
 /** How wide a letter is, how high the words are, and how far they stand from what they name. */
 const TOWN = { letter: 5, height: 14, away: 7 };
-const SCHOOL = { letter: 7, height: 36, least: 60, away: 4 };
+const SCHOOL = { letter: 7, height: 36, away: 4 };
 const CITY = { letter: 5.6, height: 13, away: 5 };
 /** The dot of a town. */
 const DOT = 3.5;
@@ -152,10 +174,10 @@ function thing(kind, line, thick, box) {
 
 /** Everything that belongs to one school on the picture, if the middle of its crowd stands at `x` and `y`. */
 export function thingsOf(school, { x, y, beside, under }) {
-  const { town, name, size } = school;
+  const { town, name, size, words } = school;
   const long = Math.hypot(town.x - x, town.y - y) || 1;
   const edge = [x + ((town.x - x) * size) / long, y + ((town.y - y) * size) / long];
-  const width = Math.max(SCHOOL.least, name.length * SCHOOL.letter);
+  const width = Math.max(words, name.length * SCHOOL.letter);
   const top = under ? y + size + SCHOOL.away : y - size - SCHOOL.away - SCHOOL.height;
   const things = [
     thing('crowd', [x, y, x, y], size),
@@ -204,11 +226,13 @@ function between(one, other, neighbours, more) {
 const farApart = (one, other, need) =>
   one[0] - other[2] > need || other[0] - one[2] > need || one[1] - other[3] > need || other[1] - one[3] > need;
 
-/** Long lines are harder to follow. And a name is read most easily on the right of its dot. */
-const wished = (things, { beside, under }) => {
+/** Long lines are harder to follow. And a name is read most easily on the right of its dot. A school that has a place on
+ * the map already should be found near it again. */
+const wished = (things, { x, y, beside, under }, home) => {
   const [ax, ay, bx, by] = things[1].line;
   const long = Math.hypot(bx - ax, by - ay);
-  return long / 170 + Math.max(0, (long - 160) / 90) ** 2 + BESIDE[beside][2] + (under ? 0 : 0.05);
+  const moved = home ? Math.hypot(home.x - x, home.y - y) / 110 : 0;
+  return long / 170 + Math.max(0, (long - 160) / 90) ** 2 + BESIDE[beside][2] + (under ? 0 : 0.05) + moved;
 };
 
 /** Chance that comes out the same every time (mulberry32). */
@@ -237,7 +261,9 @@ export function search(schools, fixed, seed, moves) {
   };
   const now = schools.map((_, i) => ({ ...around(i, 60), beside: 0, under: true }));
   const things = schools.map((school, i) => thingsOf(school, now[i]));
-  const alone = things.map((one, i) => WEIGHT * (own(one, SPARE) + aroundFixed(one)) + wished(one, now[i]));
+  const alone = things.map(
+    (one, i) => WEIGHT * (own(one, SPARE) + aroundFixed(one)) + wished(one, now[i], schools[i].home),
+  );
   const pairs = schools.map((_, i) =>
     schools.map((_, j) => (i === j ? 0 : WEIGHT * between(things[i], things[j], near(i, j), SPARE))),
   );
@@ -256,7 +282,7 @@ export function search(schools, fixed, seed, moves) {
     else if (kind < 0.92) next = { ...now[i], beside: Math.floor(chance() * BESIDE.length) };
     else next = { ...now[i], under: !now[i].under };
     const tried = thingsOf(schools[i], next);
-    const cost = WEIGHT * (own(tried, SPARE) + aroundFixed(tried)) + wished(tried, next);
+    const cost = WEIGHT * (own(tried, SPARE) + aroundFixed(tried)) + wished(tried, next, schools[i].home);
     const row = schools.map((_, j) => (i === j ? 0 : WEIGHT * between(tried, things[j], near(i, j), SPARE)));
     const worse = cost - alone[i] + sum(row) - sum(pairs[i]);
     if (worse > 0 && chance() >= Math.exp(-worse / heat)) continue;
@@ -291,8 +317,10 @@ export function problems(schools, fixed, places) {
 }
 
 /** The 18 schools with their towns and the size of their crowds. */
-export function readSchools() {
-  const applied = new Map(table('admissions.csv').map((row) => [row.school, Number(row.applied)]));
+export function readSchools(topic = 'applications') {
+  const { room, words: least, count } = TOPICS[topic];
+  const people = new Map(count());
+  const homes = topic === 'applications' ? [] : JSON.parse(readFileSync(fileOf('applications'), 'utf8')).schools;
   const seen = new Map();
   return table('schools.csv').map(({ school: name, town, state, lat, lon }) => {
     const words = `${town}, ${state}`;
@@ -300,7 +328,13 @@ export function readSchools() {
     const shared = seen.has(words);
     if (!shared) seen.set(words, onMap(Number(lon), Number(lat)));
     const [x, y] = seen.get(words);
-    return { name, size: radius(applied.get(name)), town: { name: words, x, y, shared } };
+    return {
+      name,
+      size: radius(people.get(name), room),
+      words: least,
+      home: homes.find((school) => school.name === name),
+      town: { name: words, x, y, shared },
+    };
   });
 }
 
@@ -376,30 +410,43 @@ export const fromFile = ({ schools }) =>
   }));
 
 if (import.meta.main) {
-  const [schools, cities] = [readSchools(), table('cities.csv')];
+  const cities = table('cities.csv');
   const fixed = landmarks(cities);
-  const [, , order, value] = process.argv;
+  const [, , order, ...values] = process.argv;
   if (order === '--begin') {
-    console.log(JSON.stringify(search(schools, fixed, Number(value), MOVES)));
+    const [topic, seed] = values;
+    console.log(JSON.stringify(search(readSchools(topic), fixed, Number(seed), MOVES)));
   } else if (order === '--check') {
-    const file = JSON.parse(readFileSync(OUT, 'utf8'));
-    const wrong = problems(schools, fixed, fromFile(file));
-    const same = JSON.stringify(asFile(schools, fromFile(file), citiesWithRoom(schools, fromFile(file), cities)));
-    if (same !== JSON.stringify(file)) wrong.push('A town, a crowd or a city has changed since. Run: bun run place');
-    for (const line of wrong) console.error(line);
-    if (wrong.length > 0) process.exit(1);
-    console.log(`${file.schools.length} crowds and ${file.cities.length} cities, and nothing lies on anything else.`);
+    for (const topic of Object.keys(TOPICS)) {
+      const schools = readSchools(topic);
+      const file = JSON.parse(readFileSync(fileOf(topic), 'utf8'));
+      const wrong = problems(schools, fixed, fromFile(file));
+      const same = JSON.stringify(asFile(schools, fromFile(file), citiesWithRoom(schools, fromFile(file), cities)));
+      if (same !== JSON.stringify(file)) wrong.push('A town, a crowd or a city has changed since. Run: bun run place');
+      for (const line of wrong) console.error(`${topic}: ${line}`);
+      if (wrong.length > 0) process.exit(1);
+      console.log(
+        `${topic}: ${file.schools.length} crowds and ${file.cities.length} cities, and nothing lies on anything else.`,
+      );
+    }
   } else {
-    const tries = Array.from({ length: BEGINNINGS }, async (_, i) => {
-      const run = Bun.spawn([process.execPath, import.meta.path, '--begin', String(i + 1)], { stdout: 'pipe' });
-      return JSON.parse(await new Response(run.stdout).text());
-    });
-    const [best] = (await Promise.all(tries)).sort((one, other) => one.total - other.total);
-    // The file keeps one decimal, so that is what has to be free of problems.
-    const file = asFile(schools, best.places, citiesWithRoom(schools, best.places, cities));
-    const wrong = problems(schools, fixed, fromFile(file));
-    if (wrong.length > 0) throw new Error(`No beginning led to a map without problems:\n${wrong.join('\n')}`);
-    writeFileSync(OUT, `${JSON.stringify(file, null, 2)}\n`);
-    console.log(`src/crowds/places.json written: ${file.schools.length} crowds, ${file.cities.length} cities`);
+    if (order && !TOPICS[order]) throw new Error(`The map shows ${Object.keys(TOPICS).join(' and ')}, not "${order}"`);
+    // One after the other: the students look for the places that the applications have found.
+    for (const topic of order ? [order] : Object.keys(TOPICS)) {
+      const schools = readSchools(topic);
+      const tries = Array.from({ length: BEGINNINGS }, async (_, i) => {
+        const run = Bun.spawn([process.execPath, import.meta.path, '--begin', topic, String(i + 1)], {
+          stdout: 'pipe',
+        });
+        return JSON.parse(await new Response(run.stdout).text());
+      });
+      const [best] = (await Promise.all(tries)).sort((one, other) => one.total - other.total);
+      // The file keeps one decimal, so that is what has to be free of problems.
+      const file = asFile(schools, best.places, citiesWithRoom(schools, best.places, cities));
+      const wrong = problems(schools, fixed, fromFile(file));
+      if (wrong.length > 0) throw new Error(`No beginning led to a map without problems:\n${wrong.join('\n')}`);
+      writeFileSync(fileOf(topic), `${JSON.stringify(file, null, 2)}\n`);
+      console.log(`${TOPICS[topic].file} written: ${file.schools.length} crowds, ${file.cities.length} cities`);
+    }
   }
 }

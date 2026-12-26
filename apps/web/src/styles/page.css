@@ -1,11 +1,11 @@
 /**
  * How the page looks: a silver stereo of the 1990s in front of the Earth by day.
  *
- * - Version: 2.2.0 (9 edits)
+ * - Version: 2.3.0 (10 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 18:21 CST by Marek Babala (the match has a smaller headline below the crowds)
+ * - Last edited: 2026-12-26 02:21 CST by Marek Babala (room for the bar at the top)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: colors, type and layout. The ten columns of the mixer decide where the ten lanes of the 3D scene stand, not
@@ -73,6 +73,9 @@
   --second: #d63d06;
   /* Everything on the page begins and ends this far from the sides of the window. */
   --side: max(2.5rem, (100% - 110rem) / 2);
+
+  /* What somebody scrolls to stops below the bar at the top (top-bar.css). */
+  scroll-padding-top: var(--bar);
 
   color-scheme: light;
   font-family: var(--typeface);
@@ -232,7 +235,10 @@ button {
   display: grid;
   /* Never wider than the window, however long the name of a school is. */
   grid-template: 1fr auto / minmax(0, 1fr);
-  min-height: max(100svh, 38rem);
+  /* So high is a window without the bar at the top. The match fits into it. */
+  --high: calc(100svh - var(--bar));
+
+  min-height: max(var(--high), 38rem);
   /* Not "hidden": then the score could not stay on the screen of a phone while the page scrolls. */
   overflow: clip;
 }
@@ -259,11 +265,11 @@ button {
 }
 
 .story {
-  padding-block: clamp(0.8rem, 2.6svh, 2.5rem) 0.6rem;
+  padding-block: clamp(0.8rem, 0.026 * var(--high), 2.5rem) 0.6rem;
 }
 
 .headline {
-  font-size: clamp(2.1rem, min(3.5vw, 5.3svh), 4.6rem);
+  font-size: clamp(2.1rem, min(3.5vw, 0.053 * var(--high)), 4.6rem);
   font-weight: 800;
   line-height: 0.98;
 
@@ -282,7 +288,7 @@ noscript p,
 }
 
 .result {
-  margin-top: clamp(0.4rem, 1.5svh, 1.4rem);
+  margin-top: clamp(0.4rem, 0.015 * var(--high), 1.4rem);
   /* Its sentences grow and shrink while a fader moves. The page must not scroll along with them. */
   overflow-anchor: none;
 }
@@ -301,7 +307,7 @@ noscript p,
   align-items: center;
   /* Room for three lines about where the points come from. */
   min-height: calc(3 * 1.1 * 0.84rem);
-  font-size: clamp(1.3rem, min(1.95vw, 2.95svh), 2.2rem);
+  font-size: clamp(1.3rem, min(1.95vw, 0.0295 * var(--high)), 2.2rem);
 
   & b {
     min-width: 1.45em;
@@ -349,6 +355,17 @@ select {
   }
 }
 
+/* The menus of the match are white on a dark sky. These are dark on paper. */
+:where(.crowds, .yeses, .desks) select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2314181a' stroke-width='1.8'/%3E%3C/svg%3E");
+  border-color: var(--ink);
+
+  & option {
+    color: #14181a;
+    background: #fff;
+  }
+}
+
 /* The sentences keep their room when they have little to say. Otherwise the globe and the towers would move every time a
  * line came or went. A hair more than whole lines, because lines of text can come out a tenth of a pixel taller. */
 .says {
@@ -358,7 +375,7 @@ select {
   max-width: 28rem;
   min-height: calc(4lh + 0.5rem);
   margin-top: 0.45rem;
-  font-size: clamp(0.92rem, min(1.75vw, 1.95svh), 1.2rem);
+  font-size: clamp(0.92rem, min(1.75vw, 0.0195 * var(--high)), 1.2rem);
   line-height: 1.35;
 }
 
@@ -538,7 +555,7 @@ select {
 }
 
 .view {
-  height: clamp(8.6rem, 20.5svh, 19rem);
+  height: clamp(8.6rem, 0.205 * var(--high), 19rem);
 }
 
 /* The lines between the ten columns run on behind the towers. */
@@ -561,7 +578,7 @@ select {
 
   /* The skip link leads here, and the result above has to stay in sight. On a phone the score sticks to the top. */
   @media (width >= 60rem) {
-    scroll-margin-top: 70svh;
+    scroll-margin-top: calc(70svh - var(--bar));
   }
 }
 
@@ -714,7 +731,7 @@ small {
 
   position: relative;
   width: 2.75rem;
-  height: clamp(5rem, 12svh, 9.5rem);
+  height: clamp(5rem, 0.12 * var(--high), 9.5rem);
   margin-block: 0.4rem 0.3rem;
 
   /* The scale: a line for each step, and a stronger one for zero. */
@@ -1444,9 +1461,16 @@ footer {
 
 /* ---- Low windows, like those of a small laptop: the faders have to fit on the first screen ---- */
 
-@media (height < 47rem) and (width >= 60rem), (height < 49rem) and (60rem <= width < 80rem) {
+@media (height < 49.75rem) and (width >= 60rem), (height < 51.75rem) and (60rem <= width < 80rem) {
   .story {
     padding-block: 0.7rem 0.4rem;
+  }
+
+  /* On one line. At this height the globe is still far to the right. */
+  .headline {
+    width: max-content;
+    max-width: 60vw;
+    font-size: 1.75rem;
   }
 
   .says {
@@ -1455,23 +1479,29 @@ footer {
   }
 
   .view {
-    height: 19.6svh;
+    height: calc(0.212 * var(--high));
   }
 
   .fader {
-    height: 11.6svh;
+    height: calc(0.116 * var(--high));
   }
 }
 
 /* ---- Large windows have larger letters. So the sentences need one line more there, and there is room for it. ---- */
 
-@media (width >= 60rem) and (height >= 57rem) {
+@media (width >= 60rem) and (height >= 59.75rem) {
   .says {
     min-height: calc(5lh + 0.5rem);
   }
 }
 
 /* ---- Not so wide screens: some lines need a second one, and its room is kept free from the start ---- */
+
+@media (60rem <= width < 64rem) {
+  .says {
+    min-height: calc(5lh + 0.5rem);
+  }
+}
 
 @media (width < 80rem) {
   :root {
@@ -1543,7 +1573,12 @@ footer {
     --side: min(1rem, 5vw);
 
     /* A fader that is reached with the keyboard must not hide under the score. */
-    scroll-padding-top: 4rem;
+    scroll-padding-top: calc(var(--bar) + 4rem);
+  }
+
+  /* A part of the page begins above that bar, so nothing of the part before it is left there. */
+  :is(#crowds, #yeses, #desks, #match, #knockout, #sources) {
+    scroll-margin-top: -4rem;
   }
 
   .arena {
@@ -1633,7 +1668,7 @@ footer {
 
   .score-bar {
     position: sticky;
-    top: 0;
+    top: var(--bar);
     z-index: 3;
     display: flex;
     justify-content: center;

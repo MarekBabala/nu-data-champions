@@ -2,15 +2,15 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 18:46 CST (the counts for the crowds, the big cities, and what a yes means)
+> **Document Edited:** 2026-12-26 02:36 CST (the program that reads the graduation table by kind of aid is part of the repository)
 
-This folder holds the checked tables that the site reads. **To see the ten numbers behind the faders, open [The numbers](../docs/THE-NUMBERS.md). The counts of the crowds are in [admissions.csv](admissions.csv).** The files the universities published are not ours to give away. Northwestern IT Research Computing and Data Services shows [all of them](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS), and `uv run scripts/get_forms.py` fetches them into the folder `BigTen_CDS/`.
+This folder holds the checked tables that the site reads. **To see the ten numbers behind the faders, open [The numbers](../docs/THE-NUMBERS.md). The counts of the crowds are in [admissions.csv](admissions.csv). What counts when a school chooses is in [what-counts.csv](what-counts.csv), and who finishes in six years, by kind of aid, is in [finishing.csv](finishing.csv).** The files the universities published are not ours to give away. Northwestern IT Research Computing and Data Services shows [all of them](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS), and `uv run scripts/get_forms.py` fetches them into the folder `BigTen_CDS/`.
 
 ## How a number gets here
 
-1. **Read it once, by a program.** [read_forms.py](../scripts/read_forms.py) reads six questions in the 18 forms for 2025-26. [get_federal_numbers.py](../scripts/get_federal_numbers.py) gets what the forms cannot tell us from the US government.
+1. **Read it once, by a program.** [read_forms.py](../scripts/read_forms.py) reads six questions, and the graduation table by kind of aid, in the 18 forms for 2025-26. [get_federal_numbers.py](../scripts/get_federal_numbers.py) gets what the forms cannot tell us from the US government.
 2. **Read it a second time, in another way.** An AI agent [reads the same pages by eye](../docs/READ-BY-EYE.md) without knowing what the program found. A government number is held against a second official source.
-3. **Compare.** [build_measures.py](../scripts/build_measures.py) stops at every difference that nobody has looked at, and at every missing number without a reason. If all is well it writes `ten-measures.csv`. [build_admissions.py](../scripts/build_admissions.py) does the same for `admissions.csv`.
+3. **Compare.** [build_measures.py](../scripts/build_measures.py) stops at every difference that nobody has looked at, and at every missing number without a reason. If all is well it writes `ten-measures.csv`. [build_admissions.py](../scripts/build_admissions.py) does the same for `admissions.csv`, [build_what_counts.py](../scripts/build_what_counts.py) for `what-counts.csv`, and [build_finishing.py](../scripts/build_finishing.py) for `finishing.csv`.
 4. **Check.** [check_data.py](../scripts/check_data.py) looks at the form of every table, for example whether each row names its source.
 
 Reading twice finds our mistakes, not those of a school or an agency. Everything that was read, before anything was compared, lies in [readings/](readings/).
@@ -79,6 +79,75 @@ No cell holds a comma, and long numbers in a `note` are written `52_676`, as in 
 - Illinois prints the six numbers of its table by status beside the wrong labels. They add up all the same, and a note says so. USC's two tables put one student in different places and add up to the same 3,759. Michigan and Rutgers both have 8,178 enrolled. That is a coincidence: each comes from its own numbers.
 - **Purdue has an asterisk.** Its form has a price list for West Lafayette, one for Indianapolis and one for the smaller Polytechnic sites. So its three counts very likely hold all of these places, while the other schools count one campus. It is not proven, because the question itself does not say so. What speaks for it: question B2 of the same form counts the same 9,656 first-years among its 43,356 undergraduates, and that number holds these places too, say the [notes on the forms](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS/README.md).
 
+## what-counts.csv
+
+How much each of 18 things counts when a school decides on a first-year applicant, for each of the 18 schools, in the words that the school ticked on its form: very important, important, considered, or not considered. 18 rows, in the order of `schools.csv`. Question C7 of the form. Built by [build_what_counts.py](../scripts/build_what_counts.py) from the [readings](readings/).
+
+**One real example.** Northwestern calls the grades "very important", a relative who went there only "considered", and religion "not considered".
+
+| Column | Meaning |
+|---|---|
+| `school` | whose answers |
+| `courses`, `class_rank`, `grades`, `test_scores`, `essay`, `recommendations`, `interview`, `activities`, `talent`, `character`, `volunteering`, `work`, `interest`, `first_generation`, `alumni_family`, `residence`, `state_residency`, `religion` | the 18 factors of the form, one column each, in the order in which the page of the site shows them (not the order of the form, which puts volunteer work, work experience and interest last): how hard the courses were in high school, class rank, grades (the academic GPA), test scores, the essay, recommendation letters, the interview, activities outside class, talent, character, volunteer work, work experience, how much interest the applicant showed, being the first in the family to go to college, a relative who went to the school, where the applicant lives, living in the state, and religion. Each holds one of the four levels |
+| `as_of` | the time it describes: the form for 2025-26 |
+| `source`, `where`, `url` | the document, the place inside it, and the web address |
+| `checked` | how the answers were read a second time |
+| `note` | what else a visitor should know about this school. Usually empty |
+
+No cell holds a comma, as in the other tables.
+
+### What the levels mean
+
+- **They are the school's own words**, the four boxes of the form. We make no points out of them here. How a level weighs in a match is for the page to say (rule OWN-2).
+- **No cell is empty.** Every school ticked a box for every factor. "Not considered" is an answer and not a gap.
+- **The question is about general admission**, "not including programs with specific criteria". Illinois, Michigan and Rutgers add that some programs have their own rules, and their notes say what the forms say. Illinois admits by major. A portfolio, an interview or a talent assessment can matter more in one program than the level says.
+- **A level says what a school says counts**, not how it decided on one person, and not why (rule VIZ-5).
+- **Purdue's form covers Indianapolis and the smaller Polytechnic sites** since 2024-25 (see `admissions.csv`). The question does not say whether the answer differs by site, so we take it as printed.
+
+### How it was read twice
+
+- Two AI agents read the 324 answers (18 schools, 18 factors) without seeing each other's answer, and they agree on all of them. The first one used the cells or the text of the form and looked at the page too. A third AI agent read all 324 again at the source and found no difference. The words stand in two files, [what-counts-first-reading.csv](readings/what-counts-first-reading.csv) and [what-counts-second-reading.csv](readings/what-counts-second-reading.csv), as small letters whatever the form prints. [Which of these readings counts, if they ever differ](../docs/READ-BY-EYE.md#when-the-two-readings-differ)
+- The script also stops if one reader read a factor twice, or if the two readings come from the same reader.
+- **Why files of their own.** `forms-by-program.csv` and `forms-by-eye.csv` hold single numbers for the ten measures and the crowds, and `check_data.py` insists that each looks like a number. A box that is ticked is a word, so the two readings of C7 stand in two files named for what they hold.
+- The page numbers are the numbers of the page in the PDF, because the forms print none. In the Excel forms of Illinois and Wisconsin the same answers also stand in a block of cells on the right of the sheet. The places say the table that people see, rows 101 to 119.
+
+## finishing.csv
+
+Of the full-time first-year students who began a bachelor's degree at each school in fall 2019, how many had finished it there by 31 August 2025, in three groups by aid: those with a Pell Grant, those with a subsidized loan and no Pell Grant, and those with neither. 18 rows, in the order of `schools.csv`. Questions B4 to B21 of the form. Built by [build_finishing.py](../scripts/build_finishing.py) from the [readings](readings/).
+
+**One real example.** At Northwestern 409 students with a Pell Grant began in fall 2019, and 394 of them had finished there by 31 August 2025. The page works the rate out: 96.3%.
+
+| Column | Meaning |
+|---|---|
+| `school` | whose numbers |
+| `pell_began`, `loan_began`, `neither_began` | how many began in fall 2019 in this group: line C of the form, after the school left out those who died, became disabled, joined the military and a few other allowed reasons |
+| `pell_finished`, `loan_finished`, `neither_finished` | how many of them had finished by 31 August 2025: lines D, E and F of the form, added up (finished in four years, in five, and in six) |
+| `as_of` | the time it describes |
+| `source`, `where`, `url` | the document, the place inside it, and the web address |
+| `checked` | how the numbers were read a second time |
+| `note` | what else a visitor should know about this school. Usually empty |
+
+No cell holds a comma, and long numbers in a `note` are written `52_676`. **No rate is stored.** The page works it out from the two counts, and adds the three groups when it needs all students.
+
+### What the numbers mean
+
+- **A student with a Pell Grant and a loan is in the first group.** So the second group is those with a subsidized loan and no Pell Grant, and the third group is those with neither. The three groups add up to all students.
+- **Finished means a bachelor's degree at the same school.** A student who left and finished somewhere else counts as not finished, as in the measure Finishing. Only full-time students who began for the first time are counted.
+- **The forms show what happened, not why** (rule VIZ-5). A difference between two groups says nothing about the reason for it.
+
+### How it was read twice
+
+- A program read the counts, and one AI agent read them again by eye for each school, without seeing the program's numbers. Two agents did it, nine schools each. The two files are [finishing-by-program.csv](readings/finishing-by-program.csv) and [finishing-by-eye.csv](readings/finishing-by-eye.csv). Each has the eight lines of the form (A to H) for each of the four columns. The script compares the seven lines of counts. They agree on all 504 numbers but three.
+- **The three that differed were Iowa's.** Its form prints dashes where it counts those left out of each group, and 0 in the total column. One reading left those cells empty and the other wrote 0. They mean none: in each group the start and the final cohort are the same number. The program's 0 counts, and the note says so.
+- **The form's own sums hold at all 18 schools.** The start minus those left out is the final cohort. The three years add up to the "total graduating within six years" that the form prints. The three groups add up to the total. Penn State prints some counts as 1,119.0 and so on. That is the same number.
+- **The totals are the same as in the measure Finishing**, which was read twice before, from two other lines of the same table. So the table and the measure cannot say two things.
+- **Some forms print a rate that is not their own counts divided.** Forms round as they like: Ohio State prints 79.00 where 1,157 of 1,461 is 79.19, because all its rates are whole percents. The script holds a form to the digits that all four of its rates really have. Only two forms fail that, Nebraska in three columns and Indiana in two, and their notes say so. We use the counts.
+- **Why files of their own.** The graduation table has 32 numbers for each school, not the three of the ten measures: four columns and eight lines. So the two readings stand in two files named for what they hold, and each row says where in the form that one number stands.
+- The page numbers are those of the PDF. Several tables are split over two or three pages, so the place can name more than one page. USC's pages say Common Data Set 2024-2025 at the top, although the table is the one for the 2019 cohort, as the note says.
+- **Read again by a program, every time.** A program that is not part of this repository made the first reading of this table. [read_forms.py](../scripts/read_forms.py) now reads all of it again, 32 numbers for each school, and `scripts/read_forms.py --check` (which `scripts/check.sh data` runs) compares them with `finishing-by-program.csv`, number by number and place by place. 76.0 and 76 are the same number. On 26 December 2026 it found no difference in the 576 numbers.
+- **The program stops instead of guessing.** It holds each form to the form's own sums: A minus B is C, D + E + F is G, and the three groups add up to the total in every line. A line that is not the one it seems, or a digit that a picture misread, breaks one of them, and then the script stops. Ohio State draws its numbers, so there the program reads pictures of two pages. The rates are not held to the counts, because some forms print a rate that is not their own counts divided (see above).
+- **Iowa's dashes are the one thing that the program decides by a sum and not by what it read.** It reads a dash in line B as none only where lines A and C are the same number, and its output says so. Without `--check` the script writes the file again, with the rates as plain numbers: 76 and not 76.0.
+
 ## cities.csv
 
 The 40 biggest metropolitan areas of the 48 states that lie together, each with the city that its name begins with: the Chicago of "Chicago-Naperville-Elgin, IL-IN". 40 rows, the biggest first. The map at the top of the page names those that have room, so that somebody who does not know where Evanston lies can find the way. Made by [get_cities.py](../scripts/get_cities.py) from three files of the US Census Bureau. A city here is a signpost. No result and no count depends on it. It decides only where the map keeps room for a name.
@@ -127,7 +196,7 @@ The 18 crowds at the top of the page wear them. Colors never stand alone (rule A
 
 | Source | What we take | Terms | How we get it |
 |---|---|---|---|
-| Common Data Set, from each of the 18 universities | admissions, number of students, housing, loans, class sizes, graduation | published by each university for the public; facts, quoted with their source | [collected by Colby Witherup Wood](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS). Fetched by `scripts/get_forms.py`, read by `scripts/read_forms.py` |
+| Common Data Set, from each of the 18 universities | admissions, what counts when a school decides, number of students, housing, loans, class sizes, graduation, graduation by kind of aid | published by each university for the public; facts, quoted with their source | [collected by Colby Witherup Wood](https://github.com/nuitrcs/GenAICoP/tree/110740bfb6b2537848e6d8cdbca3d8c0290d6d23/BigTen_CDS). Fetched by `scripts/get_forms.py`, read by `scripts/read_forms.py` |
 | [IPEDS](https://nces.ed.gov/ipeds/), National Center for Education Statistics, US Department of Education | name, town and position of each campus; prices of 2024-25; home states of first-years in fall 2024 | US government work | `scripts/get_schools.py`, `scripts/get_federal_numbers.py` |
 | [US Census Bureau](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/), population estimates | people in each metro area, July 2025, and the same added up from its counties, as a second reading. For `cities.csv` the 40 biggest areas of the 48 states | US government work; the Census Bureau asks to be [named as the source](https://www.census.gov/about/policies/citation.html) | `scripts/get_federal_numbers.py`, `scripts/get_cities.py` |
 | [US Census Bureau](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html), Gazetteer of places, 2026 | the name and the position of the first-named city of each of those 40 areas, in `cities.csv` | US government work; named as the source, as above | `scripts/get_cities.py` |
