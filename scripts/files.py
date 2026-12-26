@@ -1,10 +1,10 @@
 """Keep every file purposeful: in the right place, with a true header at the top.
 
-Version:          1.7.1 (12 edits)
+Version:          1.8.0 (13 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 02:46 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 02:35 CST by Marek Babala (names for .avif pictures, and a truer line for the stage)
+Last edited:      2026-12-25 18:21 CST by Marek Babala (homes for the crowds and for the tools of the page)
 Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 
 Purpose:  rules FILE-1, FILE-2, HDR-1 and HDR-2 in AGENTS.md. Every code file says why it exists, how
@@ -55,8 +55,10 @@ HOMES = {
     "apps/web/src/pages/": "One file for each page of the site.",
     "apps/web/src/engines/": "The two doors from the page to the Rust programs.",
     "apps/web/src/stage/": "The picture: cameras, light, the globe and the signs on it, the shelf and its towers.",
+    "apps/web/src/crowds/": "Who says no to whom: the 18 crowds on their map, their words and the way down among them.",
     "apps/web/src/styles/": "How the page looks.",
     "apps/web/src/": "What the page does: faders, scores and the match itself.",
+    "apps/web/tools/": "Programs that prepare something for the page and are run by hand, not by the build.",
     "apps/web/tests/": "Tests for the page: its words, its numbers, its towers, and a visit with a real browser.",
     "apps/web/": "The site's own settings: its packages, their exact versions, its build.",
     "docs/": "Why things are the way they are: the data, the engine, the standards.",

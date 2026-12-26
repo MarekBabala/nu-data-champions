@@ -1,18 +1,21 @@
 """Look at every table in data/: complete, traceable, and fair to both schools.
 
-Version:          1.4.0 (4 edits)
+Version:          1.5.0 (5 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 04:56 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 16:27 CST by Marek Babala (the two colors of each school)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+Last edited:      2026-12-25 17:14 CST by Marek Babala (knows admissions.csv and cities.csv, and each table by name)
+Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  rules SRC-1, SRC-3 and SRC-4 in AGENTS.md. A number without a source cannot be checked. A
           comma in a cell moves every number behind it one column to the right, where nobody sees it.
-          Numbers of two different years look just as good as numbers of the same year.
+          Numbers of two different years look just as good as numbers of the same year. A count of first-years
+          that is no whole number, or that is bigger than the one before it, looks fine to the eye. So does a town
+          that stands in the sea because a minus sign went missing.
 Inputs:   every .csv file in data/ and in data/readings/.
 Outputs:  one line per problem, and exit code 1 if there are any. It cannot tell whether a number is
-          right: for that it is read twice (rule SRC-2), and scripts/build_measures.py compares.
+          right: for that it is read twice (rule SRC-2), and scripts/build_measures.py and scripts/build_admissions.py
+          compare. A table that no check knows is a problem too.
 Run:      uv run scripts/check_data.py
 """
 
@@ -26,8 +29,14 @@ HEX = re.compile(r"#[0-9A-F]{6}")
 YEAR = re.compile(r"1[89][0-9]{2}|20[0-9]{2}")
 # A reading keeps what is printed at the source: a number, maybe with its sign, or the school year of a price.
 AS_PRINTED = re.compile(r"\$?[0-9]+(\.[0-9]+)?%?|20[0-9]{2}-20[0-9]{2}")
+WHOLE = re.compile(r"[1-9][0-9]*")  # a count of people: a whole number above zero
 WAYS = ("more", "less", "either")
 FADERS = 10  # and so ten measures
+# Columns that a table needs besides "source" and "url", which every table needs. The code below reads them by name.
+NEEDS = {
+    "admissions.csv": ("school", "applied", "admitted", "enrolled"),
+    "cities.csv": ("city", "state", "people", "lat", "lon"),
+}
 # The mainland of the USA, roughly. A minus sign that went missing puts Evanston into China.
 LATITUDE, LONGITUDE = (24, 50), (-125, -66)
 
@@ -39,6 +48,7 @@ def read(name: str, text: str) -> tuple[list[Row], list[str]]:
     head, *lines = text.splitlines() or [""]
     columns = head.split(",")
     found = [f'{name}: has no "{column}" column (rule SRC-1)' for column in ("source", "url") if column not in columns]
+    found += [f'{name}: has no "{column}" column' for column in NEEDS.get(name, ()) if column not in columns]
     rows = []
     for number, line in enumerate(lines, start=2):
         cells = line.split(",")
@@ -58,12 +68,54 @@ def twice(rows: list[Row], *columns: str) -> list[str]:
     return sorted({key for key in keys if keys.count(key) > 1})
 
 
+def inside_usa(row: Row, name: str) -> list[str]:
+    """A place with a latitude and a longitude has to lie on the mainland."""
+    found = []
+    for column, (least, most) in (("lat", LATITUDE), ("lon", LONGITUDE)):
+        if not NUMBER.fullmatch(row[column]) or not least < float(row[column]) < most:
+            found.append(f'{name} has the {column} "{row[column]}", which is not in the USA')
+    return found
+
+
 def schools(rows: list[Row]) -> list[str]:
     found = [f"{school} is there twice" for school in twice(rows, "school")]
     for row in rows:
-        for column, (least, most) in (("lat", LATITUDE), ("lon", LONGITUDE)):
-            if not NUMBER.fullmatch(row[column]) or not least < float(row[column]) < most:
-                found.append(f'{row["school"]} has the {column} "{row[column]}", which is not in the USA')
+        found += inside_usa(row, row["school"])
+    return found
+
+
+def cities(rows: list[Row]) -> list[str]:
+    """The big cities on the map: each one once, with the people who live there, and a place on the mainland."""
+    found = [f"{city} is there twice" for city in twice(rows, "city", "state")]
+    for row in rows:
+        name = f"{row['city']} {row['state']}"
+        if not WHOLE.fullmatch(row["people"]):
+            found.append(f'{name}: people should be a whole number above zero, not "{row["people"]}"')
+        found += inside_usa(row, name)
+    return found
+
+
+def admissions(rows: list[Row], known: set[str]) -> list[str]:
+    """One row for each school: first-years who applied, were admitted, enrolled. Each count is part of the last."""
+    found = [f"{school} is there twice" for school in twice(rows, "school")]
+    here = {row["school"] for row in rows}
+    found += [f"{school} has no row" for school in sorted(known - here)]
+    found += [f"{school} is not in schools.csv" for school in sorted(here - known)]
+    for row in rows:
+        counts = {what: row[what] for what in ("applied", "admitted", "enrolled")}
+        if wrong := [what for what, count in counts.items() if not WHOLE.fullmatch(count)]:
+            found += [
+                f'{row["school"]}: {what} should be a whole number above zero, not "{counts[what]}"' for what in wrong
+            ]
+            continue
+        if int(counts["admitted"]) > int(counts["applied"]):
+            found.append(
+                f"{row['school']}: more were admitted ({counts['admitted']}) than applied ({counts['applied']})"
+            )
+        if int(counts["enrolled"]) > int(counts["admitted"]):
+            found.append(
+                f"{row['school']}: more enrolled ({counts['enrolled']}) than were admitted ({counts['admitted']})"
+            )
     return found
 
 
@@ -153,10 +205,16 @@ def problems(tables: dict[str, str]) -> list[str]:
             wrong = rivalries(table, known)
         elif name == "school-colors.csv":
             wrong = colors(table, known)
+        elif name == "admissions.csv":
+            wrong = admissions(table, known)
+        elif name == "cities.csv":
+            wrong = cities(table)
         elif name.startswith("readings/"):
             wrong = readings(table, known)
-        else:
+        elif name == "ten-measures.csv":
             wrong = measures(table, known)
+        else:
+            wrong = ["no check knows this table. Teach scripts/check_data.py what a good one looks like"]
         found += [f"{name}: {what}" for what in wrong]
     return found
 

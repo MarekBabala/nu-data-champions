@@ -1,0 +1,657 @@
+/**
+ * How the crowds look: paper, gray people, and the colors of the schools.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-25 17:19 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:19 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: a map with 18 round crowds beside it needs a wide window. In a narrow one, a phone or a large text, the same
+ * crowds stand in rows, each with its town below its name, and there is no map.
+ *
+ * Inputs: the HTML of src/crowds/crowds.astro. src/crowds/crowds.js sets data-live once it draws the people, and puts the
+ * list over the map.
+ *
+ * Outputs: the look of the first part of the page.
+ *
+ * Run: loaded by src/crowds/crowds.astro
+ */
+.crowds {
+  --paper: #efeee9;
+  --quiet: #5b6265;
+
+  container: crowds / inline-size;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.asked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  align-items: end;
+  padding: 1.3rem var(--side) 0.9rem;
+
+  & h1 {
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  }
+
+  & p {
+    flex: 1 1 22rem;
+    max-width: 47rem;
+    font-size: 1.12rem;
+    line-height: 1.32;
+  }
+}
+
+.field {
+  /* So high is what stands above the map. */
+  --above: 6.6rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 1rem;
+
+  & > svg {
+    display: none;
+  }
+}
+
+.people {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.crowds svg {
+  overflow: visible;
+}
+
+.disc {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.4s;
+}
+
+/* Once the people are there they fill the circles themselves. */
+@media screen {
+  [data-live] .disc {
+    fill: none;
+  }
+}
+
+[data-act="0"] .disc:is(.selected, .came),
+[data-act="1"] .disc.came,
+[data-mixed] .disc:not(.applied) {
+  opacity: 0;
+}
+
+/* Before it is certain that this computer draws the people in time, and where it does not, no try is seen on the map. Nor
+ * is the sign that some browsers put on a picture whose graphics card is gone. */
+.crowds:not([data-live]) .field > .people {
+  display: none;
+}
+
+.count {
+  display: none;
+}
+
+[data-act="0"] .count.applied,
+[data-act="1"] .count.selected,
+[data-act="2"] .count.came {
+  display: inline;
+}
+
+/* The key to the colors, and the way through the story. The keys of the knockout have the same name. */
+.crowds .key {
+  --row: 2.5rem;
+
+  max-width: 24rem;
+  margin-block-end: 1.4rem;
+}
+
+/* A true crowd in small, with a line from each ring to its word. */
+.parts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+.sample {
+  height: min(calc(3 * var(--row)), 34cqi);
+  aspect-ratio: 104 / 120;
+
+  & .ring {
+    fill: none;
+    stroke-width: 1;
+  }
+
+  & .way {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.3;
+
+    &.halo {
+      stroke: var(--paper);
+      stroke-width: 3.4;
+    }
+  }
+
+  & .end {
+    fill: var(--ink);
+    stroke: var(--paper);
+    stroke-width: 1;
+  }
+}
+
+.under {
+  margin-block-start: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.whose {
+  font-weight: 700;
+}
+
+.legend {
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--ink);
+
+  & li + li {
+    border-block-start: 1px solid #c4c5bf;
+  }
+
+  & .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--row);
+    padding: 0.1rem 0.4rem 0.1rem 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: start;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    translate: none;
+  }
+
+  & button.row:hover {
+    background: #fff;
+
+    & .label {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  /* The moment that is on the map now. */
+  & button.row[aria-pressed="true"] {
+    background: #fff;
+    box-shadow: inset 4px 0 0 var(--ink);
+  }
+
+  & b {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+  align-items: center;
+  margin-block-start: 0.7rem;
+
+  & p {
+    flex: 1 1 7rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  /* Without a script nobody can press anything. Without people there is nobody to stand among. */
+  @media (scripting: none) {
+    display: none;
+  }
+
+  [data-people="off"] & p {
+    display: none;
+  }
+}
+
+/* Down among the people the name stands at the top already, and the crowds of the map cannot be pressed. */
+.down :is(.whose, .under, .ways p) {
+  display: none;
+}
+
+/* In rows. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.9rem, 1fr));
+  gap: 1rem 0.3rem;
+  align-items: end;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+
+  & .spot {
+    display: block;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    translate: none;
+  }
+
+  & button.spot {
+    border-radius: 50%;
+  }
+
+  & svg {
+    display: block;
+    width: 100%;
+  }
+
+  & .who {
+    display: block;
+    font-size: 0.86rem;
+    line-height: 1.25;
+
+    & :is(b, span) {
+      display: block;
+    }
+
+    & b {
+      font-size: 1.05rem;
+      font-stretch: 62%;
+      font-weight: 750;
+      word-spacing: 0.12em;
+    }
+
+    & .count {
+      display: none;
+      font-weight: 600;
+    }
+  }
+}
+
+[data-act="0"] .who .count.applied,
+[data-act="1"] .who .count.selected,
+[data-act="2"] .who .count.came {
+  display: block;
+}
+
+.below {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem var(--side) 1.6rem;
+}
+
+.told {
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.fine {
+  max-width: 62rem;
+  font-size: 0.9rem;
+  color: var(--quiet);
+}
+
+.onward {
+  font-size: 1.12rem;
+}
+
+.numbers {
+  padding: 0 var(--side) 1.8rem;
+
+  & summary {
+    width: fit-content;
+    padding-block: 0.4rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  & thead th {
+    vertical-align: bottom;
+  }
+}
+
+/* On the map. */
+@container crowds (width >= 1200px) {
+  .field {
+    display: block;
+    width: min(100%, max(1200px, (100svh - var(--above)) * 1.75));
+    aspect-ratio: 1400 / 800;
+    margin-inline: auto;
+    padding: 0;
+
+    & > svg {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      aspect-ratio: 1400 / 800;
+    }
+  }
+
+  .land {
+    font-size: 12.5px;
+    font-stretch: 85%;
+    fill: var(--quiet);
+
+    & path {
+      fill: none;
+      stroke: #c4c5bf;
+      stroke-width: 0.9;
+    }
+  }
+
+  .signs {
+    fill: var(--ink);
+
+    & line {
+      stroke: var(--ink);
+      stroke-width: 1.2;
+    }
+
+    & .town-name {
+      font-size: 13px;
+      font-stretch: 78%;
+      font-weight: 500;
+    }
+
+    & :is(.name, .count) {
+      text-anchor: middle;
+    }
+
+    & .name {
+      font-size: 18px;
+      font-stretch: 62%;
+      font-weight: 750;
+      word-spacing: 0.12em;
+    }
+
+    & .count {
+      font-size: 14px;
+      font-stretch: 85%;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  /* The list lies over the map: what is heard and pressed is at the place of what is seen. Without a script it is only
+   * heard. */
+  .list {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 1400 / 800;
+    clip-path: inset(50%);
+    pointer-events: none;
+
+    [data-ready] & {
+      clip-path: none;
+    }
+
+    & li {
+      position: absolute;
+      aspect-ratio: 1;
+      pointer-events: auto;
+      translate: -50% -50%;
+    }
+
+    & :is(.who, .spot svg) {
+      display: none;
+    }
+
+    & .spot {
+      height: 100%;
+    }
+
+    & button.spot:hover {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Its corner is kept free by tools/place-crowds.js. It is the only thing in the flow, so whoever sets the letters larger
+   * makes the map higher, and nothing below is covered. The upper margin is a share of the width, like the map. */
+  .field::before {
+    display: table;
+    content: "";
+  }
+
+  .crowds .key {
+    position: relative;
+    width: 24%;
+    max-width: none;
+    margin: 38.9% 0 0 max(1rem, 1.6%);
+
+    & .row {
+      font-size: 0.97rem;
+      font-stretch: 90%;
+    }
+  }
+
+  .below {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 2.5rem;
+  }
+
+  .fine {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* On the smallest map the words of the key have to share a narrow line with their numbers. */
+@container crowds (1200px <= width < 1350px) {
+  .field .key .row {
+    padding-inline: 0.45rem 0.3rem;
+    font-size: 0.92rem;
+    font-stretch: 84%;
+  }
+}
+
+/* A low window, like that of a laptop with all the bars of its browser: the key has to be in sight at once. */
+@media (width >= 1200px) and (height < 840px) {
+  .asked {
+    flex-wrap: nowrap;
+    gap: 2rem;
+    align-items: center;
+    padding-block: 0.6rem 0.3rem;
+
+    & h1 {
+      flex: none;
+      font-size: 2.4rem;
+    }
+
+    & p {
+      flex: 1 1 auto;
+      max-width: 44rem;
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+  }
+
+  .field {
+    --above: 3.7rem;
+  }
+
+  .field .key {
+    --row: 1.8rem;
+
+    & .ways {
+      margin-block-start: 0.4rem;
+    }
+  }
+}
+
+/* Down among the people. */
+.down {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  transition: background-color 0.6s;
+
+  &[data-covers] {
+    background: #efeee9;
+  }
+
+  &::backdrop {
+    background: none;
+  }
+
+  & .people {
+    position: absolute;
+  }
+
+  & :is(header, .up, .key) {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+
+  &[data-there] :is(header, .up, .key) {
+    opacity: 1;
+  }
+
+  /* The people may stand as high as they like: behind the words there is always paper. */
+  & header {
+    inset: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 2rem;
+    align-items: baseline;
+    padding: 1.3rem calc(var(--side) + 11rem) 0.6rem var(--side);
+    background: #efeee9;
+
+    & h2 {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    }
+
+    & p {
+      max-width: 44rem;
+      font-size: 1.12rem;
+    }
+  }
+
+  & .up {
+    inset: 1.5rem var(--side) auto auto;
+  }
+
+  & .key {
+    inset: auto auto 1.4rem var(--side);
+    width: 21rem;
+    max-width: calc(100% - 2 * var(--side));
+    margin: 0;
+    padding: 0.8rem;
+    background: #efeee9;
+  }
+}
+
+@media (width < 48rem) {
+  .asked,
+  .below {
+    padding-inline: 1rem;
+  }
+
+  .down {
+    --side: 1rem;
+
+    & header {
+      padding: 4.2rem var(--side) 0.6rem;
+    }
+
+    & .up {
+      inset: 1rem auto auto 1rem;
+    }
+  }
+}
+
+/* Hardly any height, for example with everything four times as large: then the words stand below each other. */
+@media (height < 27rem) {
+  .down {
+    overflow-y: auto;
+
+    & .people {
+      position: fixed;
+    }
+
+    & :is(header, .up, .key) {
+      position: relative;
+      inset: auto;
+    }
+
+    & header {
+      padding: 0.6rem var(--side);
+    }
+
+    & .up {
+      margin: 0.4rem var(--side);
+    }
+
+    & .key {
+      margin: 0.4rem var(--side) 0.8rem;
+    }
+  }
+}
+
+/* While somebody is down there, the page behind it stays where it is. */
+html:has(.down[open]) {
+  overflow: hidden;
+  background: #efeee9;
+}
+
+/* On paper the plain circles are sharper than any picture of the people. */
+@media print {
+  .field > .people,
+  .ways {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .down,
+  .down :is(header, .up, .key) {
+    transition: none;
+  }
+}
+
+/* Somebody has chosen their own colors, black paper perhaps. The circles keep theirs, or they would all be one. But what
+ * is written on the map, and the lines to the towns, are drawings to a browser, and it would leave them dark. */
+@media (forced-colors: active) {
+  .crowds :is(.disc, .sample *) {
+    forced-color-adjust: none;
+  }
+
+  .crowds :is(.land, .signs) {
+    fill: CanvasText;
+  }
+
+  .crowds .signs line {
+    stroke: CanvasText;
+  }
+}

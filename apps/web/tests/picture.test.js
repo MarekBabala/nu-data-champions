@@ -1,19 +1,19 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.4.1 (8 edits)
+ * - Version: 1.5.0 (9 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:59 CST by Marek Babala (two photos may differ by one step, which nobody sees)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:59 CST by Marek Babala (weigh the first view at the top and all the way down)
+ * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
  * WEB-4, WEB-5 and WEB-6).
  *
  * Inputs: the built site in dist/, through tests/browser.js.
  *
- * Outputs: passed or failed, and how many megabytes a first visit takes.
+ * Outputs: passed or failed, and how many megabytes a first visit takes: at the top, and all the way to the match.
  *
  * Run: `bun run build && bun test picture`, in apps/web
  */
@@ -31,6 +31,7 @@ import {
   score,
   serve,
   steady,
+  toMatch,
   tooFaint,
   turn,
   turnToPicture,
@@ -70,6 +71,16 @@ const towers = (page) => photo(page, '#view');
  */
 const apart = (one, other) =>
   one.length === other.length ? one.reduce((most, color, i) => Math.max(most, Math.abs(color - other[i])), 0) : 255;
+
+/** How many bytes a visitor has loaded, as the visitor has them: pictures and fonts as they are, the rest packed. */
+async function weigh(loaded) {
+  let bytes = 0;
+  for (const url of new Set(loaded)) {
+    const content = await (await fetch(url)).bytes();
+    bytes += PACKED.test(url) ? content.length : Bun.gzipSync(content).length;
+  }
+  return bytes;
+}
 
 /** Sets a fader, and tells the page about it. */
 const setFader = (page, band, value) =>
@@ -149,7 +160,7 @@ describe.skipIf(!chrome)('the picture', () => {
       while ((await button(page)) === SKIP) await turn(page, 0.5);
       expect(loaded.filter((url) => url.includes('tumbler'))).not.toEqual([]);
 
-      await page.evaluate(() => scrollTo(0, 0));
+      await toMatch(page);
       await page.getByRole('button', { name: 'Know my teachers' }).click();
       await turn(page, 2);
       expect([await button(page), (await below()) > 50]).toEqual([PLAY, true]);
@@ -436,20 +447,51 @@ describe.skipIf(!chrome)('the picture', () => {
   );
 
   test.concurrent(
-    'a first visit loads everything from our own address, and less than 3 MB',
+    'a first visit that goes all the way to the match loads everything from our own address, and less than 3 MB',
     async () => {
       const { context, page, problems, loaded } = await open(PHONE);
       await turnToPicture(page);
       while (!loaded.some((url) => url.includes('tumbler_bg'))) await turn(page, 0.1);
       expect(problems).toEqual([]);
       expect(loaded.filter((url) => !url.startsWith(site.url.href))).toEqual([]);
-      let bytes = 0;
-      for (const url of new Set(loaded)) {
-        const content = await (await fetch(url)).bytes();
-        bytes += PACKED.test(url) ? content.length : Bun.gzipSync(content).length;
-      }
+      const bytes = await weigh(loaded);
       console.log(`        a first visit, with the physics: ${(bytes / 1e6).toFixed(2)} MB in ${loaded.length} files`);
       expect(bytes).toBeLessThan(3e6);
+      await context.close();
+    },
+    LIMIT,
+  );
+
+  // What nobody has come to, nobody has to load: the first view is the crowds, and the 3D picture belongs to the match.
+  test.concurrent.each([
+    ['laptop', [1440, 900]],
+    ['phone', [390, 844]],
+  ])(
+    '%s: the first view at the top loads neither the stage nor the pictures of the Earth, until somebody comes near the match',
+    async (_, size) => {
+      const { context, page, problems, loaded } = await open({ size, from: 'top' });
+      await page.waitForSelector('#crowds[data-people]');
+      await page.waitForSelector('[data-preset]:enabled'); // The faders work. All that is left to wait for is the picture.
+      await page.waitForTimeout(1500);
+      const later = (url) => /\/stage\.|\/earth\/|tumbler/.test(url);
+      expect(loaded.filter(later)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.dataset.picture)).toBeUndefined();
+      expect(problems).toEqual([]);
+      expect(loaded.filter((url) => !url.startsWith(site.url.href))).toEqual([]);
+      const first = await weigh(loaded);
+      console.log(
+        `        the first view at the top, ${size[0]} wide: ${(first / 1e6).toFixed(2)} MB in ${loaded.length} files`,
+      );
+      expect(first).toBeLessThan(3e6);
+
+      await toMatch(page);
+      await picture(page);
+      expect(await page.evaluate(() => document.documentElement.dataset.picture)).toBe('on');
+      for (const name of ['/stage.', '/earth/day-america.avif', '/earth/day-world.avif', '/earth/state-lines.json'])
+        expect([name, loaded.some((url) => url.includes(name))]).toEqual([name, true]);
+      // The physics waits for the first match.
+      expect(loaded.filter((url) => url.includes('tumbler'))).toEqual([]);
+      expect(problems).toEqual([]);
       await context.close();
     },
     LIMIT,

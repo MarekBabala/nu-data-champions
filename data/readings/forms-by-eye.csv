@@ -779,3 +779,163 @@ Wisconsin,g1.year,2024-2025,Common Data Set 2023-2024,page 47,https://data.wisc.
 Wisconsin,g1.tuition,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,All of the G1 table is blank; public and private.
 Wisconsin,g1.fees,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Blank.
 Wisconsin,g1.food-and-housing,,Common Data Set 2023-2024,page 48,https://data.wisc.edu/common-data-set-and-rankings/,reader-6,Blank.
+Illinois,c1.enrolled.full-time.men,4659,Common Data Set 2025-2026,sheet CDS-C; row 26 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,values in this block do not match labels: part-time men prints 4540; males enrolled line prints 4662; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.full-time.women,2,Common Data Set 2025-2026,sheet CDS-C; row 28 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,as printed; females enrolled line prints 4543; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.full-time.unknown,3,Common Data Set 2025-2026,sheet CDS-C; row 30 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,label says unknown sex; unknown sex enrolled line prints 2; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.part-time.men,4540,Common Data Set 2025-2026,sheet CDS-C; row 27 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,as printed; looks out of line with 4662 males enrolled; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.part-time.women,3,Common Data Set 2025-2026,sheet CDS-C; row 29 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,as printed; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 31 col E,https://dair.illinois.edu/access-data/common-data-set/,reader-13,label says unknown sex; this block prints its six numbers beside the wrong labels; kept as printed
+Illinois,c1.enrolled.total,9207,Common Data Set 2025-2026,sheet CDS-C; row 39 col I,https://dair.illinois.edu/access-data/common-data-set/,reader-13,residency table total enrolled; typed value; by sex lines 4662 4543 2 add to 9207
+Indiana,c1.enrolled.full-time.men,5015,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,
+Indiana,c1.enrolled.full-time.women,5081,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,
+Indiana,c1.enrolled.full-time.unknown,1,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,label says unknown sex
+Indiana,c1.enrolled.part-time.men,15,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,
+Indiana,c1.enrolled.part-time.women,15,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,
+Indiana,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,html C1 table enrollees by status,https://iuapps.iu.edu/cds/,reader-13,label says unknown sex
+Indiana,c1.enrolled.total,10127,Common Data Set 2025-2026,html C1 residency table row enrolled; Total column,https://iuapps.iu.edu/cds/,reader-13,first-time first-year (degree-seeking) enrolled
+Iowa,c1.enrolled.full-time.men,2177,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,
+Iowa,c1.enrolled.full-time.women,3334,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,
+Iowa,c1.enrolled.full-time.unknown,35,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,label says unknown sex
+Iowa,c1.enrolled.part-time.men,9,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,
+Iowa,c1.enrolled.part-time.women,6,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,
+Iowa,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,label says unknown sex
+Iowa,c1.enrolled.total,5561,Common Data Set 2025-2026,page 13,https://provost.uiowa.edu/data-and-reports/common-data-set,reader-13,residency table row who enrolled; Total column
+Maryland,c1.enrolled.full-time.men,3151,Common Data Set 2025-2026,sheet CDS-C; row 26 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,
+Maryland,c1.enrolled.full-time.women,3388,Common Data Set 2025-2026,sheet CDS-C; row 28 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,
+Maryland,c1.enrolled.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 30 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,label says unknown sex
+Maryland,c1.enrolled.part-time.men,12,Common Data Set 2025-2026,sheet CDS-C; row 27 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,
+Maryland,c1.enrolled.part-time.women,8,Common Data Set 2025-2026,sheet CDS-C; row 29 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,
+Maryland,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 31 col E,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,label says unknown sex
+Maryland,c1.enrolled.total,6559,Common Data Set 2025-2026,sheet CDS-C; row 39 col I,https://irpa.umd.edu/InstitutionalData/cds.html,reader-13,residency table total enrolled
+Michigan,c1.enrolled.full-time.men,3487,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,
+Michigan,c1.enrolled.full-time.women,4660,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,
+Michigan,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,field is blank (shaded); label says unknown sex
+Michigan,c1.enrolled.part-time.men,12,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,
+Michigan,c1.enrolled.part-time.women,19,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,
+Michigan,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,field is blank (shaded); label says unknown sex
+Michigan,c1.enrolled.total,8178,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-13,residency table row who enrolled; only the Total column is filled
+Michigan State,c1.enrolled.full-time.men,4350,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,
+Michigan State,c1.enrolled.full-time.women,4929,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,
+Michigan State,c1.enrolled.full-time.unknown,4,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,label says unknown sex
+Michigan State,c1.enrolled.part-time.men,43,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,
+Michigan State,c1.enrolled.part-time.women,29,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,
+Michigan State,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds,reader-13,label says unknown sex
+Michigan State,c1.enrolled.total,9355,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds,reader-13,residency table row enrolled; Total column
+UCLA,c1.enrolled.full-time.men,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank
+UCLA,c1.enrolled.full-time.women,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank
+UCLA,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank; label says unknown sex
+UCLA,c1.enrolled.part-time.men,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank
+UCLA,c1.enrolled.part-time.women,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank
+UCLA,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,by status table is entirely blank; label says unknown sex
+UCLA,c1.enrolled.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,residency table Total column prints 0 while all its other cells are blank; the enrollees by sex lines on page 13 print 2547 3652 354
+UCLA,c1.enrolled.men,2547,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+UCLA,c1.enrolled.women,3652,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+UCLA,c1.enrolled.unknown,354,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-13,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+Minnesota,c1.enrolled.full-time.men,3278,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,
+Minnesota,c1.enrolled.full-time.women,3803,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,
+Minnesota,c1.enrolled.full-time.unknown,43,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,printed as unknown sex
+Minnesota,c1.enrolled.part-time.men,24,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,
+Minnesota,c1.enrolled.part-time.women,30,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,
+Minnesota,c1.enrolled.part-time.unknown,2,Common Data Set 2025-2026,page 10; enrollees by status table,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,printed as unknown sex
+Minnesota,c1.enrolled.total,7180,Common Data Set 2025-2026,page 11; residency table row enrolled; column TOTAL,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set,reader-14,in-state 4752 out-of-state 1937 international 491 unknown 0
+Nebraska,c1.enrolled.full-time.men,2250,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,
+Nebraska,c1.enrolled.full-time.women,2461,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,
+Nebraska,c1.enrolled.full-time.unknown,5,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,printed as unknown sex
+Nebraska,c1.enrolled.part-time.men,6,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,
+Nebraska,c1.enrolled.part-time.women,12,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,
+Nebraska,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,HTML file; C1 enrollees by status table,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,printed as unknown sex
+Nebraska,c1.enrolled.total,4734,Common Data Set 2025-2026,HTML file; residency table row enrolled; column TOTAL,https://iea.unl.edu/common-data-set-2025-2026/,reader-14,in-state 3541 out-of-state 1129 international 64 unknown 0
+Northwestern,c1.enrolled.full-time.men,1000,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,printed as 1_000
+Northwestern,c1.enrolled.full-time.women,1139,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,printed as 1_139
+Northwestern,c1.enrolled.full-time.unknown,0,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,printed as unknown sex; 0 printed
+Northwestern,c1.enrolled.part-time.men,0,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,0 printed
+Northwestern,c1.enrolled.part-time.women,0,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,0 printed
+Northwestern,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 16; enrollees by status table,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,printed as unknown sex; 0 printed
+Northwestern,c1.enrolled.total,,Common Data Set 2025-2026,page 16; residency table row enrolled,https://enrollment.northwestern.edu/data/common-data-set.html,reader-14,residency table is empty and no total is printed; page 15 enrollee table also has no total
+Ohio State,c1.enrolled.full-time.men,3859,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,
+Ohio State,c1.enrolled.full-time.women,4365,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,
+Ohio State,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,blank field; label unknown sex
+Ohio State,c1.enrolled.part-time.men,13,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,
+Ohio State,c1.enrolled.part-time.women,11,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,
+Ohio State,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 13; enrollees by status table,https://irp.osu.edu/institutional-data-and-reports,reader-14,blank field; label unknown sex
+Ohio State,c1.enrolled.total,8248,Common Data Set 2025-2026,page 14; residency table row enrolled; column TOTAL,https://irp.osu.edu/institutional-data-and-reports,reader-14,in-state 5609 out-of-state 2101 international 538 unknown blank
+Oregon,c1.enrolled.full-time.men,2122,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,
+Oregon,c1.enrolled.full-time.women,2831,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,
+Oregon,c1.enrolled.full-time.unknown,19,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,printed as unknown sex
+Oregon,c1.enrolled.part-time.men,10,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,
+Oregon,c1.enrolled.part-time.women,27,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,
+Oregon,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 13; enrollees by status table,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,printed as unknown sex; 0 printed
+Oregon,c1.enrolled.total,5009,Common Data Set 2025-2026,page 14; residency table row enrolled; column TOTAL,https://data.uoregon.edu/uo-overview/common-data-set,reader-14,in-state 2645 out-of-state 2306 international 58 unknown 0
+Penn State,c1.enrolled.full-time.men,4440,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as males
+Penn State,c1.enrolled.full-time.women,4680,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as females
+Penn State,c1.enrolled.full-time.unknown,1,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as unknown sex
+Penn State,c1.enrolled.part-time.men,16,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as males
+Penn State,c1.enrolled.part-time.women,11,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as females
+Penn State,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 10; enrollees by status table,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,printed as unknown sex; 0 printed
+Penn State,c1.enrolled.total,9148,Common Data Set 2025-2026,page 10; residency table row enrolled; column Total,https://opair.psu.edu/institutional-research/projects/cds/,reader-14,in-state 4674 out-of-state 3768 international 706 unknown blank
+Purdue,c1.enrolled.full-time.men,5674,Common Data Set 2025-2026,sheet CDS-C; cell E30,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,printed as males
+Purdue,c1.enrolled.full-time.women,3833,Common Data Set 2025-2026,sheet CDS-C; cell E32,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,printed as females
+Purdue,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 34,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,blank field; label unknown sex
+Purdue,c1.enrolled.part-time.men,34,Common Data Set 2025-2026,sheet CDS-C; cell E31,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,printed as males
+Purdue,c1.enrolled.part-time.women,115,Common Data Set 2025-2026,sheet CDS-C; cell E33,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,printed as females
+Purdue,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 35,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,blank field; label unknown sex
+Purdue,c1.enrolled.total,9656,Common Data Set 2025-2026,sheet CDS-C; cell I43,https://www.purdue.edu/idata/products-services/common-data-set/,reader-14,cell holds a formula SUM of E30 to E35 with stored result 9656; in-state 4303 out-of-state 4827 international 526 are typed numbers
+Rutgers,c1.enrolled.full-time.men,4001,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,form header says Rutgers University - New Brunswick
+Rutgers,c1.enrolled.full-time.women,4167,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,
+Rutgers,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,blank field; label unknown sex
+Rutgers,c1.enrolled.part-time.men,4,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,
+Rutgers,c1.enrolled.part-time.women,6,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,
+Rutgers,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 12; enrollees by status table,https://irds.rutgers.edu/CDS_page.html,reader-14,blank field; label unknown sex
+Rutgers,c1.enrolled.total,8178,Common Data Set 2025-2026,page 13; residency table row enrolled; column TOTAL,https://irds.rutgers.edu/CDS_page.html,reader-14,in-state 5995 out-of-state 1251 international 932 unknown blank
+Rutgers,c1.enrolled.full-time.men,4001,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,
+Rutgers,c1.enrolled.full-time.women,4167,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,
+Rutgers,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,blank field
+Rutgers,c1.enrolled.part-time.men,4,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,
+Rutgers,c1.enrolled.part-time.women,6,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,
+Rutgers,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html,reader-15,blank field
+Rutgers,c1.enrolled.total,8178,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html,reader-15,residency table total row enrolled; the gender enrollee table (page 12) prints men 4005 and women 4173 and a blank unknown line
+UCLA,c1.enrolled.full-time.men,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank
+UCLA,c1.enrolled.full-time.women,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank
+UCLA,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank; the gender enrollee table prints unknown sex 354 without full or part time split
+UCLA,c1.enrolled.part-time.men,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank; the gender enrollee table prints men 2547 without full or part time split
+UCLA,c1.enrolled.part-time.women,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank; the gender enrollee table prints women 3652 without full or part time split
+UCLA,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,enrollees by status table is entirely blank
+UCLA,c1.enrolled.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,residency table prints 0 in the Total column for enrolled and also for applied and admitted while all residency cells are blank; so the 0 is printed but does not match the gender enrollees 2547+3652+354=6553
+UCLA,c1.enrolled.men,2547,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+UCLA,c1.enrolled.women,3652,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+UCLA,c1.enrolled.unknown,354,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile,reader-15,line by sex of the table of enrollees; found by the reader and named in its notes on the by status rows
+USC,c1.enrolled.full-time.men,1745,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,page header says Common Data Set 2024-2025 but cover and file name say 2025-2026 and tables say Fall 2025
+USC,c1.enrolled.full-time.women,2011,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,page header says Common Data Set 2024-2025 but cover and file name say 2025-2026 and tables say Fall 2025
+USC,c1.enrolled.full-time.unknown,0,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,printed 0; the gender enrollee table prints unknown sex 1
+USC,c1.enrolled.part-time.men,1,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,full-time men 1745 plus part-time men 1 is 1746 but the gender enrollee table prints men 1745
+USC,c1.enrolled.part-time.women,2,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,
+USC,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,printed 0
+USC,c1.enrolled.total,3759,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/,reader-15,residency table total row enrolled; in-state 1701 out-of-state 1198 international 860 unknown 0; gender enrollee table prints 1745 and 2013 and 1
+Washington,c1.enrolled.full-time.men,3242,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,
+Washington,c1.enrolled.full-time.women,3816,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,
+Washington,c1.enrolled.full-time.unknown,13,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,line says unknown sex
+Washington,c1.enrolled.part-time.men,25,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,
+Washington,c1.enrolled.part-time.women,33,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,
+Washington,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,printed 0
+Washington,c1.enrolled.total,7129,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set,reader-15,residency table total row enrolled; the gender enrollee table prints 3267 and 3849 and 13
+Wisconsin,c1.enrolled.full-time.men,3515,Common Data Set 2025-2026,sheet CDS-C; cell E26,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,
+Wisconsin,c1.enrolled.full-time.women,4956,Common Data Set 2025-2026,sheet CDS-C; cell E28,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,
+Wisconsin,c1.enrolled.full-time.unknown,0,Common Data Set 2025-2026,sheet CDS-C; cell E30,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,printed 0; line says unknown sex
+Wisconsin,c1.enrolled.part-time.men,9,Common Data Set 2025-2026,sheet CDS-C; cell E27,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,
+Wisconsin,c1.enrolled.part-time.women,15,Common Data Set 2025-2026,sheet CDS-C; cell E29,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,
+Wisconsin,c1.enrolled.part-time.unknown,0,Common Data Set 2025-2026,sheet CDS-C; cell E31,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,printed 0
+Wisconsin,c1.enrolled.total,8495,Common Data Set 2025-2026,sheet CDS-C; cell I39,https://data.wisc.edu/common-data-set-and-rankings/,reader-15,residency table total row enrolled; the cell holds the formula SUM(E26:E31) with stored result 8495; the gender enrollee cells E21 E22 E23 hold 3524 and 4971 and 0
+Michigan,c1.enrolled.full-time.men,3487,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,printed as 3_487
+Michigan,c1.enrolled.full-time.women,4660,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,printed as 4_660
+Michigan,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,blank field
+Michigan,c1.enrolled.part-time.men,12,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,
+Michigan,c1.enrolled.part-time.women,19,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,
+Michigan,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,blank field
+Michigan,c1.enrolled.total,8178,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/,reader-15,printed as 8_178 in the Total column of the residency table; residency cells in-state out-of-state international unknown are blank; the gender enrollee table prints 3_499 and 4_679 and a blank unknown line
+Ohio State,c1.enrolled.full-time.men,3859,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,
+Ohio State,c1.enrolled.full-time.women,4365,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,
+Ohio State,c1.enrolled.full-time.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,blank field
+Ohio State,c1.enrolled.part-time.men,13,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,
+Ohio State,c1.enrolled.part-time.women,11,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,
+Ohio State,c1.enrolled.part-time.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports,reader-15,blank field
+Ohio State,c1.enrolled.total,8248,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports,reader-15,residency table total row enrolled; the gender enrollee table prints men 3872 and women 4376 and a blank unknown line; residency unknown cell blank

@@ -2,15 +2,15 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 03:54 CST (the knockout of all 18)
+> **Document Edited:** 2026-12-25 18:46 CST (the page opens with the crowds)
 
 **The best Big Ten school depends on who’s asking.**
 
 **See it here: <https://marekbabala.github.io/nu-data-champions/>**
 
-Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities and hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
+Every year, universities answer the same long questionnaire about themselves, the Common Data Set: who applied, who got in, what it costs, how big the classes are, who finishes. This project takes the newest answers of the 18 Big Ten universities. It opens with two decisions that they show. For fall 2025 the universities together said yes to 43 of every 100 first-year applications, and then the students said yes to 23 of every 100 offers. 18 round crowds on a map tell it, with one figure for every application. (An application is not a person: one student applies to several schools.) Then it hands you ten faders, like the ones on a 1990s stereo. Say what matters to you, and the schools play it out.
 
-It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. And all 18 play a knockout with the same faders: draw the lots anew, and see whether that changes the champion. [All the numbers](docs/THE-NUMBERS.md) stand on one page.
+It is an entry for the [Northwestern Data Viz Championship](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html), due 15 January 2027, and it is still growing. Below the crowds, any two of the 18 universities can play a match, with ten faders, falling towers and a globe that shows where the two schools are. And all 18 play a knockout with the same faders: draw the lots anew, and see whether that changes the champion. The [ten numbers behind the faders](docs/THE-NUMBERS.md) stand on one page, and the three counts of each crowd in [one table](data/admissions.csv).
 
 ## Run it yourself
 
@@ -56,10 +56,11 @@ Then read the referee: [lib.rs](crates/referee/src/lib.rs) explains the game in 
 |---|---|
 | **Python** in `scripts/` | gathers and checks the numbers, before anyone visits |
 | **Astro** in `apps/web/` | turns them into plain web pages |
+| **JavaScript and WebGL 2** in `apps/web/src/crowds/` | draws the crowds at the top of the page: one figure for every application, 1.3 million in all |
 | **Rust** in `crates/referee/` | decides every winner, live, on the visitor's own computer |
 | **Rust** in `crates/tumbler/` | makes the losing tower fall, and never learns whose tower it is |
 
-There is no server. The page brings all the numbers along, and Rust, built as WebAssembly, does the rest in the browser. Why these tools and not a game engine: [docs/ENGINE.md](docs/ENGINE.md).
+There is no server. The page brings all the numbers along, and Rust, built as WebAssembly, does the rest in the browser. Why these tools and not a game engine, how the crowds are drawn, and why that is not done with three.js: [docs/ENGINE.md](docs/ENGINE.md).
 
 ## Where things are
 
@@ -100,7 +101,7 @@ Did you find a wrong number, or something that does not work for you? Please [op
 - **Colby Witherup Wood**: found and collected the 335 Common Data Set files, in [nuitrcs/GenAICoP](https://github.com/nuitrcs/GenAICoP).
 - **The 18 universities**, which publish these answers every year, and the **[Internet Archive](https://web.archive.org)**, which kept 81 files that the schools no longer show.
 - **NASA**: "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)." The picture on the globe is [Blue Marble](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/) by NASA Earth Observatory, made by Reto Stöckli. The numbers for winter sunshine come from NASA POWER.
-- **Two more US agencies**: the Census Bureau for city sizes and for the lines of the states on the globe, and the Department of Education (IPEDS) for prices and home states.
+- **Two more US agencies**: the Census Bureau for city sizes, for the big cities that the map names, and for the lines of the states, and the Department of Education (IPEDS) for prices and home states.
 - **Open-source software**: [Astro](https://astro.build), [three.js](https://threejs.org), [Rapier](https://rapier.rs) and [wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen), and the typeface [Archivo](https://github.com/Omnibus-Type/Archivo). The licences of everything inside the site are in [third-party-notices.txt](apps/web/public/third-party-notices.txt). For reading the forms: PDFium through [pypdfium2](https://github.com/pypdfium2-team/pypdfium2), [openpyxl](https://openpyxl.readthedocs.io) and [Tesseract](https://github.com/tesseract-ocr/tesseract). For the pictures of the Earth: [Pillow](https://python-pillow.github.io). For testing: [Playwright](https://playwright.dev) and [axe-core](https://github.com/dequelabs/axe-core).
 - **AI help**: Claude, an AI agent by Anthropic, wrote most of the code and text under Marek's direction. The header of each file says which model.
 

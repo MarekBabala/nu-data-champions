@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:53 CST
 >
-> **Document Edited:** 2026-12-25 03:54 CST (Rust 1.101.0, and the command that counts how often luck decides)
+> **Document Edited:** 2026-12-25 18:46 CST (the page opens with the crowds)
 
 This is the only instruction file in the project. Claude Code, Codex, GitHub Copilot and Google Antigravity read it by themselves. Give it to any other tool, such as ChatGPT in a browser, before it starts.
 
@@ -20,7 +20,7 @@ For a fact (a command, a version, a path), the code is right. If this file says 
 
 ## What we are building
 
-An entry for the Northwestern Data Viz Championship, faculty and staff category, due **15 January 2027** ([the contest](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html); its rules and how entries are judged: `private/CONTEST-INFO.md`). A visitor says what matters to them on ten faders, like those on a 1990s stereo. The 18 Big Ten universities then play it out in a knockout bracket, below a globe that shows where they are, with the numbers the universities published themselves.
+An entry for the Northwestern Data Viz Championship, faculty and staff category, due **15 January 2027** ([the contest](https://www.northwestern.edu/provost/about/ir/love-data/nu-data-viz-champ.html); its rules and how entries are judged: `private/CONTEST-INFO.md`). The page opens with “Who says no to whom?”: 18 round crowds on a map, one figure for every application. For fall 2025 the universities said yes to 43 of every 100 first-year applications, and then the students said yes to 23 of every 100 offers. Then a visitor says what matters to them on ten faders, like those on a 1990s stereo. The 18 Big Ten universities play it out in a knockout bracket, below a globe that shows where they are, with the numbers the universities published themselves.
 
 The one message: **there is no best Big Ten school, only the best one for what you value.**
 
@@ -69,11 +69,14 @@ uv run scripts/write_notices.py         # after a library changed: the licences 
 uv run scripts/get_forms.py             # fetch the universities' forms for 2025-26, to read our numbers again
 uv run scripts/files.py table           # rewrite docs/FILES.md, the list of all files
 uv run scripts/build_measures.py        # compare the readings in data/readings/ and make the table of ten measures
+uv run scripts/build_admissions.py      # the same for who applied, was admitted and enrolled: data/admissions.csv
+uv run scripts/get_cities.py            # the 40 biggest metro areas, for the names on the map (needs the internet)
 uv run scripts/files.py edit FILE --raise minor --why "what changed" --with "YOUR MODEL (LLM version ITS-EXACT-ID)"
 
 scripts/build-wasm.sh                   # Rust to WebAssembly: before the first run, and after every change in crates/
 cd apps/web && bun install --frozen-lockfile && bun run dev      # the site; it prints the address
 cd apps/web && bun run build && bun run test                     # visits the page, leaves pictures in screenshots/
+cd apps/web && bun run place                                     # finds the places of the crowds on the map, about a minute
 cd apps/web && bunx playwright-core install firefox webkit       # only after a yes: then the tests visit these two as well
 
 cargo run -p referee --example one_match     # a real match in the terminal, no browser
@@ -90,6 +93,7 @@ cargo run -p tumbler --example knock_over    # a tower falling, in numbers
 | Librarian | Python | `scripts/` | the schools' files; NASA, USGS and Census data | checked tables in `data/`, pictures | before anyone visits |
 | Page | Astro, plain JavaScript, CSS | `apps/web/` | the tables in `data/` | the site: all words, faders and tables, as real HTML | built once |
 | Referee | Rust | `crates/referee/` | the numbers and the ten faders | every winner, score and tipping point | live, in the browser |
+| Crowds | JavaScript, raw WebGL2 | `apps/web/src/crowds/` | the three counts of each school, and the places that `apps/web/tools/place-crowds.js` found | the map at the top, one figure for every application | live, in the browser |
 | Stage | JavaScript, three.js | `apps/web/src/stage/` | results and 3D pieces | the picture | live, in the browser |
 | Tumbler | Rust | `crates/tumbler/` | blocks and pushes, never a school or its numbers | how the blocks fall | live, loaded when a match starts |
 
@@ -125,6 +129,10 @@ Python never runs in the browser. The page never calculates a winner. The tumble
 - A tab that nobody looks at draws no pictures, but its timers run on. So the story of a match waits by the picture's own clock (`apps/web/src/stage/clock.js`), never by `setTimeout`.
 - A phone's browser moves a fader as soon as a finger lands on it, before it knows that the finger only wants to scroll. So only the knob takes the finger (`apps/web/src/styles/page.css`), a tap beside it brings the knob there, and a fader goes back when the page scrolls (both in `apps/web/src/main.js`).
 - In a shader, a root or a power of a number below zero is undefined: fine on one computer, black dots on the next. Keep it at zero or above first.
+- The crowds draw 1.3 million figures from the number of the point alone: `gl_VertexID` in `apps/web/src/crowds/people.js` gives each application its place and its look. There is no buffer, so do not add one.
+- On the map the land, the canvas and the words lie on top of each other, and the order in the HTML is the order of the layers. A canvas that comes after the words lies on top of them.
+- The places of the crowds fit the counts and the towns. After `admissions.csv`, `schools.csv` or `cities.csv` changed, run `bun run place`, or `scripts/check.sh web` stops.
+- The 3D stage is loaded only when `.arena` comes within a tenth of the window (`near()` in `apps/web/src/main.js`). A test of the globe or the towers scrolls there first.
 - Another project may already use port 4321. Read the address the server prints before you look at the page.
 - A server that an AI agent starts with `astro dev` or `astro preview` stays in the background. End it with `bunx astro dev stop` or `bunx astro preview stop`.
 
@@ -230,7 +238,7 @@ A new file starts at `1.0.0 (0 edits)`, with the same time in both lines and the
 - **WORLD-1 SHOULD** get the mountains and worlds from ChatGPT Astra 6.3, Marek's choice, as one `.glb` file per object.
 - **WORLD-2 MUST NOT** have words, numbers, logos or mascots inside a 3D file. The page adds words, so that everyone can read them and we can correct them.
 - **WORLD-3 MUST** record who or what made each picture and 3D piece, when, and under which licence.
-- **WORDS-1 MUST** write for a bright visitor who has never seen a Common Data Set. Lead with the point, and claim only what the data and the code show. The page's words stand in `apps/web/src/pages/index.astro` and `apps/web/src/words.js`.
+- **WORDS-1 MUST** write for a bright visitor who has never seen a Common Data Set. Lead with the point, and claim only what the data and the code show. The page's words stand in `apps/web/src/pages/index.astro` and `apps/web/src/words.js`, and those of the crowds in `apps/web/src/crowds/crowds.astro` and `apps/web/src/crowds/words.js`.
 - **WORDS-2 MUST NOT** use other people's marks: no logos or mascots, no "March Madness", "Sweet Sixteen", "Elite Eight" or "Final Four", no names from films, books or games. Say "knockout bracket", "round of 16", "quarter-finals".
 - **WORDS-3 MUST** credit people, sources, software and AI help on the page.
 

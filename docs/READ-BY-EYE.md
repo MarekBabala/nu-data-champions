@@ -2,11 +2,13 @@
 
 > **Document Created:** 2026-12-24 08:50 CST
 >
-> **Document Edited:** 2026-12-24 11:19 CST (where the forms are)
+> **Document Edited:** 2026-12-25 17:14 CST (first-years who enrolled, read by three more agents)
 
 Every number on the site is read twice, in two ways that do not know of each other (rule SRC-2). The first reader is a program, [read_forms.py](../scripts/read_forms.py). The second one looks at the pages, like a person. This page tells the second reader what to do, so that anybody can repeat it: next year, or for a school that we doubt.
 
 The readings of 24 December 2026 were made this way by eight AI agents (Claude Opus 5.6). Six of them read three schools each. Two more read one school each, Ohio State and UCLA, a second time, because their files are the hardest. All that they wrote down stands in [forms-by-eye.csv](../data/readings/forms-by-eye.csv).
+
+On 25 December 2026 three more AI agents (Claude Sonnet 5.5), `reader-13` to `reader-15`, read how many first-years enrolled. Each read seven or eight schools, and four schools were read by two of them: Michigan, Ohio State, Rutgers and UCLA. They worked by the same rules, and their numbers stand in the same file.
 
 ## Rules for the reader
 
@@ -26,6 +28,9 @@ The readings of 24 December 2026 were made this way by eight AI agents (Claude O
 | `b2.total` | B2 | the bottom row, middle column: degree-seeking undergraduates with the first-years |
 | `b4.*` | B4 to B21 | the table for those who started in **fall 2019**, last column: lines C (final cohort), G (graduated within six years) and H (six-year rate) |
 | `c1.applied.*`, `c1.admitted.*` | C1 | first-years who applied and who were admitted: men, women, unknown. Not those who enrolled |
+| `c1.enrolled.full-time.*`, `c1.enrolled.part-time.*` | C1 | first-years who enrolled, in the table "Enrollees by Status": full-time men, women and unknown, then the same for part-time. Write them beside the label that stands there, even if the label looks wrong |
+| `c1.enrolled.total` | C1 | the table by home state, the row of those who enrolled, column "Total". Leave it empty if the form prints no total |
+| `c1.enrolled.men`, `c1.enrolled.women`, `c1.enrolled.unknown` | C1 | the lines by sex of the table "Enrollees". Only where the table by status is empty (UCLA): then these three are what you add up |
 | `f1.housing.*` | F1 | percent who live in college housing: first-years, then all undergraduates |
 | `f1.out-of-state.*` | F1 | percent from out of state, without students from abroad (form for 2024-25) |
 | `g1.*` | G1 | the year that the question itself names, then tuition for first-years from another state, required fees, food and housing (forms for 2024-25 and 2023-24) |
@@ -39,3 +44,5 @@ Not every form shows the price of 2024-25. For the twelve schools where we had n
 ## When the two readings differ
 
 [build_measures.py](../scripts/build_measures.py) compares them and stops at every difference. Then somebody looks at the source, finds out which one is right, and writes it into the list `SETTLED` in that script, with the reason. All of them are shown in [The numbers](THE-NUMBERS.md#what-to-know-about-single-numbers).
+
+[build_admissions.py](../scripts/build_admissions.py) does the same for the three counts of the first-years. For those who enrolled the two readings are two different tables of the form: it adds up the six numbers by status that you read (for UCLA the three lines by sex), and the program's three lines by sex. The two sums have to be the same, and the same as the total of the form where it prints one. Illinois prints the six numbers of its table by status beside the wrong labels. They are written as printed, and they still add up.

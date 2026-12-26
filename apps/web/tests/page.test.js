@@ -1,12 +1,12 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.6.0 (7 edits)
+ * - Version: 1.6.1 (8 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (616 results, and a knockout that cannot be trusted)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:59 CST by Marek Babala (fit the new page: crowds above, two tables, one h1)
+ * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
  * under a finger, and still useful without JavaScript, without the Rust or without a network (rules WEB-1, WEB-2
@@ -25,6 +25,7 @@ import {
   choose,
   LIMIT,
   lift,
+  MATCH_TABLE,
   openBrowser,
   ownClock,
   picture,
@@ -32,6 +33,7 @@ import {
   shot,
   swipe,
   text,
+  toMatch,
   tooFaint,
   turn,
   turnToPicture,
@@ -85,7 +87,9 @@ describe.skipIf(!chrome)('the page', () => {
       await shot(page, 'laptop');
       await shot(page, 'whole-page', { fullPage: true });
       expect(await axeFindings(page)).toEqual([]);
-      expect(await page.locator('main').locator('h1, #faders, table').count()).toBe(3);
+      // One heading above all, the faders, and two tables: the one of the crowds, and the one of the match.
+      const parts = (name) => page.locator('main').locator(name).count();
+      expect([await parts('h1'), await parts('#faders'), await parts('table')]).toEqual([1, 1, 2]);
       expect(await page.locator('#play').textContent()).toBe('Play the match');
       expect(await text(page, '#self-check')).toContain('all 616 results agree');
       expect(await examples(page)).toEqual([
@@ -141,7 +145,7 @@ describe.skipIf(!chrome)('the page', () => {
       });
       expect(problems).toEqual([]);
 
-      await page.evaluate(() => scrollTo(0, 0));
+      await toMatch(page);
       expect(await tooFaint(page, await lift(page))).toEqual([]);
       await context.close();
     },
@@ -190,7 +194,7 @@ describe.skipIf(!chrome)('the page', () => {
         .trim()
         .split('\n');
       const rows = table.map((line) => line.split(','));
-      const said = await page.locator('tbody tr').evaluateAll((lines) =>
+      const said = await page.locator(`${MATCH_TABLE} tbody tr`).evaluateAll((lines) =>
         lines.map((line) => ({
           values: [...line.querySelectorAll('[data-value]')].map((cell) => cell.textContent.replace(/[$,%]/g, '')),
           links: [...line.querySelectorAll('a')].map((link) => [link.textContent.split(',')[0], link.href]),
@@ -209,7 +213,7 @@ describe.skipIf(!chrome)('the page', () => {
         }),
       );
       // Where the two schools are stands on the globe. Whoever does not see it finds the same in the table.
-      expect((await page.locator('thead th').allInnerTexts()).slice(1, 3)).toEqual([
+      expect((await page.locator(`${MATCH_TABLE} thead th`).allInnerTexts()).slice(1, 3)).toEqual([
         'Michigan State\nEast Lansing, MI',
         'Wisconsin\nMadison, WI',
       ]);
@@ -217,8 +221,8 @@ describe.skipIf(!chrome)('the page', () => {
       // Nothing is left of the two schools from before, except in the menus.
       const left = await page.evaluate(() => {
         const copy = document.querySelector('main').cloneNode(true);
-        // The menus and the knockout name all 18 schools, whoever plays the match.
-        for (const part of copy.querySelectorAll('select, script, #knockout')) part.remove();
+        // The menus, the knockout and the crowds name all 18 schools, whoever plays the match.
+        for (const part of copy.querySelectorAll('select, script, #knockout, #crowds')) part.remove();
         return copy.textContent.match(/Northwestern|Illinois|Evanston|Champaign/g);
       });
       expect(left).toBeNull();
@@ -238,7 +242,7 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await axeFindings(page)).toEqual([]);
       expect(problems).toEqual([]);
       await shot(page, 'no-signal');
-      await page.evaluate(() => scrollTo(0, 0));
+      await toMatch(page);
       expect(await tooFaint(page, await lift(page))).toEqual([]);
       await context.close();
     },
@@ -367,7 +371,7 @@ describe.skipIf(!chrome)('the page', () => {
       await page.locator('.band[data-band="8"] input').focus();
       expect((await page.locator('.score-bar').boundingBox()).y).toBe(0);
       await shot(page, 'phone-faders');
-      await page.evaluate(() => scrollTo(0, 0));
+      await toMatch(page);
       expect(await tooFaint(page, await lift(page))).toEqual([]);
       await page.setViewportSize({ width: 320, height: 640 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
@@ -536,7 +540,9 @@ describe.skipIf(!chrome)('the page', () => {
       await picture(page);
       for (const width of [1920, 1440, 1024, 960, 959, 768, 390, 320]) {
         await page.setViewportSize({ width, height: 800 });
-        const beyond = await page.locator('.scroll').evaluate((box) => box.scrollWidth > box.clientWidth);
+        const beyond = await page
+          .locator(`${MATCH_TABLE} .scroll`)
+          .evaluate((box) => box.scrollWidth > box.clientWidth);
         const said = await page.getByText('Move the table sideways').isVisible();
         expect({ width, beyond, said }).toEqual({ width, beyond: width < 960, said: width < 960 });
       }
@@ -553,9 +559,12 @@ describe.skipIf(!chrome)('the page', () => {
         [1280, 720],
         [390, 844],
       ]) {
-        const { context, page } = await open({ size, prepare: undrawn });
-        await picture(page);
-        for (const key of ['Tab', 'Enter', 'Tab', 'ArrowUp']) await page.keyboard.press(key);
+        // The first view of a visitor: the link is the first thing that the Tab key finds, and the crowds are above the faders.
+        const { context, page } = await open({ size, prepare: undrawn, from: 'top' });
+        await page.waitForSelector('.band input:enabled');
+        for (const key of ['Tab', 'Enter']) await page.keyboard.press(key);
+        await picture(page); // Whoever comes to the match brings the picture.
+        for (const key of ['Tab', 'ArrowUp']) await page.keyboard.press(key);
         const seen = await page.evaluate(() => {
           const inside = (box) => box.top >= 0 && box.bottom <= innerHeight;
           const { activeElement: here } = document;
@@ -777,7 +786,7 @@ describe.skipIf(!chrome)('the page', () => {
     async () => {
       const { context, page } = await open({ script: false });
       expect(await text(page, '#verdict')).toBe('Illinois wins, 11 points to 8.');
-      expect(await page.locator('tbody tr').count()).toBe(10);
+      expect(await page.locator(`${MATCH_TABLE} tbody tr`).count()).toBe(10);
       expect(await page.locator('.bars:visible').count()).toBe(10);
       expect(await page.locator('.score [data-school]').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
       expect(await page.locator('input:visible, button:visible, select:visible').count()).toBe(0);
@@ -835,7 +844,9 @@ describe.skipIf(!chrome)('the page', () => {
       expect(await text(page, '#self-check')).toContain('could not play them again');
       expect(await page.locator('body').innerText()).not.toMatch(NOT_WITHOUT);
       expect(await page.locator('.score [data-school]').allInnerTexts()).toEqual(['Northwestern', 'Illinois']);
-      expect(await page.locator('input:visible, button:visible, select:visible').count()).toBe(0);
+      // The crowds above the match do not need the referee, so their keys work. All the others would do nothing.
+      const controls = page.locator('main > :not(#crowds)').locator('input:visible, button:visible, select:visible');
+      expect(await controls.count()).toBe(0);
       await context.close();
     },
     LIMIT,
@@ -881,7 +892,7 @@ describe.skipIf(!chrome)('the page', () => {
           '.band .mark.first',
           '.band .mark.second',
           '.plate',
-          '[aria-pressed="true"]',
+          '.presets [aria-pressed="true"]',
         ].map((name) => getComputedStyle(document.querySelector(name)));
         return {
           visible: first.backgroundColor !== desk.backgroundColor && second.backgroundColor !== desk.backgroundColor,

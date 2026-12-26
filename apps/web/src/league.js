@@ -1,22 +1,24 @@
 /**
- * All 18 schools and their ten measures, read from the tables.
+ * All 18 schools with their ten measures and their three counts for the crowds, read from the tables.
  *
- * - Version: 1.2.0 (2 edits)
+ * - Version: 1.3.0 (3 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 10:20 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (marks a number that is not counted like the others)
+ * - Last edited: 2026-12-25 18:21 CST by Marek Babala (reads the counts for the crowds, with their sources)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
- * Purpose: turns data/ten-measures.csv into the numbers the referee compares and the words visitors read, once,
+ * Purpose: turns the tables in data/ into the numbers the referee compares and the words visitors read, once,
  * while the site is built. The result travels with the page, so any two schools can meet without asking a server
  * (rule WEB-1). What is printed is what is compared (rule SRC-4).
  *
- * Inputs: data/ten-measures.csv and data/schools.csv.
+ * Inputs: data/ten-measures.csv and data/schools.csv for the match, data/admissions.csv and data/school-colors.csv for the
+ * crowds.
  *
  * Outputs: `readLeague()`: the schools with their towns, and the ten measures, each with 18 values, how they are
  * printed, and where they come from. A number that nobody published is `null`, and "no signal" in print. One that is
- * not counted like the others is marked as `starred`.
+ * not counted like the others is marked as `starred`. And `readCrowds()`: for each school how many applied, were admitted
+ * and enrolled, where that is written, and its two colors.
  *
  * Run: called by src/pages/index.astro. Never in the browser, which has no files to read.
  */
@@ -63,6 +65,37 @@ export function readNumber(text, what) {
   return value;
 }
 
+/** Where a number comes from, in words that the page can print. */
+const trace = ({ as_of: asOf, source, where, url, note }) => ({
+  asOf,
+  source,
+  url,
+  // Some addresses are not a page but a file. Nobody should be surprised by a download.
+  file: /\.(csv|pdf|zip)$/.exec(url)?.[1] ?? '',
+  where: readable(where),
+  note: readable(note),
+});
+/** A note that begins with an asterisk says that this number is not counted like the others. */
+const isStarred = ({ note }) => note.startsWith('*');
+
+/** The three counts of each school for the crowds, its two colors, and where the counts come from. */
+export function readCrowds() {
+  const [counts, colors] = [readTable('admissions.csv'), readTable('school-colors.csv')];
+  if (counts.length !== SCHOOLS) throw new Error(`admissions.csv: expected ${SCHOOLS} schools, found ${counts.length}`);
+  return counts.map((row) => {
+    const color = colors.find(({ school }) => school === row.school);
+    if (!color) throw new Error(`school-colors.csv: no colors for ${row.school}`);
+    const [applied, selected, came] = ['applied', 'admitted', 'enrolled'].map((name) =>
+      readNumber(row[name], `admissions.csv: ${name} of ${row.school}`),
+    );
+    // A crowd cannot be drawn with a number that is missing, and it cannot select more than there are.
+    if (!(came > 0 && selected >= came && applied >= selected))
+      throw new Error(`admissions.csv: the three counts of ${row.school} do not fit together`);
+    const { primary: main, secondary: second } = color;
+    return { name: row.school, applied, selected, came, main, second, starred: isStarred(row), source: trace(row) };
+  });
+}
+
 export function readLeague() {
   const schools = readTable('schools.csv').map((row) => {
     const [lat, lon] = ['lat', 'lon'].map((name) => readNumber(row[name], `schools.csv: ${name} of ${row.school}`));
@@ -86,17 +119,8 @@ export function readLeague() {
       unit,
       values: line.map(({ value, school }) => readNumber(value, `${TABLE}: ${id} of ${school}`)),
       printed: line.map(({ value }) => print(value, unit)),
-      // A note that begins with an asterisk says that this number is not counted like the others.
-      starred: line.map(({ note }) => note.startsWith('*')),
-      sources: line.map(({ as_of: asOf, source, where, url, note }) => ({
-        asOf,
-        source,
-        url,
-        // Some addresses are not a page but a file. Nobody should be surprised by a download.
-        file: /\.(csv|pdf|zip)$/.exec(url)?.[1] ?? '',
-        where: readable(where),
-        note: readable(note),
-      })),
+      starred: line.map(isStarred),
+      sources: line.map(trace),
     };
   });
   if (measures.length !== MEASURES) {

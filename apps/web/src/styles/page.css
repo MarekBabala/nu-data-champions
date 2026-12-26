@@ -1,11 +1,11 @@
 /**
  * How the page looks: a silver stereo of the 1990s in front of the Earth by day.
  *
- * - Version: 2.1.0 (8 edits)
+ * - Version: 2.2.0 (9 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the sheet of the knockout, and the asterisk)
+ * - Last edited: 2026-12-25 18:21 CST by Marek Babala (the match has a smaller headline below the crowds)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: colors, type and layout. The ten columns of the mixer decide where the ten lanes of the 3D scene stand, not
@@ -262,7 +262,7 @@ button {
   padding-block: clamp(0.8rem, 2.6svh, 2.5rem) 0.6rem;
 }
 
-h1 {
+.headline {
   font-size: clamp(2.1rem, min(3.5vw, 5.3svh), 4.6rem);
   font-weight: 800;
   line-height: 0.98;

@@ -1,13 +1,13 @@
 ---
 import { Font } from 'astro:assets';
 /**
- * The page: a match between any two of the 18 schools.
+ * The page: the crowds of all 18 schools, and below them a match between any two of the schools.
  *
- * - Version: 2.1.0 (10 edits)
+ * - Version: 2.2.0 (11 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:10 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the sheet of the knockout, and Purdue's asterisk)
+ * - Last edited: 2026-12-25 18:21 CST by Marek Babala (the page opens with the crowds)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: holds every word and number as real HTML, so the page makes sense before, and without, any
@@ -16,13 +16,15 @@ import { Font } from 'astro:assets';
  * Inputs: the tables in data/, read by src/league.js, and the referee, which works out the example results of all
  * 153 matches, and the first knockouts, while the site is built.
  *
- * Outputs: index.html. It shows the match of two schools and a knockout of all 18, and carries the numbers of all 18 as
- * JSON for src/main.js.
+ * Outputs: index.html. It opens with the crowds (src/crowds/crowds.astro), then shows the match of two schools and a
+ * knockout of all 18, and carries the numbers of all 18 as JSON for src/main.js.
  *
  * Run: `bun run dev` or `bun run build`, after `scripts/build-wasm.sh`
  */
 import { readFileSync } from 'node:fs';
 import '../styles/page.css';
+import Crowds from '../crowds/crowds.astro';
+import places from '../crowds/places.json';
 import { openReferee } from '../engines/referee.js';
 import { readLeague } from '../league.js';
 import { allPairs, lieDown, pickMatch } from '../match.js';
@@ -49,7 +51,6 @@ import {
   taken,
   taker,
   tippingPoint,
-  title,
   verdict,
   winner,
   wish,
@@ -100,7 +101,7 @@ const always = (better) =>
 /** All 18 schools as the choices of one menu. */
 const choices = (i) => league.schools.map(({ name }, place) => ({ name, place, selected: place === pair[i] }));
 const message =
-  'There is no best Big Ten school, only the best one for what you value. Pick two, set ten faders, and see who wins.';
+  'Who says no to whom? What the 18 Big Ten universities decided about 1.3 million applications, and what the students decided then. There is no best Big Ten school, only the best one for what you value.';
 /** Two towers with their caps, as the little picture on the tab of the browser. */
 const icon = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#d8dad8" d="M0 0h16v16H0z"/>' +
@@ -114,7 +115,7 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title(match)}</title>
+    <title>Who says no to whom? · Big Ten Data Viz 2027</title>
     <meta name="description" content={message} />
     {/* Search engines may list the page once the contest entry is finished. Until then only the link leads here. */}
     <meta name="robots" content="noindex" />
@@ -127,10 +128,11 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
     <a class="skip-link" href="#faders">Go to the faders</a>
 
     <main>
-      <div class="arena">
+      <Crowds />
+      <div class="arena" id="match">
         <div class="sky">
           <div class="story">
-            <h1>The best Big Ten school depends on who’s asking.</h1>
+            <h2 class="headline">The best Big Ten school depends on who’s asking.</h2>
 
             <noscript>
               <p>
@@ -485,6 +487,11 @@ const icon = `data:image/svg+xml,${encodeURIComponent(
           made it brighter and added the light and the air around it. We acknowledge the use of imagery provided by services
           from NASA’s Global Imagery Browse Services (GIBS), part of NASA’s Earth Science Data and Information System
           (ESDIS). State lines: US Census Bureau.
+        </p>
+        <p>
+          <b>Crowds.</b> The applications, offers and new students come from the Common Data Sets too, the state lines from
+          the US Census Bureau, and the colors from what each university publishes about its own. Of the 40 largest metro
+          areas, also from the Census Bureau, the map names the {places.cities.length} that had room, in gray.
         </p>
         <p>
           <b>Check.</b> When this page was built, the program that works out who wins played the {PRESETS.length} examples for

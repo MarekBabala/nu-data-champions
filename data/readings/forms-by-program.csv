@@ -15,8 +15,12 @@ Illinois,c1.applied.unknown,34,Common Data Set 2025-2026,sheet CDS-C; row 13,htt
 Illinois,c1.admitted.men,14656,Common Data Set 2025-2026,sheet CDS-C; row 16,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,c1.admitted.women,15713,Common Data Set 2025-2026,sheet CDS-C; row 17,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,c1.admitted.unknown,15,Common Data Set 2025-2026,sheet CDS-C; row 18,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.enrolled.men,4662,Common Data Set 2025-2026,sheet CDS-C; row 21,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.enrolled.women,4543,Common Data Set 2025-2026,sheet CDS-C; row 22,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.enrolled.unknown,2,Common Data Set 2025-2026,sheet CDS-C; row 23,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,c1.applied.total,83045,Common Data Set 2025-2026,sheet CDS-C; row 37,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,c1.admitted.total,30384,Common Data Set 2025-2026,sheet CDS-C; row 38,https://dair.illinois.edu/access-data/common-data-set/
+Illinois,c1.enrolled.total,9207,Common Data Set 2025-2026,sheet CDS-C; row 39,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,f1.housing.first-years,99,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,f1.housing.undergraduates,37,Common Data Set 2025-2026,sheet CDS-F; row 8,https://dair.illinois.edu/access-data/common-data-set/
 Illinois,f1.off-campus.first-years,1,Common Data Set 2025-2026,sheet CDS-F; row 9,https://dair.illinois.edu/access-data/common-data-set/
@@ -48,8 +52,12 @@ Indiana,c1.applied.unknown,9,Common Data Set 2025-2026,table row 140,https://iua
 Indiana,c1.admitted.men,26562,Common Data Set 2025-2026,table row 143,https://iuapps.iu.edu/cds/
 Indiana,c1.admitted.women,29652,Common Data Set 2025-2026,table row 144,https://iuapps.iu.edu/cds/
 Indiana,c1.admitted.unknown,4,Common Data Set 2025-2026,table row 145,https://iuapps.iu.edu/cds/
+Indiana,c1.enrolled.men,5030,Common Data Set 2025-2026,table row 148,https://iuapps.iu.edu/cds/
+Indiana,c1.enrolled.women,5096,Common Data Set 2025-2026,table row 149,https://iuapps.iu.edu/cds/
+Indiana,c1.enrolled.unknown,1,Common Data Set 2025-2026,table row 150,https://iuapps.iu.edu/cds/
 Indiana,c1.applied.total,74077,Common Data Set 2025-2026,table row 160,https://iuapps.iu.edu/cds/
 Indiana,c1.admitted.total,56218,Common Data Set 2025-2026,table row 161,https://iuapps.iu.edu/cds/
+Indiana,c1.enrolled.total,10127,Common Data Set 2025-2026,table row 162,https://iuapps.iu.edu/cds/
 Indiana,f1.housing.first-years,96.66,Common Data Set 2025-2026,table row 496,https://iuapps.iu.edu/cds/
 Indiana,f1.housing.undergraduates,33.18,Common Data Set 2025-2026,table row 496,https://iuapps.iu.edu/cds/
 Indiana,f1.off-campus.first-years,3.34,Common Data Set 2025-2026,table row 497,https://iuapps.iu.edu/cds/
@@ -81,7 +89,11 @@ Iowa,c1.applied.unknown,90,Common Data Set 2025-2026,page 12,https://provost.uio
 Iowa,c1.admitted.men,9991,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,c1.admitted.women,15089,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,c1.admitted.unknown,51,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.enrolled.men,2186,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.enrolled.women,3340,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.enrolled.unknown,35,Common Data Set 2025-2026,page 12,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,c1.applied.total,31454,Common Data Set 2025-2026,page 13,https://provost.uiowa.edu/data-and-reports/common-data-set
+Iowa,c1.enrolled.total,5561,Common Data Set 2025-2026,page 13,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,f1.housing.first-years,92,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,f1.housing.undergraduates,28,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
 Iowa,f1.off-campus.first-years,8,Common Data Set 2025-2026,page 25,https://provost.uiowa.edu/data-and-reports/common-data-set
@@ -113,8 +125,12 @@ Maryland,c1.applied.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 13,http
 Maryland,c1.admitted.men,14151,Common Data Set 2025-2026,sheet CDS-C; row 16,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,c1.admitted.women,16067,Common Data Set 2025-2026,sheet CDS-C; row 17,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,c1.admitted.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 18,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.enrolled.men,3163,Common Data Set 2025-2026,sheet CDS-C; row 21,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.enrolled.women,3396,Common Data Set 2025-2026,sheet CDS-C; row 22,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.enrolled.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 23,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,c1.applied.total,67101,Common Data Set 2025-2026,sheet CDS-C; row 37,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,c1.admitted.total,30218,Common Data Set 2025-2026,sheet CDS-C; row 38,https://irpa.umd.edu/InstitutionalData/cds.html
+Maryland,c1.enrolled.total,6559,Common Data Set 2025-2026,sheet CDS-C; row 39,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,f1.housing.first-years,88.3,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,f1.housing.undergraduates,39.2,Common Data Set 2025-2026,sheet CDS-F; row 8,https://irpa.umd.edu/InstitutionalData/cds.html
 Maryland,f1.off-campus.first-years,11.7,Common Data Set 2025-2026,sheet CDS-F; row 9,https://irpa.umd.edu/InstitutionalData/cds.html
@@ -146,8 +162,12 @@ Michigan,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich
 Michigan,c1.admitted.men,7593,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,c1.admitted.women,10322,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.enrolled.men,3499,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.enrolled.women,4679,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.enrolled.unknown,,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,c1.applied.total,109112,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,c1.admitted.total,17915,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
+Michigan,c1.enrolled.total,8178,Common Data Set 2025-2026,page 14,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,f1.housing.first-years,96,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,f1.housing.undergraduates,26,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
 Michigan,f1.off-campus.first-years,4,Common Data Set 2025-2026,page 32,https://obp.umich.edu/campus-statistics/common-data-set/
@@ -179,8 +199,12 @@ Michigan State,c1.applied.unknown,31,Common Data Set 2025-2026,page 13,https://i
 Michigan State,c1.admitted.men,24194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
 Michigan State,c1.admitted.women,28194,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
 Michigan State,c1.admitted.unknown,23,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.enrolled.men,4393,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.enrolled.women,4958,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
+Michigan State,c1.enrolled.unknown,4,Common Data Set 2025-2026,page 13,https://ir.msu.edu/cds
 Michigan State,c1.applied.total,62965,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds
 Michigan State,c1.admitted.total,52411,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds
+Michigan State,c1.enrolled.total,9355,Common Data Set 2025-2026,page 14,https://ir.msu.edu/cds
 Michigan State,f1.housing.first-years,95,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
 Michigan State,f1.housing.undergraduates,40,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
 Michigan State,f1.off-campus.first-years,5,Common Data Set 2025-2026,page 28,https://ir.msu.edu/cds
@@ -212,8 +236,12 @@ Minnesota,c1.applied.unknown,167,Common Data Set 2025-2026,page 10,https://idr.u
 Minnesota,c1.admitted.men,16590,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,c1.admitted.women,17929,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,c1.admitted.unknown,129,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.enrolled.men,3302,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.enrolled.women,3833,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.enrolled.unknown,45,Common Data Set 2025-2026,page 10,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,c1.applied.total,43929,Common Data Set 2025-2026,page 11,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,c1.admitted.total,34648,Common Data Set 2025-2026,page 11,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
+Minnesota,c1.enrolled.total,7180,Common Data Set 2025-2026,page 11,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,f1.housing.first-years,75.28,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,f1.housing.undergraduates,19.99,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
 Minnesota,f1.off-campus.first-years,24.72,Common Data Set 2025-2026,page 25,https://idr.umn.edu/institutional-metrics-compliance-reporting/common-data-set
@@ -245,8 +273,12 @@ Nebraska,c1.applied.unknown,29,Common Data Set 2025-2026,table row 67,https://ie
 Nebraska,c1.admitted.men,7196,Common Data Set 2025-2026,table row 69,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,c1.admitted.women,9153,Common Data Set 2025-2026,table row 70,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,c1.admitted.unknown,23,Common Data Set 2025-2026,table row 71,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.enrolled.men,2256,Common Data Set 2025-2026,table row 73,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.enrolled.women,2473,Common Data Set 2025-2026,table row 74,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.enrolled.unknown,5,Common Data Set 2025-2026,table row 75,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,c1.applied.total,18648,Common Data Set 2025-2026,table row 84,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,c1.admitted.total,16372,Common Data Set 2025-2026,table row 85,https://iea.unl.edu/common-data-set-2025-2026/
+Nebraska,c1.enrolled.total,4734,Common Data Set 2025-2026,table row 86,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,f1.housing.first-years,91,Common Data Set 2025-2026,table row 214,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,f1.housing.undergraduates,52,Common Data Set 2025-2026,table row 214,https://iea.unl.edu/common-data-set-2025-2026/
 Nebraska,f1.off-campus.first-years,9,Common Data Set 2025-2026,table row 215,https://iea.unl.edu/common-data-set-2025-2026/
@@ -278,8 +310,12 @@ Northwestern,c1.applied.unknown,28,Common Data Set 2025-2026,page 15,https://enr
 Northwestern,c1.admitted.men,1828,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,c1.admitted.women,2105,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,c1.admitted.unknown,0,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.enrolled.men,1000,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.enrolled.women,1139,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.enrolled.unknown,0,Common Data Set 2025-2026,page 15,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,c1.applied.total,,Common Data Set 2025-2026,page 16,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,c1.admitted.total,,Common Data Set 2025-2026,page 16,https://enrollment.northwestern.edu/data/common-data-set.html
+Northwestern,c1.enrolled.total,,Common Data Set 2025-2026,page 16,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,f1.housing.first-years,99,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,f1.housing.undergraduates,55,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
 Northwestern,f1.off-campus.first-years,1,Common Data Set 2025-2026,page 32,https://enrollment.northwestern.edu/data/common-data-set.html
@@ -311,8 +347,12 @@ Ohio State,c1.applied.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu
 Ohio State,c1.admitted.men,19444,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,c1.admitted.women,20603,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,c1.admitted.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.enrolled.men,3872,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.enrolled.women,4376,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.enrolled.unknown,,Common Data Set 2025-2026,page 13,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,c1.applied.total,81392,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,c1.admitted.total,40047,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports
+Ohio State,c1.enrolled.total,8248,Common Data Set 2025-2026,page 14,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,f1.housing.first-years,92,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,f1.housing.undergraduates,33,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
 Ohio State,f1.off-campus.first-years,8,Common Data Set 2025-2026,page 28,https://irp.osu.edu/institutional-data-and-reports
@@ -344,8 +384,12 @@ Oregon,c1.applied.unknown,94,Common Data Set 2025-2026,page 13,https://data.uore
 Oregon,c1.admitted.men,15055,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,c1.admitted.women,21019,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,c1.admitted.unknown,74,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.enrolled.men,2132,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.enrolled.women,2858,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.enrolled.unknown,19,Common Data Set 2025-2026,page 13,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,c1.applied.total,41368,Common Data Set 2025-2026,page 14,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,c1.admitted.total,36148,Common Data Set 2025-2026,page 14,https://data.uoregon.edu/uo-overview/common-data-set
+Oregon,c1.enrolled.total,5009,Common Data Set 2025-2026,page 14,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,f1.housing.first-years,94,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,f1.housing.undergraduates,27,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
 Oregon,f1.off-campus.first-years,6,Common Data Set 2025-2026,page 28,https://data.uoregon.edu/uo-overview/common-data-set
@@ -377,8 +421,12 @@ Penn State,c1.applied.unknown,121,Common Data Set 2025-2026,page 10,https://opai
 Penn State,c1.admitted.men,25375,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,c1.admitted.women,33514,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,c1.admitted.unknown,63,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.enrolled.men,4456,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.enrolled.women,4691,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.enrolled.unknown,1,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,c1.applied.total,106547,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,c1.admitted.total,58952,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
+Penn State,c1.enrolled.total,9148,Common Data Set 2025-2026,page 10,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,f1.housing.first-years,96,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,f1.housing.undergraduates,35,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
 Penn State,f1.off-campus.first-years,4,Common Data Set 2025-2026,page 25,https://opair.psu.edu/institutional-research/projects/cds/
@@ -410,8 +458,12 @@ Purdue,c1.applied.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 17,https:/
 Purdue,c1.admitted.men,21509,Common Data Set 2025-2026,sheet CDS-C; row 20,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,c1.admitted.women,16372,Common Data Set 2025-2026,sheet CDS-C; row 21,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,c1.admitted.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 22,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.enrolled.men,5708,Common Data Set 2025-2026,sheet CDS-C; row 25,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.enrolled.women,3948,Common Data Set 2025-2026,sheet CDS-C; row 26,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.enrolled.unknown,,Common Data Set 2025-2026,sheet CDS-C; row 27,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,c1.applied.total,87220,Common Data Set 2025-2026,sheet CDS-C; row 41,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,c1.admitted.total,37881,Common Data Set 2025-2026,sheet CDS-C; row 42,https://www.purdue.edu/idata/products-services/common-data-set/
+Purdue,c1.enrolled.total,9656,Common Data Set 2025-2026,sheet CDS-C; row 43,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,f1.housing.first-years,92.7,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,f1.housing.undergraduates,40.2,Common Data Set 2025-2026,sheet CDS-F; row 9,https://www.purdue.edu/idata/products-services/common-data-set/
 Purdue,f1.off-campus.first-years,7,Common Data Set 2025-2026,sheet CDS-F; row 10,https://www.purdue.edu/idata/products-services/common-data-set/
@@ -443,8 +495,12 @@ Rutgers,c1.applied.unknown,17,Common Data Set 2025-2026,page 12,https://irds.rut
 Rutgers,c1.admitted.men,21265,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
 Rutgers,c1.admitted.women,24525,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
 Rutgers,c1.admitted.unknown,10,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.enrolled.men,4005,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.enrolled.women,4173,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.enrolled.unknown,,Common Data Set 2025-2026,page 12,https://irds.rutgers.edu/CDS_page.html
 Rutgers,c1.applied.total,78122,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html
 Rutgers,c1.admitted.total,45800,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html
+Rutgers,c1.enrolled.total,8178,Common Data Set 2025-2026,page 13,https://irds.rutgers.edu/CDS_page.html
 Rutgers,f1.housing.first-years,77,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
 Rutgers,f1.housing.undergraduates,38,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
 Rutgers,f1.off-campus.first-years,23,Common Data Set 2025-2026,page 27,https://irds.rutgers.edu/CDS_page.html
@@ -476,8 +532,12 @@ UCLA,c1.applied.unknown,6499,Common Data Set 2025-2026,page 13,https://apb.ucla.
 UCLA,c1.admitted.men,5546,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,c1.admitted.women,7274,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,c1.admitted.unknown,839,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.enrolled.men,2547,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.enrolled.women,3652,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.enrolled.unknown,354,Common Data Set 2025-2026,page 13,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,c1.applied.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,c1.admitted.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
+UCLA,c1.enrolled.total,0,Common Data Set 2025-2026,page 14,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,f1.housing.first-years,98.9,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,f1.housing.undergraduates,41.8,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
 UCLA,f1.off-campus.first-years,,Common Data Set 2025-2026,page 28,https://apb.ucla.edu/campus-statistics/common-data-set-undergraduate-profile
@@ -509,8 +569,12 @@ USC,c1.applied.unknown,33,Common Data Set 2025-2026,page 9,https://oir.usc.edu/c
 USC,c1.admitted.men,4580,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
 USC,c1.admitted.women,4759,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
 USC,c1.admitted.unknown,6,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.enrolled.men,1745,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.enrolled.women,2013,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.enrolled.unknown,1,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
 USC,c1.applied.total,83488,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
 USC,c1.admitted.total,9345,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
+USC,c1.enrolled.total,3759,Common Data Set 2025-2026,page 9,https://oir.usc.edu/category/common-data-set-archive/
 USC,f1.housing.first-years,97,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
 USC,f1.housing.undergraduates,36,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
 USC,f1.off-campus.first-years,3,Common Data Set 2025-2026,page 19,https://oir.usc.edu/category/common-data-set-archive/
@@ -542,8 +606,12 @@ Washington,c1.applied.unknown,86,Common Data Set 2025-2026,page 13,https://finan
 Washington,c1.admitted.men,13032,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,c1.admitted.women,17369,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,c1.admitted.unknown,45,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.enrolled.men,3267,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.enrolled.women,3849,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.enrolled.unknown,13,Common Data Set 2025-2026,page 13,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,c1.applied.total,72933,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,c1.admitted.total,30446,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
+Washington,c1.enrolled.total,7129,Common Data Set 2025-2026,page 14,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,f1.housing.first-years,70,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,f1.housing.undergraduates,24.4,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
 Washington,f1.off-campus.first-years,30,Common Data Set 2025-2026,page 28,https://finance.uw.edu/iads/iads-teams/institutional-reporting-analysis/external-reporting/common-data-set
@@ -575,8 +643,12 @@ Wisconsin,c1.applied.unknown,26,Common Data Set 2025-2026,sheet CDS-C; row 13,ht
 Wisconsin,c1.admitted.men,13597,Common Data Set 2025-2026,sheet CDS-C; row 16,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,c1.admitted.women,16559,Common Data Set 2025-2026,sheet CDS-C; row 17,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,c1.admitted.unknown,11,Common Data Set 2025-2026,sheet CDS-C; row 18,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.enrolled.men,3524,Common Data Set 2025-2026,sheet CDS-C; row 21,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.enrolled.women,4971,Common Data Set 2025-2026,sheet CDS-C; row 22,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.enrolled.unknown,0,Common Data Set 2025-2026,sheet CDS-C; row 23,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,c1.applied.total,73912,Common Data Set 2025-2026,sheet CDS-C; row 37,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,c1.admitted.total,30167,Common Data Set 2025-2026,sheet CDS-C; row 38,https://data.wisc.edu/common-data-set-and-rankings/
+Wisconsin,c1.enrolled.total,8495,Common Data Set 2025-2026,sheet CDS-C; row 39,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,f1.housing.first-years,94,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,f1.housing.undergraduates,25,Common Data Set 2025-2026,sheet CDS-F; row 8,https://data.wisc.edu/common-data-set-and-rankings/
 Wisconsin,f1.off-campus.first-years,6,Common Data Set 2025-2026,sheet CDS-F; row 9,https://data.wisc.edu/common-data-set-and-rankings/

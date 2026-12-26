@@ -1,16 +1,16 @@
 /**
  * Makes the page answer: every move of a fader, and every choice of a school, is judged again at once.
  *
- * - Version: 1.5.0 (8 edits)
+ * - Version: 1.6.0 (9 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 03:15 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (the knockout, and the asterisk with its note)
+ * - Last edited: 2026-12-25 18:21 CST by Marek Babala (loads the 3D stage only when the visitor comes near it)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: connects the two schools and the ten faders to the referee, and the referee's answers to the words, the
  * table, the knockout and the 3D picture. It works in that order: words first, and the picture only if this browser
- * can draw it.
+ * can draw it, and only when the visitor comes near it. The crowds above have a script of their own.
  *
  * Inputs: the HTML of src/pages/index.astro with the numbers of all 18 schools inside it, and what the visitor does.
  *
@@ -278,6 +278,20 @@ async function openPicture() {
   });
 }
 
+/** Waits until somebody is about to see this part of the page. What nobody has come to yet, nobody has to load. */
+const near = (part) =>
+  new Promise((resolve) => {
+    const watcher = new IntersectionObserver(
+      (seen) => {
+        if (!seen.some(({ isIntersecting }) => isIntersecting)) return;
+        watcher.disconnect();
+        resolve();
+      },
+      { rootMargin: '10% 0px' },
+    );
+    watcher.observe(part);
+  });
+
 /** Puts away what does not work without the referee, and says so in a frame below the numbers. */
 function switchOff(trouble) {
   document.documentElement.dataset.faders = 'off';
@@ -334,7 +348,9 @@ async function start() {
   });
   knockout.meet(match.pair);
   let now = judge(referee);
-  for (const control of findAll('input, button, select')) control.disabled = control === play;
+  // The crowds at the top have keys of their own. They do not need the referee.
+  for (const control of findAll('input, button, select'))
+    if (!control.closest('#crowds')) control.disabled = control === play;
 
   /** These two meet now. */
   function choose(pair) {
@@ -424,6 +440,7 @@ async function start() {
     }
   });
 
+  await near(find('.arena'));
   try {
     show = await openPicture();
     document.documentElement.dataset.picture = 'on';

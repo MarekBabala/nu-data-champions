@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "place": "bun tools/place-crowds.js",
     "test": "bun test speed && bun test --parallel --max-concurrency=4 --path-ignore-patterns='**/speed*'",
     "style": "biome check .",
     "style:fix": "biome check --write ."

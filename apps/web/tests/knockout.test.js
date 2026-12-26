@@ -1,12 +1,12 @@
 /**
  * Plays with the knockout on the page as a visitor would: draws lots, moves faders, and looks at single games.
  *
- * - Version: 1.1.0 (1 edit)
+ * - Version: 1.1.1 (2 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 03:22 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
- * - Last edited: 2026-12-25 16:57 CST by Marek Babala (small screens, and news that is no longer true)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:59 CST by Marek Babala (keys of the knockout only, the match at the edge)
+ * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
  *
  * Purpose: the sheet has 17 games, and one wrong name in it would tell a wrong story. Does it always show what the referee
  * says, also when somebody presses a key in the middle of a shuffle?
@@ -23,7 +23,7 @@ import axe from 'axe-core';
 import { openReferee } from '../src/engines/referee.js';
 import { readLeague } from '../src/league.js';
 import { CLOSE_RACE, champion as championWords, DRAWS, goesOn, luck, PRESETS, SHORT, shares } from '../src/words.js';
-import { choose, LIMIT, openBrowser, picture, score, shot, text } from './browser.js';
+import { choose, LIMIT, matchTop, openBrowser, picture, score, shot, text } from './browser.js';
 
 const { chrome, open } = await openBrowser();
 const league = readLeague();
@@ -176,7 +176,7 @@ describe.skipIf(!chrome)('the knockout', () => {
       expect([...empty.strong, ...empty.games.map(({ won }) => won)]).not.toContain(true);
       expect(await text(page, '#champion')).toStartWith('Nobody wins yet');
       expect(await page.locator('.luck').isVisible()).toBe(false);
-      expect(await page.locator('.key:enabled, .key:visible').count()).toBe(0);
+      expect(await page.locator('#knockout .key:enabled, #knockout .key:visible').count()).toBe(0);
       expect(await findings(page)).toEqual([]);
       await context.close();
     },
@@ -211,14 +211,14 @@ describe.skipIf(!chrome)('the knockout', () => {
       expect(await text(page, '#champion')).toBe('Drawing lots …');
       expect(await moved()).toBeGreaterThan(17);
       // Nobody can press a result that is not to be seen yet, and no button is without a name.
-      expect(await page.locator('.key:enabled, .key:visible').count()).toBe(0);
+      expect(await page.locator('#knockout .key:enabled, #knockout .key:visible').count()).toBe(0);
       expect(await findings(page)).toEqual([]);
       await settled(page);
       const first = await read(page);
       expect(first.draw).not.toBe(1);
       expect(first).toEqual(expected(PRESETS[0].mix, first.draw));
       expect(await moved()).toBe(0);
-      expect(await page.locator('.key:enabled:visible').count()).toBe(17);
+      expect(await page.locator('#knockout .key:enabled:visible').count()).toBe(17);
 
       // Another school in the middle of a shuffle: the marks belong to the match above.
       await key.click();
@@ -258,7 +258,7 @@ describe.skipIf(!chrome)('the knockout', () => {
       await page.getByRole('button', { name: 'All at zero' }).click();
       await key.click();
       await page.waitForFunction(() => document.querySelector('#champion').textContent.startsWith('Nobody'));
-      expect(await page.locator('.key:enabled, .key:visible').count()).toBe(0);
+      expect(await page.locator('#knockout .key:enabled, #knockout .key:visible').count()).toBe(0);
       expect(await findings(page)).toEqual([]);
       expect(problems.filter((problem) => !/stage|ERR_FAILED|3D/.test(problem))).toEqual([]);
       await context.close();
@@ -301,7 +301,7 @@ describe.skipIf(!chrome)('the knockout', () => {
         const shown = await score(page);
         expect(names[0] === winner ? shown.join('–') : shown.toReversed().join('–')).toBe(points);
         expect(await page.evaluate(() => document.activeElement.dataset.choose)).toBe('first');
-        expect(await page.evaluate(() => scrollY)).toBeLessThan(5);
+        expect(Math.abs(await matchTop(page))).toBeLessThan(5); // The match is at the upper edge again.
         // On the sheet the two have the marks that they have above.
         expect((await marks(page)).sheet).toEqual(names);
       }
@@ -348,13 +348,17 @@ describe.skipIf(!chrome)('the knockout', () => {
           const paper = document.querySelector('.paper');
           if (!large && paper.scrollWidth > paper.clientWidth) wrong.push('the sheet is too wide');
           if (document.documentElement.scrollWidth > innerWidth) wrong.push('the page is too wide');
-          const boxes = [...document.querySelectorAll('.card, .key b > span, .points')].flatMap((one) => {
-            const range = document.createRange();
-            range.selectNodeContents(one);
-            const box = range.getBoundingClientRect();
-            const { clipPath, display } = getComputedStyle(one);
-            return clipPath !== 'none' || display === 'none' || box.width === 0 ? [] : [[one.textContent.trim(), box]];
-          });
+          const boxes = [...document.querySelectorAll('#knockout :is(.card, .key b > span, .points)')].flatMap(
+            (one) => {
+              const range = document.createRange();
+              range.selectNodeContents(one);
+              const box = range.getBoundingClientRect();
+              const { clipPath, display } = getComputedStyle(one);
+              return clipPath !== 'none' || display === 'none' || box.width === 0
+                ? []
+                : [[one.textContent.trim(), box]];
+            },
+          );
           boxes.forEach(([name, a], i) => {
             if (!large && a.right > innerWidth) wrong.push(`${name} leaves the window`);
             for (const [other, b] of boxes.slice(i + 1)) {

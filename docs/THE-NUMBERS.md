@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 08:45 CST
 >
-> **Document Edited:** 2026-12-25 03:46 CST (built by scripts/build_measures.py; do not edit by hand)
+> **Document Edited:** 2026-12-25 17:05 CST (built by scripts/build_measures.py; do not edit by hand)
 
 Ten numbers for each of the 18 Big Ten universities, one for each fader. The site reads the same numbers from [data/ten-measures.csv](../data/ten-measures.csv), which also says for each one where it stands at the source. A script builds both from the [readings](../data/readings/); nobody types a number in.
 
@@ -52,7 +52,7 @@ Six of the ten come from the schools' own forms for 2025-26. City size comes fro
 
 ## What to know about single numbers
 
-The program and the reader by eye both read 522 numbers in the forms, and disagreed about 1. Every difference, here and between two official sources, was looked up at the source. Reading twice finds our mistakes. It does not find those that a school or an agency made itself.
+The program and the reader by eye both read 543 numbers in the forms, and disagreed about 1. Every difference, here and between two official sources, was looked up at the source. Reading twice finds our mistakes. It does not find those that a school or an agency made itself.
 
 | School | Number | What to know |
 |---|---|---|

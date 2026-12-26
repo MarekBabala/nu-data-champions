@@ -1,11 +1,11 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.5.0 (6 edits)
+ * - Version: 1.6.1 (8 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:59 CST by Marek Babala (lets other tests read the dots of a photo too)
+ * - Last edited: 2026-12-25 18:46 CST by Marek Babala (an error in the browser names its address)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: what the five browser tests share: a small web server, a browser, a clock that we turn ourselves,
@@ -14,7 +14,9 @@
  * Inputs: the built site in dist/, and Google Chrome on this computer, or another browser that a test asks for. Without
  * it the tests are skipped, and say so.
  *
- * Outputs: `openBrowser()`, and the helpers below it. Pictures go to screenshots/.
+ * Outputs: `openBrowser()`, and the helpers below it. Pictures go to screenshots/. A page is opened at the match, the
+ * part with the faders, unless a test says `from: 'top'`: then it is the first view of a visitor, with the crowds
+ * that draw their people. At the match they stay plain circles.
  *
  * Run: used by page.test.js, picture.test.js, picture-and-words.test.js, speed.test.js and other-browsers.test.js in
  * tests/
@@ -32,6 +34,12 @@ const HERE = import.meta.dir;
  * what the tests expect.
  */
 export const LIMIT = 60_000 * Math.max(1, 20 / availableParallelism());
+
+/** The end of the address that leads to the match, where the faders are. */
+const MATCH = '#match';
+
+/** The part of the page that holds the table of the match. The crowds have a table too, and another one, shut. */
+export const MATCH_TABLE = '[aria-labelledby="table-title"]';
 
 /** Pictures and fonts are packed already. Everything else travels packed with gzip. */
 export const PACKED = /\.(avif|woff2)$/;
@@ -76,10 +84,15 @@ export async function openBrowser({ name, start, mobile = true } = CHROME) {
   /**
    * Opens the page as somebody with this window and these wishes. `phone` is a screen for fingers, `dots` how many of
    * them the screen has for each pixel, `without` an address that does not answer, `prepare` gets the empty tab before the
-   * page is loaded, and `until` says how long to wait for it.
+   * page is loaded, and `until` says how long to wait for it. The page begins with the crowds, and the match with its faders
+   * and its picture lies below them. So the page opens at the match, as if somebody had followed a link to `#match`, which
+   * works without a script too, and its upper edge is the upper edge of the window. Whoever tests the first view says
+   * `from: 'top'`. Only there do the crowds draw their people: without a graphics card that takes seconds of every test,
+   * and the one graphics process of a browser serves all its tabs. Whoever wants the people anyway says `crowds: true`.
    */
   async function open(wishes = {}) {
-    const { size = [1440, 900], dots = 1, calm = true, script = true, phone = false } = wishes;
+    const { size = [1440, 900], dots = 1, calm = true, script = true, phone = false, from = 'match' } = wishes;
+    const { crowds = from === 'top' } = wishes;
     const { address, without, prepare, until } = wishes;
     const context = await browsers[opened++ % browsers.length].newContext({
       viewport: { width: size[0], height: size[1] },
@@ -92,20 +105,36 @@ export async function openBrowser({ name, start, mobile = true } = CHROME) {
     context.setDefaultTimeout(LIMIT / 2);
     const page = await context.newPage();
     const [problems, loaded] = [[], []];
-    page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+    page.on('console', (message) => {
+      if (message.type() === 'error') problems.push(`${message.text()} ${message.location().url}`);
+    });
     page.on('pageerror', (error) => problems.push(error.message));
     page.on('response', (answer) => {
       loaded.push(answer.url());
       if (answer.status() >= 400) problems.push(`${answer.status()} ${answer.url()}`);
     });
     if (without) await page.route(without, (route) => route.abort());
+    if (!crowds) await plainCrowds(page);
     await prepare?.(page);
-    await page.goto(address ?? site.url.href, { waitUntil: until ?? 'load' });
+    await page.goto(`${address ?? site.url.href}${from === 'top' ? '' : MATCH}`, { waitUntil: until ?? 'load' });
+    // In a narrow window the page keeps 4rem free above what a link leads to (scroll-padding-top in page.css), for the
+    // score that stays in sight. The measurements of the tests begin at the upper edge, so the match is moved there.
+    if (from !== 'top' && until !== 'commit') await toMatch(page);
     return { context, page, problems, loaded };
   }
 
   return { chrome, site, open };
 }
+
+/** The crowds at the top of the page find no graphics card for their people, and stay what the page makes of them for
+ * somebody without one: plain circles. The picture of the match has its own canvas, and is not touched. */
+export const plainCrowds = (page) =>
+  page.addInitScript(() => {
+    const open = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...more) {
+      return this.classList.contains('people') ? null : open.call(this, type, ...more);
+    };
+  });
 
 /** The page does everything as always, but its picture stays empty. For tests that only ask where things are: without a
  * graphics card drawing takes most of the time. */
@@ -129,8 +158,18 @@ export const steady = (page) =>
       });
   });
 
-/** Waits until the page has its picture, or knows that it will have none. */
+/** Waits until the page has its picture, or knows that it will have none. The picture comes only when somebody is near the
+ * match. So a page that was opened at the top never has one. */
 export const picture = (page) => page.waitForSelector('html[data-picture]');
+
+/** Scrolls until the match begins at the upper edge of the window, as the page began before it had the crowds above it.
+ * A link to `#match` stops 4rem short of it in a narrow window, and `scrollIntoView` does the same. */
+export const toMatch = (page) =>
+  page.locator('.arena').evaluate((arena) => scrollBy({ top: arena.getBoundingClientRect().top, behavior: 'instant' }));
+
+/** How many dots the match lies below the upper edge of the window. This is 0 when its upper edge is there. */
+export const matchTop = (page) =>
+  page.locator('.arena').evaluate((arena) => Math.round(arena.getBoundingClientRect().top));
 
 /**
  * Takes the clock of a page into our own hands: time passes in the picture only when we `turn` it. All other
@@ -148,8 +187,9 @@ export const ownClock = (page) =>
     const listen = EventTarget.prototype.addEventListener;
     HTMLCanvasElement.prototype.addEventListener = function (name, tell, ...more) {
       listen.call(this, name, tell, ...more);
-      // Our own stage is the last one that listens. three.js was first, and would load everything again.
-      if (name === 'webglcontextrestored') drawAnew = tell;
+      // Our own stage is the last one that listens. three.js was first, and would load everything again. The crowds at the
+      // top of the page have a canvas of their own, and draw themselves.
+      if (name === 'webglcontextrestored' && this.id === 'stage') drawAnew = tell;
     };
     globalThis.requestAnimationFrame = (draw) => waiting.push(draw);
     globalThis.setTimeout = (run, time = 0) => timer(run, time / 50);
@@ -211,7 +251,7 @@ export const score = (page) => page.locator('.score [data-score]').allInnerTexts
 
 /** Everything that is written over the picture, or over the front plate, which axe-core cannot judge either. */
 export const WORDS = [
-  ...['h1', '.score b', '.score [data-choose]', '.score .sum', '#verdict', '#tipping', '#proud', '.town .name'],
+  ...['.headline', '.score b', '.score [data-choose]', '.score .sum', '#verdict', '#tipping', '#proud', '.town .name'],
   ...[
     '.desk h2',
     '.asking p',

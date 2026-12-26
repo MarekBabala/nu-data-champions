@@ -1,12 +1,12 @@
 /**
  * Measures photos of the 3D picture dot by dot, and compares them with the words of the page, and with a map.
  *
- * - Version: 1.4.0 (4 edits)
+ * - Version: 1.4.1 (5 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 06:50 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 02:35 CST by Marek Babala (measures the globe: land, water, states, dots)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:59 CST by Marek Babala (the headline is an h2 with a class now)
+ * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
  *
  * Purpose: the words and the picture are made by different parts of the page. If one of them mixed up the two
  * schools, both would still look fine. So this takes a photo of the window and measures it, like a visitor with a
@@ -139,7 +139,7 @@ function misplaced() {
     name: sign.querySelector('.name').getBoundingClientRect(),
     pole: sign.querySelector('.pole').getBoundingClientRect(),
   }));
-  const lines = [...document.querySelectorAll('h1, .verdict, .proud')].flatMap((words) => {
+  const lines = [...document.querySelectorAll('.headline, .verdict, .proud')].flatMap((words) => {
     const range = document.createRange();
     range.selectNodeContents(words);
     return [...range.getClientRects()].map((box) => [words.textContent, box]);

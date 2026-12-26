@@ -1,0 +1,250 @@
+---
+/**
+ * The first part of the page: 18 round crowds, one figure for every application, and who said no to whom.
+ *
+ * - Version: 1.0.0 (0 edits)
+ * - Created by: Marek Babala
+ * - Created: 2026-12-25 17:18 CST
+ * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ * - Last edited: 2026-12-25 17:18 CST by Marek Babala (created)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+ *
+ * Purpose: everybody talks about who gets in. But the students choose as well. This part shows both decisions, for all 18
+ * schools on one scale, and says them in words and in a table, before and without any script.
+ *
+ * Inputs: data/admissions.csv and school-colors.csv through src/league.js, the places of the crowds, towns and cities that
+ * tools/place-crowds.js has found (places.json), and the lines of the states.
+ *
+ * Outputs: the HTML of this part. src/crowds/crowds.js draws the people into it and makes it answer.
+ *
+ * Run: used by src/pages/index.astro
+ */
+import { readFileSync } from 'node:fs';
+import '../styles/crowds.css';
+import { readCrowds } from '../league.js';
+import { sourceMore, sourceName } from '../words.js';
+import { edge, GRAY, INK, pale, RIM } from './colors.js';
+import { PICTURE, radius, stateLines } from './map.js';
+import places from './places.json';
+import { SAMPLE, sample, third } from './sample.js';
+import { ACTS, headline, inOneLine, ofHundred, onward, told, written } from './words.js';
+
+const schools = readCrowds();
+const placed = schools.map((school) => ({ ...school, ...places.schools.find(({ name }) => name === school.name) }));
+const sum = (what) => schools.reduce((all, school) => all + school[what], 0);
+const all = { applied: sum('applied'), selected: sum('selected'), came: sum('came') };
+const LAST = ACTS.length - 1;
+
+const short = (number) => Number(number.toFixed(1));
+/** The states as one long line. Points closer than a pixel to the last one say nothing new. */
+const land = stateLines(JSON.parse(readFileSync('public/earth/state-lines.json', 'utf8')))
+  .map((line) => {
+    let last = line[0];
+    const kept = line.filter((point, i) => {
+      const far = i === 0 || i === line.length - 1 || Math.hypot(point[0] - last[0], point[1] - last[1]) > 1.1;
+      if (far) last = point;
+      return far;
+    });
+    return `M${kept.map((point) => point.map(short).join(' ')).join('L')}`;
+  })
+  .join('');
+
+/** From the edge of a crowd to its town. */
+const toTown = ({ x, y, town, applied }) => {
+  const [across, down] = [town.x - x, town.y - y];
+  const share = radius(applied) / Math.hypot(across, down);
+  return { x1: short(x + across * share), y1: short(y + down * share), x2: town.x, y2: town.y };
+};
+/** Where the words beside a dot begin, end or have their middle. The numbers fit tools/place-crowds.js. */
+const beside = ({ x, y, right, down }, away) => ({
+  x: short(x + (right === 1 || right === -1 ? right * away : right === 0 ? 0 : -right * 4)),
+  y: short(y + 4 + down * (away + 5)),
+  'text-anchor': right === 0 ? 'middle' : right > 0 ? 'start' : 'end',
+});
+const rings = ({ applied, selected, came, main }) => [
+  { class: 'disc applied', r: short(radius(applied)), fill: GRAY, stroke: RIM },
+  { class: 'disc selected', r: short(radius(selected)), fill: pale(main), stroke: edge(main) },
+  { class: 'disc came', r: short(radius(came)), fill: main, stroke: edge(main) },
+];
+/** Three schools whose colors are far apart, for the key. */
+const samples = ['Northwestern', 'Illinois', 'Oregon'].map(
+  (name) => schools.find((school) => school.name === name).main,
+);
+const model = sample(all);
+/** An asterisk for a school that counts in another way than the rest. What it means stands below the map. */
+const titled = ({ name, starred }) => `${name}${starred ? '*' : ''}`;
+const starred = schools.filter((school) => school.starred);
+const biggest = Math.max(...schools.map(({ applied }) => radius(applied)));
+---
+
+<section class="crowds" id="crowds" aria-labelledby="crowds-title" data-act={LAST}>
+  <header class="asked">
+    <h1 id="crowds-title">Who says no to whom?</h1>
+    <p>{headline(all)[0]} <b>{headline(all)[1]}</b></p>
+  </header>
+
+  <div class="field">
+    <svg class="land" viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
+      <path d={land} />
+      {places.cities.map((city) => <circle cx={city.x} cy={city.y} r="1.8" />)}
+      {places.cities.map((city) => <text {...beside(city, 5)}>{city.name}</text>)}
+    </svg>
+
+    <canvas class="people" aria-hidden="true"></canvas>
+
+    <svg class="signs" viewBox={`0 0 ${PICTURE.width} ${PICTURE.height}`} aria-hidden="true">
+      {
+        placed.map((school) => (
+          <g data-crowd={school.name}>
+            {rings(school).map((ring) => <circle cx={school.x} cy={school.y} {...ring} />)}
+            <line {...toTown(school)} />
+            <circle class="dot" cx={school.town.x} cy={school.town.y} r="3.5" />
+            {!school.town.shared && <text class="town-name" {...beside(school.town, 7)}>{school.town.name}</text>}
+            {[school.y + (school.under ? 1 : -1) * radius(school.applied) + (school.under ? 20 : -24)].map((line) => (
+              <>
+                <text class="name" x={school.x} y={short(line)}>{titled(school)}</text>
+                {ACTS.map(({ id }) => <text class={`count ${id}`} x={school.x} y={short(line + 16)}>{written(school[id])}</text>)}
+              </>
+            ))}
+          </g>
+        ))
+      }
+    </svg>
+
+    <div class="key">
+      <p class="whose" id="whose">All 18 universities</p>
+      <div class="parts">
+        <svg class="sample" viewBox={`0 0 ${SAMPLE.width} ${SAMPLE.height}`} aria-hidden="true">
+          {
+            model.sizes.map((size, i) => (
+              <g>
+                {(i === 0 ? [GRAY] : samples.map((main) => [GRAY, pale(main), main][i])).map((color, k) => (
+                  <path
+                    data-part={i}
+                    d={i === 0 ? 'M-1 0A1 1 0 0 1 1 0A1 1 0 0 1 -1 0Z' : third(k)}
+                    fill={color}
+                    transform={`translate(${SAMPLE.x} ${SAMPLE.y}) scale(${size})`}
+                  />
+                ))}
+                <circle class="ring" cx={SAMPLE.x} cy={SAMPLE.y} r={size} stroke={i === 0 ? RIM : INK} />
+              </g>
+            ))
+          }
+          {['halo', 'ink'].map((kind) => model.lines.map(({ path }, i) => <path class={`way ${kind}`} data-way={i} d={path} />))}
+          {model.lines.map(({ from }) => <circle class="end" cx={from[0]} cy={from[1]} r="2.6" />)}
+        </svg>
+        <ul class="legend" aria-label="The three moments">
+          {
+            ACTS.map(({ id, label }, act) => (
+              <li data-row={act}>
+                <span class="row">
+                  <span class="label">{label}</span>
+                  <b data-count={id}>{written(all[id])}</b>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <p class="under">
+        The 18 crowds share one scale: the area is the number. Under each name: <b id="under">{ACTS[LAST].label.toLowerCase()}</b>.
+      </p>
+      <div class="ways">
+        <button type="button" id="watch" disabled>Watch them decide</button>
+        <p>or press a crowd to stand in it</p>
+      </div>
+    </div>
+
+    <ul class="list" aria-label="The 18 crowds">
+      {
+        placed.map((school) => (
+          <li
+            data-school={school.name}
+            data-title={titled(school)}
+            data-note={school.starred ? school.source.note : ''}
+            data-applied={school.applied}
+            data-selected={school.selected}
+            data-came={school.came}
+            data-main={school.main}
+            data-second={school.second}
+          >
+            <span class="spot">
+              <svg viewBox={[-biggest, -biggest, 2 * biggest, 2 * biggest].map(Math.round).join(' ')} aria-hidden="true">
+                {rings(school).map((ring) => <circle {...ring} />)}
+              </svg>
+              <span class="unseen">{inOneLine({ ...school, town: school.town.name })}</span>
+            </span>
+            <span class="who" aria-hidden="true">
+              <b>{titled(school)}</b> <span>{school.town.name}</span>
+              {ACTS.map(({ id }) => <span class={`count ${id}`}>{written(school[id])}</span>)}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <dialog class="down" id="down" aria-labelledby="down-title" aria-describedby="down-told">
+    <header>
+      <h2 id="down-title"></h2>
+      <p id="down-told" role="status"></p>
+      <p class="fine" id="down-note"></p>
+    </header>
+    <button type="button" class="up" id="up">Back to the map</button>
+  </dialog>
+
+  <div class="below">
+    <p class="told" id="told" role="status">{told(all, LAST)}</p>
+    <p class="fine">
+      One figure is one application for the first year of college. An application is not a person: many people apply to
+      several universities. The universities’ own forms call the three numbers applied, admitted and enrolled. Who was not
+      selected may also have stayed on a waiting list or have withdrawn, and who did not enroll may have put it off for a
+      year. The forms do not say why. A crowd stands where there is room for it, and its line leads to its town.{' '}
+      {starred.map(({ source }) => source.note).join(' ')}
+    </p>
+    <p class="onward">{onward(schools)} <a href="#match">What matters to you?</a></p>
+  </div>
+
+  <details class="numbers">
+    <summary>All 54 numbers as a table, with their sources</summary>
+    <div class="scroll" role="group" aria-label="The numbers of all 18 crowds" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">University</th>
+            {ACTS.map(({ label }, i) => (
+              <th scope="col">
+                {label} <small>{['applied', 'admitted', 'enrolled'][i]} in the form</small>
+              </th>
+            ))}
+            <th scope="col">Yes from the university <small>to so many of 100 applications</small></th>
+            <th scope="col">Yes from the students <small>to so many of 100 offers</small></th>
+            <th scope="col">Where the numbers come from</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            placed.map((school) => (
+              <tr>
+                <th scope="row">
+                  {titled(school)} <small>{school.town.name}</small>
+                </th>
+                {ACTS.map(({ id }) => <td>{written(school[id])}</td>)}
+                <td>{ofHundred(school.selected, school.applied)}</td>
+                <td>{ofHundred(school.came, school.selected)}</td>
+                <td class="sources">
+                  <a href={school.source.url}>{sourceName(school.name, school.source)}</a>
+                  <span>{sourceMore(school.source)}</span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  import './crowds.js';
+</script>

@@ -1,15 +1,15 @@
 """Reads six questions out of the 18 forms for 2025-26, and notes where each number stands.
 
-Version:          1.1.1 (2 edits)
+Version:          1.2.0 (3 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 08:16 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-24 11:38 CST by Marek Babala (says how to fetch the forms when they are not here)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+Last edited:      2026-12-25 17:14 CST by Marek Babala (first-years who enrolled, by sex and in all)
+Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  the first of two readings of the schools' own numbers (rule SRC-2 in AGENTS.md). A program does not get
           tired and can be asked again. The second reading was done by eye, without seeing this one:
-          data/readings/forms-by-eye.csv. build_measures.py compares the two.
+          data/readings/forms-by-eye.csv. build_measures.py and build_admissions.py compare the two.
 Inputs:   the form of each school for 2025-26 in BigTen_CDS/, and the list of all forms there with their web addresses.
           scripts/get_forms.py fetches them.
 Outputs:  data/readings/forms-by-program.csv, one row for each number: school, item, value, source, place, url. An
@@ -165,15 +165,22 @@ def graduation(lines: list[Line]) -> Answers:
     raise ValueError("no graduation table whose numbers add up")
 
 
+# Two forms (Rutgers and UCLA) store the word "enrolled" 29 places too low, as form_lines.py explains. It has only
+# letters, so form_lines.py cannot know that it is shifted. Here we know the word, so we can look for it.
+ENROLLED_SHIFTED = "".join(chr(ord(letter) - form_lines.SHIFT) for letter in "enrolled")
+
+
 def admission(lines: list[Line]) -> Answers:
-    """C1: first-year students who applied, and those who were admitted."""
+    """C1: first-year students who applied, those who were admitted, and those who enrolled."""
     found: Answers = {}
+    ends = f"applied|admitted|enrolled|{ENROLLED_SHIFTED}"
     for line in lines:
         label = line.cells[0].text
-        match = re.match(r"total (number of )?first-time, first-year.*(applied|admitted)$", label, re.IGNORECASE)
+        match = re.match(rf"total (number of )?first-time, first-year.*({ends})$", label, re.IGNORECASE)
         if not match:
             continue
         what, values = match[2].lower(), numbers(line)
+        what = "enrolled" if what == ENROLLED_SHIFTED.lower() else what
         if re.search(r"\b(men|males?)\b", label):
             who = "men"
         elif re.search(r"\b(women|females?)\b", label):
@@ -256,7 +263,7 @@ def contradictions(found: Answers) -> dict[str, str]:
     everyone = add(*(f"b1.{part}.{sex}" for part in ("full-time", "part-time") for sex in SEXES))
     if everyone != value("b2.total"):
         wrong["enrollment"] = f"B1 adds up to {everyone:g}, B2 says {value('b2.total')}"
-    for what in ("applied", "admitted"):
+    for what in ("applied", "admitted", "enrolled"):
         total = value(f"c1.{what}.total")
         if total is not None and total != (parts := add(*(f"c1.{what}.{sex}" for sex in SEXES))):
             wrong["admission"] = f"{parts:g} {what} by sex, {total:g} by home"

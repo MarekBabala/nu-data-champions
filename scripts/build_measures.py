@@ -1,11 +1,11 @@
 """Builds the table that the site reads: ten numbers for each of the 18 schools, every one of them read twice.
 
-Version:          1.3.0 (4 edits)
+Version:          1.4.0 (5 edits)
 Created by:       Marek Babala
 Created:          2026-12-24 08:37 CST
 Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-Last edited:      2026-12-25 03:54 CST by Marek Babala (an asterisk at Purdue's campus size)
-Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
+Last edited:      2026-12-25 17:14 CST by Marek Babala (reads the readings in one place, for build_admissions)
+Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
 
 Purpose:  the tables in data/readings/ are raw. This script is the only place where two readings of the same number
           meet. It lets a number through if both agree, or if SETTLED says why they do not and which one counts (rule
@@ -533,15 +533,20 @@ def as_page(rows: list[Row], readings: Readings) -> str:
     return "\n".join(out) + "\n"
 
 
-def main(arguments: list[str]) -> int:
-    if arguments not in ([], ["--check"]):
-        print(f"I know only --check, not {' '.join(arguments)}")
-        return 2
+def read_tables() -> dict[str, list[Row]]:
+    """Everything in data/readings/, by the name of the file without its ending. build_admissions.py reads it too."""
     tables = {}
     for path in READINGS.glob("*.csv"):
         with path.open(encoding="utf-8") as file:
             tables[path.stem] = list(csv.DictReader(file))
-    readings = Readings(tables)
+    return tables
+
+
+def main(arguments: list[str]) -> int:
+    if arguments not in ([], ["--check"]):
+        print(f"I know only --check, not {' '.join(arguments)}")
+        return 2
+    readings = Readings(read_tables())
     rows = build(readings)
     table, page = as_table(rows), as_page(rows, readings)
     if arguments == ["--check"]:

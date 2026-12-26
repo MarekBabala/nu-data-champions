@@ -1,11 +1,11 @@
 /**
  * Tries the page in Firefox, and in the engine of Safari.
  *
- * - Version: 1.0.1 (1 edit)
+ * - Version: 1.1.0 (3 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-25 01:02 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 03:54 CST by Marek Babala (616 results)
+ * - Last edited: 2026-12-25 18:21 CST by Marek Babala (the crowds in Firefox and in Safari's engine)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: all other tests visit the page in Chrome. But each family of browsers has its own way to run WebAssembly, to
@@ -26,7 +26,7 @@ import { firefox, webkit } from 'playwright-core';
 import { openReferee } from '../src/engines/referee.js';
 import { readLeague } from '../src/league.js';
 import { PRESETS } from '../src/words.js';
-import { choose, LIMIT, openBrowser, picture, score, shot, text } from './browser.js';
+import { choose, LIMIT, openBrowser, picture, score, shot, text, toMatch } from './browser.js';
 
 const league = readLeague();
 const referee = await openReferee(league, {
@@ -86,8 +86,41 @@ for (const { name, chrome: found, open } of opened) {
         const mix = PRESETS[0].mix.with(1, phone ? 11 : -11);
         expect(await score(page)).toEqual(referee.play(pair, mix).score.map(String));
         expect(problems).toEqual([]);
-        await page.evaluate(() => scrollTo(0, 0));
+        await toMatch(page);
         await shot(page, `${name.toLowerCase().split(' ').at(-1)}-${device}`);
+        await context.close();
+      },
+      LIMIT,
+    );
+
+    test.concurrent.each([
+      ['laptop', [1440, 900]],
+      ['phone', [390, 844]],
+    ])(
+      '%s: the crowds at the top stand where they should, and one of them can be entered and left',
+      async (device, size) => {
+        const { context, page, problems } = await open({ from: 'top', size, phone: device === 'phone' });
+        await page.waitForSelector('#crowds[data-people]');
+        // Without a graphics card every browser is slow. But none of them may be without the people.
+        expect(['on', 'slow']).toContain(await page.locator('#crowds').getAttribute('data-people'));
+        expect(await page.locator('#crowds .signs').isVisible()).toBe(device === 'laptop');
+        expect(await page.locator('.legend b').allInnerTexts()).toEqual(['1,313,075', '569,675', '129,215']);
+        await page.locator('.legend .row').nth(1).click();
+        expect(await text(page, '#told')).toStartWith('The universities said yes to 569,675');
+        const crowd = page.locator('.list li[data-school="Northwestern"] .spot');
+        await crowd.click();
+        await page.waitForSelector('#down[data-there]');
+        expect(await text(page, '#down-told')).toStartWith('Northwestern said yes to 3,933 of 52,676 applications.');
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        expect(problems).toEqual([]);
+        await shot(page, `${name.toLowerCase().split(' ').at(-1)}-crowd-${device}`);
+        // In Safari's engine taking a photo adds a style to the page, and our security policy refuses it, as it should.
+        problems.length = 0;
+        await page.locator('#up').click();
+        await page.waitForFunction(() => !document.querySelector('#down').open);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        expect(problems).toEqual([]);
+        await shot(page, `${name.toLowerCase().split(' ').at(-1)}-crowds-${device}`);
         await context.close();
       },
       LIMIT,

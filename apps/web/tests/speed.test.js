@@ -1,15 +1,16 @@
 /**
  * Measures how soon the words are there on a slow phone, and whether anything jumps while the page loads.
  *
- * - Version: 1.0.0 (0 edits)
+ * - Version: 1.1.0 (1 edit)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-24 04:56 CST by Marek Babala (created, from a part of the old browser.test.js)
- * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+ * - Last edited: 2026-12-25 17:59 CST by Marek Babala (time the first view at the top, and at the match)
+ * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
  *
  * Purpose: rule WEB-6 promises the main words within 2.5 seconds, and nothing that jumps. This is measured with a
- * watch, so it needs the computer for itself: `bun run test` runs it before all the others.
+ * watch, so it needs the computer for itself: `bun run test` runs it before all the others. It looks at the first view
+ * of a visitor, the crowds at the top, and at the match, where a link to it leads.
  *
  * Inputs: the built site in dist/, through tests/browser.js, on a line as slow as a phone with a weak signal.
  *
@@ -41,23 +42,28 @@ function takeNotes() {
 }
 
 describe.skipIf(!chrome)('on a slow phone connection the words are there within 2.5 seconds, and nothing jumps', () => {
+  // The first view of a visitor is the crowds at the top. The match lies below, and somebody who follows a link to it
+  // starts there. The words of both are due within the same time.
   test.concurrent.each([
-    ['laptop', [1440, 900]],
-    ['phone', [390, 844]],
+    ['laptop, at the top', [1440, 900], 'top'],
+    ['phone, at the top', [390, 844], 'top'],
+    ['laptop, at the match', [1440, 900], 'match'],
+    ['phone, at the match', [390, 844], 'match'],
   ])(
     '%s',
-    async (device, size) => {
+    async (device, size, from) => {
       let line;
       const prepare = async (page) => {
         line = await page.context().newCDPSession(page);
         await line.send('Network.emulateNetworkConditions', SLOW);
         await page.addInitScript(takeNotes);
       };
-      const { context, page } = await open({ size, calm: false, prepare, until: 'commit' });
+      const { context, page } = await open({ size, calm: false, prepare, until: 'commit', from });
       // What comes after this moment is too late in any case, so the rest may come on a fast line.
       await page.waitForTimeout(SOON);
       await line.send('Network.emulateNetworkConditions', FAST);
-      await picture(page);
+      // At the top nobody is near the picture of the match, so the page is finished when the crowds are.
+      await (from === 'top' ? page.waitForSelector('#crowds[data-people]') : picture(page));
       const { jumps, words } = await page.evaluate(() => globalThis.seen);
       console.log(`        ${device}: words after ${(words / 1000).toFixed(2)} seconds, jumps ${jumps.toFixed(3)}`);
       expect(jumps).toBeLessThan(0.05);
