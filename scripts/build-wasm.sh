@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 # Build the Rust programs for the browser.
 #
-# Version:          1.2.1 (3 edits)
+# Version:          1.2.2 (4 edits)
 # Created by:       Marek Babala
 # Created:          2026-12-24 02:22 CST
 # Created with:     Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
-# Last edited:      2026-12-24 07:33 CST by Marek Babala (the mark covers every Rust file, in any folder)
-# Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
+# Last edited:      2026-12-25 23:38 CST by Marek Babala (names wasm-bindgen 0.2.131)
+# Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
 #
 # Purpose:  turns the two Rust programs into WebAssembly, the form a browser can run.
 # Inputs:   the code in crates/. Optional: the name of just one of them, referee or tumbler. Needs Rust
-#           (https://rustup.rs) and, once: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+#           (https://rustup.rs) and, once: cargo install wasm-bindgen-cli --version 0.2.131 --locked
 # Outputs:  apps/web/src/wasm/<name>/, which is built and so not in Git, and the size of each on the screen.
 #           With --check it builds nothing, needs no Rust, and only says whether both still fit the code:
 #           exit code 1 if the code has changed since.

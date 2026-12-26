@@ -13,7 +13,7 @@ publish = false
 
 [workspace.dependencies]
 # Pinned: this must match the wasm-bindgen command-line tool exactly.
-wasm-bindgen = "=0.2.130"
+wasm-bindgen = "=0.2.131"
 
 # Tests and terminal examples: quick to build, and quick enough to run.
 [profile.dev]

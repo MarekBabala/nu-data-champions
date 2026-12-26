@@ -2,7 +2,7 @@
 
 > **Document Created:** 2026-12-24 02:55 CST
 >
-> **Document Edited:** 2026-12-25 18:46 CST (the page opens with the crowds)
+> **Document Edited:** 2026-12-25 23:38 CST (wasm-bindgen 0.2.131)
 
 **The best Big Ten school depends on who’s asking.**
 
@@ -20,7 +20,7 @@ You need four tools. Each link shows how to install one.
 |---|---|
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | runs the Python scripts, and fetches the right Python |
 | [Rust](https://rustup.rs) | builds the two programs that do the heavy work |
-| wasm-bindgen | connects those programs to the web page: `cargo install wasm-bindgen-cli --version 0.2.130 --locked` |
+| wasm-bindgen | connects those programs to the web page: `cargo install wasm-bindgen-cli --version 0.2.131 --locked` |
 | [Bun](https://bun.com/docs/installation) | installs and runs the web side |
 
 Not sure what you have? `uv run scripts/check_versions.py` compares your computer with the versions we use.
