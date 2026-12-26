@@ -1,11 +1,11 @@
 /**
  * Opens the built page in a real browser, for the tests.
  *
- * - Version: 1.6.1 (8 edits)
+ * - Version: 1.6.2 (9 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 18:46 CST by Marek Babala (an error in the browser names its address)
+ * - Last edited: 2026-12-26 00:20 CST by Marek Babala (a finger rests before it lifts, and three files at a time)
  * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: what the five browser tests share: a small web server, a browser, a clock that we turn ourselves,
@@ -31,7 +31,8 @@ const HERE = import.meta.dir;
 /**
  * How long one test may take, in milliseconds. Without a graphics card the processor draws every picture, so a small
  * computer, like the ones that GitHub lends us, needs several times as long. Only the waiting depends on this, never
- * what the tests expect.
+ * what the tests expect. For the same reason only three test files run at the same time (`test` in package.json). With all
+ * of them at once the slowest test took twice as long, and what depends on time failed now and then.
  */
 export const LIMIT = 60_000 * Math.max(1, 20 / availableParallelism());
 
@@ -236,6 +237,8 @@ export async function swipe(page, [x, y], right, down) {
     await page.evaluate(() => new Promise(requestAnimationFrame));
     await touch('touchMove', { x: x + right * part, y: y + down * part });
   }
+  // A finger that lifts while it still moves throws the page, which then runs on by itself. So this one rests first.
+  await page.waitForTimeout(150);
   await touch('touchEnd');
   await page.evaluate(() => new Promise(requestAnimationFrame));
 }

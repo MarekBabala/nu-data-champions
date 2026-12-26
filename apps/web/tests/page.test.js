@@ -1,12 +1,12 @@
 /**
  * Tries the page in a real browser: its words, its controls and its layout.
  *
- * - Version: 1.6.1 (8 edits)
+ * - Version: 1.6.2 (9 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 17:59 CST by Marek Babala (fit the new page: crowds above, two tables, one h1)
- * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
+ * - Last edited: 2026-12-26 00:02 CST by Marek Babala (types again when a busy computer was too slow for the menu)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: proves the promises that only a browser can prove: open to everyone (rules A11Y-1 to A11Y-4), steady
  * under a finger, and still useful without JavaScript, without the Rust or without a network (rules WEB-1, WEB-2
@@ -177,7 +177,13 @@ describe.skipIf(!chrome)('the page', () => {
       const menu = (which) => page.getByRole('combobox', { name: `The ${which} school` });
       const chosen = (which) => menu(which).evaluate((list) => list.selectedOptions[0].text);
       await menu('first').focus();
+      // A menu forgets the letters before when a second passes until the next one, as on a computer that is busy with other
+      // tests. Then "Mi" ends at Illinois. So wait until it has forgotten them, and type again, as anybody would.
       await page.keyboard.type('Michigan S');
+      while ((await chosen('first')) !== 'Michigan State') {
+        await page.waitForTimeout(1100);
+        await page.keyboard.type('Michigan S');
+      }
       await page.keyboard.press('Tab');
       expect(await page.evaluate(() => document.activeElement.dataset.choose)).toBe('second');
       // All the way down the list. Nobody plays against themselves, and a school that was only passed leaves no trace.

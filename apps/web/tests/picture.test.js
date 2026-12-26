@@ -1,12 +1,12 @@
 /**
  * Tries the 3D picture in a real browser: the flight, the falls, and what happens when something goes wrong.
  *
- * - Version: 1.5.0 (9 edits)
+ * - Version: 1.5.1 (10 edits)
  * - Created by: Marek Babala
  * - Created: 2026-12-24 04:56 CST
  * - Created with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort max
- * - Last edited: 2026-12-25 17:59 CST by Marek Babala (weigh the first view at the top and all the way down)
- * - Last edited with: Claude Sonnet 5.5 (LLM version claude-sonnet-5-5), thinking effort xhigh
+ * - Last edited: 2026-12-26 00:02 CST by Marek Babala (each flight has its own test, as all in one took too long)
+ * - Last edited with: Claude Opus 5.6 (LLM version claude-opus-5-6), thinking effort xhigh
  *
  * Purpose: the picture must never contradict the words, hide them, or weigh too much (rules VIZ-1, A11Y-3,
  * WEB-4, WEB-5 and WEB-6).
@@ -95,31 +95,51 @@ describe.skipIf(!chrome)('the picture', () => {
     async () => {
       const { context, page } = await open({ calm: false, size: [1200, 700], prepare: ownClock });
       await turnToPicture(page);
-      let words = await lift(page);
+      const words = await lift(page);
       for (const time of [1.5, 0.6, 0.6, 0.6, 0.6]) {
         await turn(page, time);
         expect(await tooFaint(page, words)).toEqual([]);
-      }
-      // From two schools in the middle of the country to the East Coast, and from there to Los Angeles.
-      for (const schools of [
-        ['Rutgers', 'Maryland'],
-        ['UCLA', 'USC'],
-      ]) {
-        await choose(page, ...schools);
-        await turn(page, 0.2); // The first picture of the flight takes the names of the towns away.
-        words = await lift(page);
-        for (const time of [0, 0.7, 0.7, 0.7, 0.7, 1.5]) {
-          await turn(page, time);
-          expect([schools, await tooFaint(page, words)]).toEqual([schools, []]);
-        }
-        // The names of the towns come back once the flight is over.
-        expect(await page.locator('.town .name:visible').count()).toBe(2);
-        expect([schools, await tooFaint(page, await lift(page))]).toEqual([schools, []]);
       }
       await context.close();
     },
     LIMIT,
   );
+
+  // From two schools in the middle of the country to the East Coast, and from there to Los Angeles. Each flight has a
+  // test of its own: all photos in one test took nearly as long as a test may take.
+  const [EAST, WEST] = [
+    ['Rutgers', 'Maryland'],
+    ['UCLA', 'USC'],
+  ];
+  for (const [schools, before] of [
+    [EAST, null],
+    [WEST, EAST],
+  ]) {
+    test.concurrent(
+      `the words stay readable on the flight to ${schools.join(' and ')}`,
+      async () => {
+        const { context, page } = await open({ calm: false, size: [1200, 700], prepare: ownClock });
+        await turnToPicture(page);
+        await turn(page, 3.9);
+        if (before) {
+          await choose(page, ...before);
+          await turn(page, 4.5);
+        }
+        await choose(page, ...schools);
+        await turn(page, 0.2); // The first picture of the flight takes the names of the towns away.
+        const words = await lift(page);
+        for (const time of [0, 0.7, 0.7, 0.7, 0.7, 1.5]) {
+          await turn(page, time);
+          expect(await tooFaint(page, words)).toEqual([]);
+        }
+        // The names of the towns come back once the flight is over.
+        expect(await page.locator('.town .name:visible').count()).toBe(2);
+        expect(await tooFaint(page, await lift(page))).toEqual([]);
+        await context.close();
+      },
+      LIMIT,
+    );
+  }
 
   test.concurrent(
     'a tower that fell stands again, also when nobody looked for a while',
